@@ -1,0 +1,23 @@
+# Project structure
+
+Hobi UI is maintained as an npm workspace. The application, reusable packages, and documentation live in separate directories so each package has a clear public boundary.
+
+<h2 id="repository-map">Repository map</h2>
+
+- **`apps/docs/`** — documentation site, navigation, MDX pages, and interactive examples.
+- **`packages/react/`** — React components, hooks, styles, and public TypeScript declarations.
+- **`packages/tokens/`** — primitive and semantic CSS variables, plus light and dark theme mappings.
+- **`packages/icons/`** — named React SVG icon exports.
+- **`.changeset/`** — pending package version and changelog entries.
+- **`.github/workflows/`** — build, validation, and package release automation.
+- **`examples/`** — consumer-facing example projects.
+
+<h2 id="package-boundaries">Package boundaries</h2>
+
+Install `@hobiui/react` together with `@hobiui/tokens` when using styled components. Add `@hobiui/icons` only when using the bundled icon set. The docs app depends on these same package entry points, while the workspace links local packages during development.
+
+Each package has its own `package.json`, README, source entry point, and release version. Consumers should import from the documented package exports rather than internal `src` paths.
+
+<h2 id="contribute">Contribute to the repository</h2>
+
+From the repository root, install the workspace dependencies with `npm install`. Run `npm run dev` to start the docs app. A package change should include a Changeset describing the affected package and whether the change is a patch, minor, or major release. See the [repository README](https://github.com/HobiqoraLabs/hobiui#development) for contributor commands and the release workflow.

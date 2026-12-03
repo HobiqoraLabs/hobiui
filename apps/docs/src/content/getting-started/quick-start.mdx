@@ -1,0 +1,71 @@
+import CodeBlock from "../../components/code-block/CodeBlock";
+
+export const appExample = `import { useState } from "react";
+import { Button, Input } from "@hobiui/react";
+
+export function ProjectNameForm() {
+  const [name, setName] = useState("");
+
+  return (
+    <form onSubmit={(event) => {
+      event.preventDefault();
+      alert(\`Saved \${name}\`);
+    }}>
+      <label htmlFor="project-name">Project name</label>
+      <Input
+        id="project-name"
+        value={name}
+        onChange={(event) => setName(event.target.value)}
+        placeholder="Website refresh"
+      />
+      <Button type="submit" disabled={!name.trim()}>
+        Save project
+      </Button>
+    </form>
+  );
+}`;
+
+# Quick start
+
+This guide takes a React app from installed packages to a working form. If you have not installed Hobi UI yet, follow [Installation](?page=installation) first.
+
+<h2 id="load-css">1. Load the stylesheets</h2>
+
+Add the imports once to the app entry file, such as `src/main.tsx` or the global stylesheet entry:
+
+```tsx
+import "@hobiui/tokens/index.css";
+import "@hobiui/react/style.css";
+```
+
+<h2 id="render-component">2. Render a component</h2>
+
+Import components from the package root. The example below keeps input state in React and uses a native form submit handler.
+
+<CodeBlock code={appExample} />
+
+<h2 id="customize">3. Customize the brand</h2>
+
+Override semantic variables in a stylesheet loaded after the package tokens. Prefer semantic roles such as brand and surface over primitive palette values:
+
+```css
+:root {
+  --hobiui-color-brand: #3157c8;
+  --hobiui-color-surface-canvas: #fff;
+}
+```
+
+The default theme follows `prefers-color-scheme`. Set `data-theme="light"` or `data-theme="dark"` on the root element to select a theme explicitly. Read [Design tokens](?page=design-tokens) and [Theming](?page=theming) for the full token model.
+
+<h2 id="add-icons">4. Add an icon (optional)</h2>
+
+```tsx
+import { Button } from "@hobiui/react";
+import { SearchIcon } from "@hobiui/icons";
+
+<Button aria-label="Search">
+  <SearchIcon aria-hidden="true" size={18} />
+</Button>
+```
+
+When an icon is decorative, hide it from assistive technology and give an icon-only control an accessible name. Browse the [Icons](?page=icons) catalog for available exports.
