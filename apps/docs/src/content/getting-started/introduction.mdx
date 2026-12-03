@@ -1,0 +1,27 @@
+# Introduction
+
+Hobi UI is a small, customizable React component library with a shared CSS token system and a separate icon package. It is designed to give product teams accessible building blocks and a consistent visual foundation that they can adapt to their own brand.
+
+The published packages have separate roles:
+
+- [**`@hobiui/react` on npm**](https://www.npmjs.com/package/@hobiui/react) — React components and hooks.
+- [**`@hobiui/tokens` on npm**](https://www.npmjs.com/package/@hobiui/tokens) — CSS custom properties and light and dark themes.
+- [**`@hobiui/icons` on npm**](https://www.npmjs.com/package/@hobiui/icons) — tree-shakeable React SVG icons.
+
+To use components, install both `@hobiui/react` and `@hobiui/tokens`; the component styles use the token variables. Install the icon package only if you need its icons.
+
+<h2 id="what-you-get">What you get</h2>
+
+- Components with typed props and native HTML behavior.
+- CSS variables for brand, surface, text, spacing, typography, and other shared values.
+- Light and dark themes that can follow the user's system preference or be selected explicitly.
+- A separate icon package, so applications can import only the icons they use.
+- TypeScript declarations shipped with the packages.
+
+<h2 id="supported-environments">Supported environments</h2>
+
+The React and icon packages support React 18 and 19. Use a bundler that can resolve package CSS imports, such as Vite, Next.js, or a comparable React setup. TypeScript declarations are included; TypeScript apps should also have `@types/react` installed.
+
+<h2 id="start-here">Start here</h2>
+
+Follow [Installation](?page=installation) to add the packages and stylesheets, then use [Quick start](?page=quick-start) to render a component. See [Design tokens](?page=design-tokens) and [Theming](?page=theming) when you are ready to customize the visual system.

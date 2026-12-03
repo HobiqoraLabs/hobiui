@@ -1,0 +1,55 @@
+import CodeBlock from "../../components/code-block/CodeBlock";
+
+export const coreInstall = "npm install @hobiui/react @hobiui/tokens";
+export const iconInstall = "npm install @hobiui/icons";
+export const styleImports = `import "@hobiui/tokens/index.css";
+import "@hobiui/react/style.css";`;
+export const componentExample = `import { Button } from "@hobiui/react";
+
+export function SaveAction() {
+  return <Button>Save changes</Button>;
+}`;
+
+# Installation
+
+Follow these steps to add Hobi UI to a React application. The [React component package](https://www.npmjs.com/package/@hobiui/react) uses the [design token package](https://www.npmjs.com/package/@hobiui/tokens) for its styles.
+
+<h2 id="install-components">1. Install the component packages</h2>
+
+Install the components and their required design tokens:
+
+<CodeBlock code={coreInstall} label="Copy install command" />
+
+<h2 id="install-icons">2. Install icons (optional)</h2>
+
+Add the [icon package on npm](https://www.npmjs.com/package/@hobiui/icons) only if you plan to use Hobi UI icons:
+
+<CodeBlock code={iconInstall} label="Copy icon install command" />
+
+<h2 id="requirements">3. Check requirements</h2>
+
+1. Use React 18 or 19.
+2. Use a React setup that supports CSS package imports.
+3. If your app uses TypeScript, install [`@types/react`](https://www.npmjs.com/package/@types/react) for your React version.
+
+`@hobiui/react` declares React and `@hobiui/tokens` as peer dependencies. Keep a single shared React installation in the application. `@hobiui/icons` also uses React as a peer dependency.
+
+<h2 id="load-styles">4. Load the stylesheets</h2>
+
+Import both stylesheets once from your application entry point. Keep the token stylesheet first:
+
+<CodeBlock code={styleImports} label="Copy stylesheet imports" />
+
+For frameworks that use a global CSS entry point, import the stylesheets there instead. Do not add the package stylesheet separately on every page.
+
+If you prefer CSS imports, add this to your global stylesheet:
+
+<CodeBlock code={'@import "@hobiui/tokens/index.css";'} label="Copy token CSS import" />
+
+<h2 id="use-component">5. Render a component</h2>
+
+Import components from the package root:
+
+<CodeBlock code={componentExample} label="Copy component example" />
+
+If the component appears unstyled, confirm that both CSS imports resolve and that the tokens stylesheet loads before the component stylesheet. Continue to [Quick start](?page=quick-start), or see the [React package README](https://github.com/HobiqoraLabs/hobiui/tree/main/packages/react#readme) and [tokens package README](https://github.com/HobiqoraLabs/hobiui/tree/main/packages/tokens#readme).

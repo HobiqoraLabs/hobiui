@@ -1,0 +1,44 @@
+# Migration guide
+
+Hobi UI is its own component library. It is not a drop-in replacement for Chakra UI, and it does not provide Chakra's provider, styling props, hooks, or component API. Migrate deliberately: install the Hobi UI packages, load their styles, then replace components and styling in small sections.
+
+<h2 id="from-chakra">From an app that used Chakra UI</h2>
+
+Install the Hobi UI packages and load their stylesheets from the application entry point:
+
+```sh
+npm install @hobiui/react @hobiui/tokens
+```
+
+```tsx
+import "@hobiui/tokens/index.css";
+import "@hobiui/react/style.css";
+```
+
+Replace imports component by component. For example, import `Button` from `@hobiui/react`, then translate Chakra-specific props into the Hobi UI API and ordinary CSS. Hobi UI components expose documented props and forward applicable native HTML attributes; they do not interpret Chakra props such as `colorScheme`, `isLoading`, or style props.
+
+<h2 id="token-names">Update token names</h2>
+
+If your app still has `--chakra-*` overrides, map them to the semantic Hobi UI token names listed on [Design tokens](?page=design-tokens). Published Hobi UI tokens use the `--hobiui-*` prefix. Load `@hobiui/tokens/index.css` before your overrides.
+
+Do not mechanically rename every old variable: check the new token list and map each value to the equivalent semantic role. Remove legacy Chakra stylesheets after the corresponding components and tokens have been migrated.
+
+<h2 id="from-workspace">From the former local workspace setup</h2>
+
+If an app previously relied on local workspace packages, install the published packages in the consuming project and use only public exports:
+
+```sh
+npm install @hobiui/react @hobiui/tokens @hobiui/icons
+```
+
+Update imports such as `@hobiui/react/.../src/...` to the documented root import, for example `import { Button } from "@hobiui/react"`. Import icons from `@hobiui/icons` and token styles from `@hobiui/tokens/index.css`.
+
+<h2 id="migration-checklist">Migration checklist</h2>
+
+- Confirm the app uses React 18 or 19.
+- Install the packages the app actually uses.
+- Load the token stylesheet before the component stylesheet.
+- Replace Chakra-specific component props and styling props with supported Hobi UI props and CSS.
+- Update `--chakra-*` overrides after checking the semantic token reference.
+- Check labels, keyboard behavior, focus visibility, and color contrast after each component swap.
+- Remove the old Chakra provider and dependencies only after no migrated feature relies on them.

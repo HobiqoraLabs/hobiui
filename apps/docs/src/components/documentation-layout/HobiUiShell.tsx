@@ -37,7 +37,7 @@ const logoDots = Array.from({ length: 64 }, (_, index) => {
 
 /** Documentation chrome and the site's monument artwork. */
 export default function HobiUiShell() {
-  const [activePage, setActivePage] = useState("design-tokens");
+  const [activePage, setActivePage] = useState("introduction");
   const [searchQuery, setSearchQuery] = useState("");
   const [isMobileNavigationOpen, setIsMobileNavigationOpen] = useState(false);
   const [isMobileOutlineOpen, setIsMobileOutlineOpen] = useState(false);
@@ -314,7 +314,7 @@ export default function HobiUiShell() {
         </dialog>
 
         <main className="hobiui-workspace" id="hobiui-main-content" tabIndex={-1}>
-          <DocumentationContent pageId={activePage} />
+          <DocumentationContent pageId={activePage} onNavigate={navigateToChapter} />
           <ChapterNavigation
             previousChapter={previousChapter}
             nextChapter={nextChapter}

@@ -63,13 +63,33 @@ export function DocumentationOutline({
   );
 }
 
-export default function DocumentationContent({ pageId }: { pageId: string }) {
+export default function DocumentationContent({
+  pageId,
+  onNavigate,
+}: {
+  pageId: string;
+  onNavigate?: (pageId: string) => void;
+}) {
   const Document = getDocument(pageId);
 
   if (!Document) return null;
 
   return (
-    <article className={`hobiui-docs-page hobiui-docs-page--${pageId}`} key={pageId}>
+    <article
+      className={`hobiui-docs-page hobiui-docs-page--${pageId}`}
+      key={pageId}
+      onClick={(event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const link = target.closest<HTMLAnchorElement>('a[href^="?page="]');
+        if (!link) return;
+
+        const destination = new URL(link.href, window.location.href).searchParams.get("page");
+        if (!destination) return;
+        event.preventDefault();
+        onNavigate?.(destination);
+      }}
+    >
       <Document />
     </article>
   );
