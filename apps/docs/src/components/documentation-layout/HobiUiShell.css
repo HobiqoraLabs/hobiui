@@ -31,7 +31,33 @@
 }
 
 .hobiui-brand { white-space: nowrap; }
-.hobiui-brand__mark { display: block; flex: 0 0 auto; width: clamp(24px, 2vw, 31px); height: clamp(24px, 2vw, 31px); fill: var(--hobiui-brand-blue); }
+.hobiui-brand__mark {
+  --hobiui-logo-stop-1: #312E81;
+  --hobiui-logo-stop-2: #4338CA;
+  --hobiui-logo-stop-3: #5B4CF5;
+  --hobiui-logo-accent: #F25C05;
+  display: block;
+  flex: 0 0 auto;
+  width: clamp(24px, 2vw, 31px);
+  height: clamp(24px, 2vw, 31px);
+}
+
+:root[data-theme="dark"] .hobiui-brand__mark {
+  --hobiui-logo-stop-1: #818CF8;
+  --hobiui-logo-stop-2: #6366F1;
+  --hobiui-logo-stop-3: #A5B4FC;
+  --hobiui-logo-accent: #FF8533;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hobiui-brand__mark {
+    --hobiui-logo-stop-1: #818CF8;
+    --hobiui-logo-stop-2: #6366F1;
+    --hobiui-logo-stop-3: #A5B4FC;
+    --hobiui-logo-accent: #FF8533;
+  }
+}
+
 .hobiui-brand__name { margin-left: clamp(6px, .8vw, 12px); color: var(--hobiui-color-text-strong); font-family: var(--hobiui-font-serif); font-size: clamp(1.125rem, 1.56vw, 1.5rem); font-weight: 700; line-height: 1; letter-spacing: -.035em; }
 
 .hobiui-version-menu {

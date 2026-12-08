@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none" role="img" aria-label="HobiUI Logo">
+  <style>
+    .hobiui-stop-1 { stop-color: #312E81; }
+    .hobiui-stop-2 { stop-color: #4338CA; }
+    .hobiui-stop-3 { stop-color: #5B4CF5; }
+    .hobiui-accent { fill: #F25C05; }
+    @media (prefers-color-scheme: dark) {
+      .hobiui-stop-1 { stop-color: #818CF8; }
+      .hobiui-stop-2 { stop-color: #6366F1; }
+      .hobiui-stop-3 { stop-color: #A5B4FC; }
+      .hobiui-accent { fill: #FF8533; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="hobiui-indigo" x1="10" y1="10" x2="190" y2="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" class="hobiui-stop-1" stop-color="#312E81" />
+      <stop offset="50%" class="hobiui-stop-2" stop-color="#4338CA" />
+      <stop offset="100%" class="hobiui-stop-3" stop-color="#5B4CF5" />
+    </linearGradient>
+  </defs>
+  <path d="M50 48H72V89H128V48H150V152H128V111H72V152H50Z" fill="url(#hobiui-indigo)" />
+  <path d="M89 77V42A32 32 0 0 1 121 10H190A22 22 0 0 1 168 32H121A10 10 0 0 0 111 42V77Z" fill="url(#hobiui-indigo)" />
+  <path d="M111 123V158A32 32 0 0 1 79 190H10A22 22 0 0 1 32 168H79A10 10 0 0 0 89 158V123Z" fill="url(#hobiui-indigo)" />
+  <path d="M10 10A22 22 0 0 1 32 32V81A8 8 0 0 0 40 89V111A30 30 0 0 1 10 81Z" fill="url(#hobiui-indigo)" />
+  <path d="M190 190A22 22 0 0 1 168 168V119A8 8 0 0 0 160 111V89A30 30 0 0 1 190 119Z" fill="url(#hobiui-indigo)" />
+  <circle cx="61" cy="21" r="10.5" class="hobiui-accent" fill="#F25C05" />
+  <circle cx="179" cy="61" r="10.5" class="hobiui-accent" fill="#F25C05" />
+  <circle cx="21" cy="139" r="10.5" class="hobiui-accent" fill="#F25C05" />
+  <circle cx="139" cy="179" r="10.5" class="hobiui-accent" fill="#F25C05" />
+</svg>
