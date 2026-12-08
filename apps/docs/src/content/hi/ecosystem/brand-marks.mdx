@@ -1,0 +1,21 @@
+import CodeBlock from "../../../components/code-block/CodeBlock";
+
+export const marksExample = `import { DotGridMark, InteractivePixels, PixelDivider } from "@hobiui/react";
+
+<DotGridMark size={28} tone="civic" title="होबिकोरा प्रतीक" />
+<PixelDivider variant="accent" />
+<InteractivePixels src="/monument.png" ariaLabel="इंडिया गेट पिक्सेल कला" />`;
+
+# ब्रांड चिह्न व पिक्सेल (DotGridMark, PixelDivider)
+
+`DotGridMark`, `PixelDivider` और `InteractivePixels` होबिकोरा की विशिष्ट डॉट-मैट्रिक्स और पिक्सेल पहचान को लोगो, विभाजकों और स्मारक कला में लाते हैं।
+
+<h2 id="usage">उपयोग</h2>
+
+<CodeBlock code={marksExample} label="ब्रांड चिह्न उदाहरण कॉपी करें" />
+
+<h2 id="guidance">दिशानिर्देश</h2>
+
+- हल्के केसरिया और हरे कोनों के लिए `DotGridMark` पर `tone="civic"` का उपयोग करें।
+- `PixelDivider` सजावटी विभाजक है (`aria-hidden="true"` स्वतः लागू होता है)।
+- `InteractivePixels` यूज़र की `prefers-reduced-motion` सेटिंग का सम्मान करता है।

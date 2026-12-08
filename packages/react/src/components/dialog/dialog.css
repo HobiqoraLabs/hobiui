@@ -15,8 +15,8 @@
 .hobiui-dialog::backdrop { background: rgb(9 26 54 / 42%); }
 .hobiui-dialog__header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--hobiui-space-4); padding: var(--hobiui-space-6); border-bottom: 1px solid var(--hobiui-color-border-subtle); }
 .hobiui-dialog__heading { min-width: 0; }
-.hobiui-dialog__heading h2 { margin: 0; color: var(--hobiui-color-text-strong); font-size: var(--hobiui-font-size-lg); line-height: 1.35; }
-.hobiui-dialog__heading p { margin: 6px 0 0; color: var(--hobiui-color-text-muted); font-size: var(--hobiui-font-size-md); line-height: 1.5; }
+.hobiui-dialog__heading h2 { margin: 0; color: var(--hobiui-color-text-strong); font-size: var(--hobiui-font-size-lg); line-height: var(--hobiui-line-height-heading, 1.35); letter-spacing: var(--hobiui-letter-spacing-heading, normal); }
+.hobiui-dialog__heading p { margin: 6px 0 0; color: var(--hobiui-color-text-muted); font-size: var(--hobiui-font-size-md); line-height: var(--hobiui-line-height-body, 1.5); }
 .hobiui-dialog__close { flex: 0 0 auto; width: 36px; min-height: 36px; padding: 0; font-size: 1.5rem; }
 .hobiui-dialog__body { padding: var(--hobiui-space-6); }
 .hobiui-dialog__footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--hobiui-space-2); padding: var(--hobiui-space-4) var(--hobiui-space-6); border-top: 1px solid var(--hobiui-color-border-subtle); background: var(--hobiui-color-surface-subtle); }

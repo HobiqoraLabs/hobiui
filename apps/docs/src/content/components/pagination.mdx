@@ -1,0 +1,22 @@
+import CodeBlock from "../../components/code-block/CodeBlock";
+import { PaginationPlayground } from "../../components/component-playground/PortalPlaygrounds";
+
+export const paginationExample = `import { Pagination } from "@hobiui/react";
+
+<Pagination
+  currentPage={page}
+  totalPages={12}
+  onPageChange={(nextPage) => setPage(nextPage)}
+/>`;
+
+# Pagination
+
+`Pagination` provides ellipsis-aware page controls with localized Previous/Next buttons (`en-IN` and `hi-IN`) and `aria-current="page"` on the active page button.
+
+<h2 id="playground">Playground</h2>
+
+<PaginationPlayground />
+
+<h2 id="usage">Usage</h2>
+
+<CodeBlock code={paginationExample} />

@@ -1,0 +1,24 @@
+import CodeBlock from "../../../components/code-block/CodeBlock";
+import { SummaryListPlayground } from "../../../components/component-playground/PortalPlaygrounds";
+
+export const summaryExample = `import { SummaryList } from "@hobiui/react";
+
+<SummaryList
+  rows={[
+    { label: "पूरा नाम", value: "आरव शर्मा", onAction: () => editStep(0) },
+    { label: "मोबाइल", value: "+91 98765 43210", onAction: () => editStep(0) },
+    { label: "राज्य", value: "उत्तर प्रदेश" },
+  ]}
+/>`;
+
+# SummaryList (सारांश सूची)
+
+`SummaryList` बहु-चरणीय पोर्टल फॉर्म में अंतिम सबमिशन से पहले भरे गए विवरणों की समीक्षा और संपादन ("बदलें") के लिए व्यवस्थित पंक्तियां दिखाता है।
+
+<h2 id="playground">प्लेग्राउंड</h2>
+
+<SummaryListPlayground />
+
+<h2 id="usage">उपयोग</h2>
+
+<CodeBlock code={summaryExample} label="SummaryList उदाहरण कॉपी करें" />

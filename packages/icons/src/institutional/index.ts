@@ -1,0 +1,12 @@
+export { AgricultureIcon } from "./agriculture";
+export { AshokaChakraIcon } from "./ashoka-chakra";
+export { CitizenServicesIcon } from "./citizen-services";
+export { DigitalPaymentIcon } from "./digital-payment";
+export { DocumentVerifiedIcon } from "./document-verified";
+export { HeritageIcon } from "./heritage";
+export { IndiaGateIcon } from "./india-gate";
+export { InstitutionIcon } from "./institution";
+export { LanguageIndicIcon } from "./language-indic";
+export { LotusIcon } from "./lotus";
+export { NamasteIcon } from "./namaste";
+export { RupeeIcon } from "./rupee";

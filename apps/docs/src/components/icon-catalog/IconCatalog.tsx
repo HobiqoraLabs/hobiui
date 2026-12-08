@@ -1,10 +1,13 @@
 import { useEffect, useMemo, useRef, useState, type ComponentType } from "react";
-import { Button } from "@hobiui/react";
+import { Button, useHobiLocale } from "@hobiui/react";
 import type { IconProps } from "@hobiui/icons";
+import { docsStrings } from "../../config/i18n";
 import {
   AccessibilityIcon,
+  AgricultureIcon,
   ArrowLeftIcon,
   ArrowRightIcon,
+  AshokaChakraIcon,
   BoltIcon,
   BoxIcon,
   ButtonIcon,
@@ -14,26 +17,36 @@ import {
   ChevronLeftIcon,
   ChevronRightIcon,
   ChevronUpIcon,
+  CitizenServicesIcon,
   CloseIcon,
   CopyIcon,
   DialogIcon,
+  DigitalPaymentIcon,
+  DocumentVerifiedIcon,
   ErrorIcon,
   FolderIcon,
   GithubIcon,
   GlobeIcon,
   GridIcon,
+  HeritageIcon,
   HomeIcon,
   ImageIcon,
+  IndiaGateIcon,
   InfoIcon,
   InputIcon,
+  InstitutionIcon,
+  LanguageIndicIcon,
   LayersIcon,
   LoadingIcon,
+  LotusIcon,
   MenuIcon,
   MoonIcon,
+  NamasteIcon,
   PackageIcon,
   PaletteIcon,
   RadioIcon,
   RefreshIcon,
+  RupeeIcon,
   SearchIcon,
   SelectIcon,
   SuccessIcon,
@@ -48,7 +61,7 @@ import {
 } from "@hobiui/icons";
 import "./IconCatalog.css";
 
-type IconCategory = "Core UI" | "Navigation" | "Forms" | "Feedback";
+type IconCategory = "Core UI" | "Navigation" | "Forms" | "Feedback" | "Institutional";
 
 interface IconCatalogItem {
   name: string;
@@ -120,11 +133,26 @@ const iconItems: IconCatalogItem[] = [
   iconItem("ErrorIcon", "Feedback", "Error", "failure invalid", ErrorIcon),
   iconItem("InfoIcon", "Feedback", "Information", "details help", InfoIcon),
   iconItem("LoadingIcon", "Feedback", "Loading", "progress refresh", LoadingIcon),
+  iconItem("RupeeIcon", "Institutional", "Indian Rupee", "currency inr money payment रुपया", RupeeIcon),
+  iconItem("LanguageIndicIcon", "Institutional", "Indic language", "hindi devanagari translate भाषा हिन्दी", LanguageIndicIcon),
+  iconItem("DigitalPaymentIcon", "Institutional", "Digital payment", "upi qr rupee scan भुगतान", DigitalPaymentIcon),
+  iconItem("AshokaChakraIcon", "Institutional", "Ashoka Chakra", "wheel civic india प्रतीक चक्र", AshokaChakraIcon),
+  iconItem("LotusIcon", "Institutional", "Lotus", "heritage culture flower कमल", LotusIcon),
+  iconItem("IndiaGateIcon", "Institutional", "India Gate", "monument delhi landmark इंडिया गेट", IndiaGateIcon),
+  iconItem("InstitutionIcon", "Institutional", "Institution", "civic governance building कार्यालय", InstitutionIcon),
+  iconItem("HeritageIcon", "Institutional", "Heritage pavilion", "tourism monument culture विरासत", HeritageIcon),
+  iconItem("CitizenServicesIcon", "Institutional", "Citizen services", "public portal help नागरिक सेवा", CitizenServicesIcon),
+  iconItem("AgricultureIcon", "Institutional", "Agriculture", "farming crop rural कृषि", AgricultureIcon),
+  iconItem("DocumentVerifiedIcon", "Institutional", "Verified document", "certificate record प्रमाणपत्र", DocumentVerifiedIcon),
+  iconItem("NamasteIcon", "Institutional", "Namaste", "greeting welcome respect नमस्ते", NamasteIcon),
 ];
 
-const categories: IconCategory[] = ["Core UI", "Navigation", "Forms", "Feedback"];
+const categories: IconCategory[] = ["Core UI", "Navigation", "Forms", "Feedback", "Institutional"];
 
 export default function IconCatalog() {
+  const { locale } = useHobiLocale();
+  const lang = locale.toLowerCase().startsWith("hi") ? "hi" : "en";
+  const t = docsStrings[lang].iconCatalog;
   const [query, setQuery] = useState("");
   const [copiedIcon, setCopiedIcon] = useState("");
   const [copyFailed, setCopyFailed] = useState(false);
@@ -172,15 +200,15 @@ export default function IconCatalog() {
           type="search"
           value={query}
           onChange={(event) => setQuery(event.currentTarget.value)}
-          placeholder="Search icons..."
-          aria-label="Search icons"
+          placeholder={t.searchPlaceholder}
+          aria-label={t.searchAriaLabel}
         />
-        <span>{groups.reduce((total, group) => total + group.icons.length, 0)} icons</span>
+        <span>{t.countLabel(groups.reduce((total, group) => total + group.icons.length, 0))}</span>
       </label>
 
       {groups.length > 0 ? groups.map(({ category, icons }) => (
         <section className="hobiui-icon-catalog__group" key={category}>
-          <h3>{category}</h3>
+          <h3>{t.categories[category]}</h3>
           <div className="hobiui-icon-catalog__grid">
             {icons.map((item) => (
               <div className="hobiui-icon-catalog__item" key={item.name}>
@@ -192,8 +220,8 @@ export default function IconCatalog() {
                   size="sm"
                   className="hobiui-icon-catalog__copy"
                   type="button"
-                  aria-label={copiedIcon === item.name ? `${item.name} copied` : `Copy ${item.name} example`}
-                  title="Copy import and JSX"
+                  aria-label={t.copyAriaLabel(item.name, copiedIcon === item.name)}
+                  title={t.copyTitle}
                   onClick={() => void copySnippet(item)}
                 >
                   {copiedIcon === item.name ? <CheckIcon /> : <CopyIcon />}
@@ -203,11 +231,11 @@ export default function IconCatalog() {
           </div>
         </section>
       )) : (
-        <p className="hobiui-icon-catalog__empty">No icons match “{query}”.</p>
+        <p className="hobiui-icon-catalog__empty">{t.emptyMessage(query)}</p>
       )}
 
       <span className="hobiui-icon-catalog__status" role="status" aria-live="polite">
-        {copyFailed ? "Copy failed. Check clipboard permissions and try again." : copiedIcon ? `${copiedIcon} example copied.` : ""}
+        {copyFailed ? t.copyFailed : copiedIcon ? t.copiedStatus(copiedIcon) : ""}
       </span>
     </div>
   );

@@ -1,0 +1,31 @@
+import CodeBlock from "../../../components/code-block/CodeBlock";
+import { ShellPreviewPlayground } from "../../../components/component-playground/PortalPlaygrounds";
+
+export const shellExample = `import { PageContainer, PageHeader, SiteFooter, SiteHeader } from "@hobiui/react";
+
+<SiteHeader
+  siteName="जन सेवा पोर्टल"
+  subtitle="होबिकोरा इकोसिस्टम"
+  navItems={[
+    { label: "मुख्य पृष्ठ", href: "/", current: true },
+    { label: "योजनाएं", href: "/schemes" },
+  ]}
+/>
+<main id="main-content" tabIndex={-1}>
+  <PageContainer size="lg">
+    <PageHeader title="नागरिक डैशबोर्ड" description="एकसमान पोर्टल अनुभव।" />
+  </PageContainer>
+</main>
+<SiteFooter siteName="होबिकोरा" legal="© 2026 होबिकोरा" />`;
+
+# SiteHeader, SiteFooter व पेज लेआउट
+
+`SiteHeader`, `PageContainer`, `PageHeader` और `SiteFooter` का उपयोग करके हर होबिकोरा वेबसाइट में एक जैसा हेडर, स्किप-लिंक, नेविगेशन और फ़ुटर संरचना रखें।
+
+<h2 id="preview">पूर्वावलोकन</h2>
+
+<ShellPreviewPlayground />
+
+<h2 id="usage">उपयोग</h2>
+
+<CodeBlock code={shellExample} label="शेल उदाहरण कॉपी करें" />

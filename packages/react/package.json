@@ -1,6 +1,6 @@
 {
   "name": "@hobiui/react",
-  "description": "Accessible React components built around Hobi UI design tokens.",
+  "description": "Hobiqora's India-first accessible React components, ecosystem shell, Hindi/English localization, and Indian formatting utilities.",
   "version": "0.1.1",
   "license": "MIT",
   "type": "module",
@@ -13,7 +13,21 @@
   "bugs": {
     "url": "https://github.com/HobiqoraLabs/hobiui/issues"
   },
-  "keywords": ["react", "ui", "component-library", "design-system", "design-tokens", "accessibility"],
+  "keywords": [
+    "react",
+    "ui",
+    "component-library",
+    "design-system",
+    "design-tokens",
+    "accessibility",
+    "hobiqora",
+    "hobiui",
+    "india",
+    "hindi",
+    "devanagari",
+    "i18n",
+    "institutional-ui"
+  ],
   "types": "./dist/types/index.d.ts",
   "files": ["dist"],
   "sideEffects": ["**/*.css"],

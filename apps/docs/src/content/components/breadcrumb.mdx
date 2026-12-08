@@ -1,0 +1,24 @@
+import CodeBlock from "../../components/code-block/CodeBlock";
+import { BreadcrumbPlayground } from "../../components/component-playground/PortalPlaygrounds";
+
+export const breadcrumbExample = `import { Breadcrumb } from "@hobiui/react";
+
+<Breadcrumb
+  items={[
+    { label: "Home", href: "/" },
+    { label: "Services", href: "/services" },
+    { label: "Certificates", href: "/services/certificates" },
+  ]}
+/>`;
+
+# Breadcrumb
+
+`Breadcrumb` renders an ordered `<ol>` trail inside a `<nav>` landmark, marking the last link with `aria-current="page"` and generating decorative `/` separators in CSS.
+
+<h2 id="playground">Playground</h2>
+
+<BreadcrumbPlayground />
+
+<h2 id="usage">Usage</h2>
+
+<CodeBlock code={breadcrumbExample} />

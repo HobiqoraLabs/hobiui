@@ -1,0 +1,25 @@
+import CodeBlock from "../../../components/code-block/CodeBlock";
+import { AccordionPlayground } from "../../../components/component-playground/PortalPlaygrounds";
+
+export const accordionExample = `import { Accordion } from "@hobiui/react";
+
+<Accordion
+  exclusive
+  aria-label="सामान्य प्रश्न"
+  items={[
+    { title: "पात्रता क्या है?", content: "18 वर्ष से अधिक आयु के भारतीय निवासी आवेदन कर सकते हैं।", defaultOpen: true },
+    { title: "क्या कोई शुल्क है?", content: "ऑनलाइन आवेदन निःशुल्क है।" },
+  ]}
+/>`;
+
+# Accordion (अकॉर्डियन)
+
+`Accordion` नेटिव `<details>` और `<summary>` तत्वों से बनता है जिससे सामग्री कीबोर्ड और ब्राउज़र खोज के लिए सुलभ रहती है। एक समय में केवल एक अनुभाग खुला रखने के लिए `exclusive` का उपयोग करें।
+
+<h2 id="playground">प्लेग्राउंड</h2>
+
+<AccordionPlayground />
+
+<h2 id="usage">उपयोग</h2>
+
+<CodeBlock code={accordionExample} label="Accordion उदाहरण कॉपी करें" />

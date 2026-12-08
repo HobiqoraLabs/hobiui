@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ui.hobiqora.in/sitemap.xml
+# LLM documentation index: https://ui.hobiqora.in/llms.txt

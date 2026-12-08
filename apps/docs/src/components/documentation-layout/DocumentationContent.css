@@ -1,3 +1,7 @@
+.hobiui-docs-fallback-notice {
+  margin-block-end: var(--hobiui-space-5);
+}
+
 .hobiui-docs-page {
   width: min(100%, 900px);
   margin-inline: auto;
@@ -8,19 +12,21 @@
 .hobiui-docs-page h1 {
   margin: 0 0 var(--hobiui-space-2);
   color: var(--hobiui-color-text-strong);
-  font-size: clamp(2.25rem, 3.25vw, 3.25rem);
+  font-size: var(--hobiui-font-size-4xl, clamp(2rem, 1.4rem + 2.2vw, 3rem));
   font-weight: 750;
-  line-height: 1.06;
-  letter-spacing: -.035em;
+  line-height: var(--hobiui-line-height-heading, 1.15);
+  letter-spacing: var(--hobiui-letter-spacing-heading, -.025em);
+  text-wrap: balance;
 }
 
 .hobiui-docs-page h2 {
   margin: 26px 0 6px;
   color: var(--hobiui-color-text-strong);
-  font-size: 1.6875rem;
+  font-size: var(--hobiui-font-size-3xl, 1.6875rem);
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -.025em;
+  line-height: var(--hobiui-line-height-heading, 1.2);
+  letter-spacing: var(--hobiui-letter-spacing-heading, -.025em);
+  text-wrap: balance;
   scroll-margin-top: 24px;
 }
 
@@ -28,10 +34,10 @@
 .hobiui-docs-page li {
   color: var(--hobiui-color-text-muted);
   font-size: .9375rem;
-  line-height: 1.55;
+  line-height: var(--hobiui-line-height-body, 1.55);
 }
 
-.hobiui-docs-page > p { max-width: 72ch; margin: 0; font-size: 1rem; }
+.hobiui-docs-page > p { max-width: var(--hobiui-measure, 68ch); margin: 0; font-size: 1rem; text-wrap: pretty; }
 .hobiui-docs-page ul { display: grid; gap: 8px; padding-left: 22px; }
 .hobiui-docs-page :not(pre) > code { color: var(--hobiui-color-brand); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: .9em; }
 .hobiui-docs-page pre { max-width: 100%; overflow-x: auto; }
@@ -72,13 +78,21 @@
 .foundation-callout { margin-top: 16px; padding: 14px 16px; border: 1px solid var(--hobiui-color-info-border); border-radius: var(--hobiui-radius-control); background: var(--hobiui-color-info-subtle); color: var(--hobiui-color-text-primary); }
 .foundation-callout p { margin: 0; color: inherit; }
 
+.hobiui-docs-fallback-notice {
+  margin-block-end: var(--hobiui-space-5);
+}
+
 @media (max-width: 47.5em) {
-  .hobiui-docs-page { padding: 30px 22px 56px; }
-  .hobiui-docs-page h1 { font-size: clamp(2.125rem, 9vw, 2.75rem); }
-  .hobiui-docs-page h2 { font-size: 1.5rem; }
+  .hobiui-docs-page { padding: 26px 16px 56px; }
+  .hobiui-docs-page h1 { font-size: clamp(1.875rem, 8vw, 2.5rem); }
+  .hobiui-docs-page h2 { font-size: 1.375rem; }
   .foundation-swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .foundation-table th,
   .foundation-table td { padding: 9px 10px; }
   .hobiui-docs-page th,
   .hobiui-docs-page td { padding: 9px 10px; }
+}
+
+@media (max-width: 24em) {
+  .foundation-swatches { grid-template-columns: minmax(0, 1fr); }
 }

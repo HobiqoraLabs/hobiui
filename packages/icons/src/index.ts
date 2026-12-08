@@ -54,3 +54,18 @@ export {
   SuccessIcon,
   WarningIcon,
 } from "./feedback";
+
+export {
+  AgricultureIcon,
+  AshokaChakraIcon,
+  CitizenServicesIcon,
+  DigitalPaymentIcon,
+  DocumentVerifiedIcon,
+  HeritageIcon,
+  IndiaGateIcon,
+  InstitutionIcon,
+  LanguageIndicIcon,
+  LotusIcon,
+  NamasteIcon,
+  RupeeIcon,
+} from "./institutional";

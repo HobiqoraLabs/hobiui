@@ -1,0 +1,23 @@
+import CodeBlock from "../../../components/code-block/CodeBlock";
+import { ToastPlayground } from "../../../components/component-playground/PortalPlaygrounds";
+
+export const toastExample = `import { ToastRegion } from "@hobiui/react";
+
+<ToastRegion
+  toasts={[
+    { id: "saved", title: "सहेजा गया", description: "ड्राफ्ट सुरक्षित हो गया है।", variant: "success", duration: 4000 },
+  ]}
+  onDismiss={(id) => removeToast(id)}
+/>`;
+
+# Toast (लाइव सूचना)
+
+`ToastRegion` सुलभ `role="region"` और `aria-live` के माध्यम से अस्थायी सूचनाएं दिखाता है, और माउस होवर या कीबोर्ड फ़ोकस पर टाइमर रोक देता है।
+
+<h2 id="playground">प्लेग्राउंड</h2>
+
+<ToastPlayground />
+
+<h2 id="usage">उपयोग</h2>
+
+<CodeBlock code={toastExample} label="Toast उदाहरण कॉपी करें" />

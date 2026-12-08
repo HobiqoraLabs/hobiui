@@ -1,6 +1,10 @@
 # Hobi UI
 
-Hobi UI is an npm workspace monorepo. Reusable design-system code lives in `packages/`; the docs site consumes those packages and owns documentation-specific layout and content.
+Hobi UI (`https://ui.hobiqora.in`) is Hobiqora's India-first React design system monorepo. Reusable design-system code lives in `packages/`; the bilingual (English & Hindi) docs site consumes those packages and owns documentation-specific layout and content.
+
+- **Documentation & Live Previews**: [ui.hobiqora.in](https://ui.hobiqora.in) ([Hindi](https://ui.hobiqora.in/?lang=hi))
+- **AI Agent / LLM Index**: [ui.hobiqora.in/llms.txt](https://ui.hobiqora.in/llms.txt) · [ui.hobiqora.in/llms-full.txt](https://ui.hobiqora.in/llms-full.txt)
+- **Starter Template**: [`examples/hobiqora-starter`](./examples/hobiqora-starter/README.md)
 
 ## Workspace boundaries
 
@@ -34,9 +38,9 @@ Create a production build with `npm run build` and preview it with `npm run prev
 
 The public packages are published independently under `@hobiui`:
 
-- [`@hobiui/react`](https://www.npmjs.com/package/@hobiui/react) — React components; install `@hobiui/tokens` as well and load both stylesheets.
-- [`@hobiui/icons`](https://www.npmjs.com/package/@hobiui/icons) — tree-shakeable React SVG icons.
-- [`@hobiui/tokens`](https://www.npmjs.com/package/@hobiui/tokens) — CSS design tokens and themes.
+- [`@hobiui/react`](https://www.npmjs.com/package/@hobiui/react) — React components, Hobiqora ecosystem shell (`HobiBanner`, `SiteHeader`, `SiteFooter`), `HobiProvider` (`en-IN` / `hi-IN`), and India-first formatting/validation utilities; install `@hobiui/tokens` as well and load both stylesheets.
+- [`@hobiui/icons`](https://www.npmjs.com/package/@hobiui/icons) — tree-shakeable React SVG icons including Indian institutional motifs (`RupeeIcon`, `LanguageIndicIcon`, `IndiaGateIcon`, `AshokaChakraIcon`, `LotusIcon`, `NamasteIcon`, and more).
+- [`@hobiui/tokens`](https://www.npmjs.com/package/@hobiui/tokens) — CSS design tokens, Devanagari-safe `:lang(hi)` typography rules, and light/dark/forced-colors themes.
 
 See each package README for installation, imports, and examples. The documentation site is at [ui.hobiqora.in](https://ui.hobiqora.in).
 

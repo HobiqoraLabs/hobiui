@@ -2,12 +2,16 @@
   --hobiui-color-surface-canvas: var(--hobiui-white);
   --hobiui-color-surface-subtle: var(--hobiui-blue-50);
   --hobiui-color-surface-control: var(--hobiui-white);
+  --hobiui-color-surface-elevated: var(--hobiui-white);
+  --hobiui-color-surface-banner: var(--hobiui-blue-950);
+  --hobiui-color-on-banner: var(--hobiui-white);
   --hobiui-color-text-primary: var(--hobiui-blue-900);
   --hobiui-color-text-strong: var(--hobiui-blue-950);
   --hobiui-color-text-secondary: var(--hobiui-blue-700);
   --hobiui-color-text-muted: var(--hobiui-blue-600);
   --hobiui-color-border-subtle: var(--hobiui-blue-100);
   --hobiui-color-border-control: var(--hobiui-blue-200);
+  --hobiui-color-border-strong: var(--hobiui-blue-300);
   --hobiui-color-focus: var(--hobiui-blue-300);
   --hobiui-color-brand: var(--hobiui-brand-blue);
   --hobiui-color-brand-hover: var(--hobiui-blue-900);
@@ -15,6 +19,11 @@
   --hobiui-color-on-brand: var(--hobiui-white);
   --hobiui-color-surface-selected: color-mix(in srgb, var(--hobiui-blue-200) 78%, transparent);
   --hobiui-color-accent: var(--hobiui-saffron-500);
+  --hobiui-color-accent-text: var(--hobiui-saffron-700);
+  --hobiui-color-accent-subtle: var(--hobiui-saffron-100);
+  --hobiui-color-accent-secondary: var(--hobiui-green-700);
+  --hobiui-color-accent-secondary-subtle: var(--hobiui-green-100);
+  --hobiui-color-pixel-dot: color-mix(in srgb, var(--hobiui-color-brand) 24%, transparent);
   --hobiui-color-info: #1680ef;
   --hobiui-color-info-subtle: #f0f7ff;
   --hobiui-color-info-border: #cfe2fb;
@@ -28,4 +37,21 @@
   --hobiui-color-error-subtle: #fff4f2;
   --hobiui-color-error-border: #f4c7c3;
   --hobiui-shadow-surface: var(--hobiui-shadow-panel);
+
+  --hobiui-font-body: var(--hobiui-font-sans);
+  --hobiui-font-heading: var(--hobiui-font-serif);
+  --hobiui-line-height-ui: var(--hobiui-line-height-snug);
+  --hobiui-line-height-body: var(--hobiui-line-height-normal);
+  --hobiui-line-height-heading: var(--hobiui-line-height-tight);
+  --hobiui-letter-spacing-heading: var(--hobiui-tracking-tight);
+}
+
+/* Script-aware adjustments for Devanagari (Hindi, Marathi, Nepali, Sanskrit)
+   to preserve shirorekha continuity and prevent matra clipping. */
+:where(:lang(hi), :lang(mr), :lang(ne), :lang(sa)) {
+  --hobiui-font-body: var(--hobiui-font-devanagari);
+  --hobiui-line-height-ui: var(--hobiui-line-height-indic-ui);
+  --hobiui-line-height-body: var(--hobiui-line-height-indic-body);
+  --hobiui-line-height-heading: var(--hobiui-line-height-snug);
+  --hobiui-letter-spacing-heading: var(--hobiui-tracking-normal);
 }

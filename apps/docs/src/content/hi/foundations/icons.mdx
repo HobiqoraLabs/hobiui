@@ -1,0 +1,37 @@
+import CodeBlock from "../../../components/code-block/CodeBlock";
+import IconCatalog from "../../../components/icon-catalog/IconCatalog";
+
+export const iconExample = `import { RupeeIcon } from "@hobiui/icons";
+
+function PaymentButton() {
+  return (
+    <button type="button">
+      <RupeeIcon size={18} aria-hidden="true" />
+      राशि देखें
+    </button>
+  );
+}`;
+
+# आइकन (Icons)
+
+`@hobiui/icons` के सभी आइकन देखें, अंग्रेज़ी या हिन्दी कीवर्ड से खोजें, और किसी भी आइकन का इम्पोर्ट व JSX कोड एक क्लिक में कॉपी करें।
+
+<h2 id="install-icons">आइकन पैकेज इंस्टॉल करें</h2>
+
+`npm install @hobiui/icons` से पैकेज जोड़ें। सभी आइकन 24×24 ग्रिड और `currentColor` पर आधारित हैं।
+
+<h2 id="catalog">आइकन कैटलॉग</h2>
+
+कैटलॉग में मुख्य यूआई, नेविगेशन, फ़ॉर्म, स्थिति व संदेश, और **भारतीय व संस्थागत** श्रेणी के सभी आइकन उपलब्ध हैं।
+
+<IconCatalog />
+
+<h2 id="usage">उपयोग का उदाहरण</h2>
+
+<CodeBlock code={iconExample} label="आइकन उदाहरण कॉपी करें" />
+
+<h2 id="accessible-icons">सुलभता नियम</h2>
+
+- यदि आइकन के साथ स्पष्ट टेक्स्ट लिखा है, तो आइकन पर `aria-hidden="true"` रखें।
+- यदि बटन में केवल आइकन है, तो बटन पर `aria-label` अवश्य दें।
+- भारतीय प्रतीकों का उपयोग सम्मानजनक और कार्यात्मक संदर्भ में ही करें।

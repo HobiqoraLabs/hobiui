@@ -1,0 +1,24 @@
+import CodeBlock from "../../components/code-block/CodeBlock";
+import { HobiBannerPlayground } from "../../components/component-playground/PortalPlaygrounds";
+
+export const bannerExample = `import { HobiBanner } from "@hobiui/react";
+
+<HobiBanner
+  locales={[
+    { code: "en-IN", label: "English" },
+    { code: "hi-IN", label: "हिन्दी" },
+  ]}
+  onLocaleChange={(next) => setLocale(next)}
+/>`;
+
+# HobiBanner
+
+`HobiBanner` is the top identity strip across every Hobiqora website—analogous to national public design system banners—featuring the 8×8 `DotGridMark`, a saffron border, localized attribution, and an optional language switcher.
+
+<h2 id="preview">Interactive preview</h2>
+
+<HobiBannerPlayground />
+
+<h2 id="usage">Usage</h2>
+
+<CodeBlock code={bannerExample} />

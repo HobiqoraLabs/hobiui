@@ -1,0 +1,57 @@
+.hobiui-spinner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--hobiui-color-brand);
+}
+
+.hobiui-spinner__svg {
+  animation: hobiui-spin 0.9s linear infinite;
+}
+
+.hobiui-spinner__visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.hobiui-skeleton {
+  display: block;
+  border-radius: var(--hobiui-radius-sm);
+  background: linear-gradient(
+    90deg,
+    var(--hobiui-color-surface-subtle) 0%,
+    color-mix(in srgb, var(--hobiui-color-border-subtle) 70%, var(--hobiui-color-surface-subtle)) 50%,
+    var(--hobiui-color-surface-subtle) 100%
+  );
+  background-size: 200% 100%;
+  animation: hobiui-shimmer 1.4s ease-in-out infinite;
+}
+
+.hobiui-skeleton--circle {
+  border-radius: var(--hobiui-radius-pill);
+}
+
+.hobiui-skeleton-stack {
+  display: grid;
+  gap: var(--hobiui-space-2);
+}
+
+@keyframes hobiui-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes hobiui-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hobiui-spinner__svg,
+  .hobiui-skeleton {
+    animation: none;
+  }
+}

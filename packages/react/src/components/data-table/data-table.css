@@ -1,6 +1,6 @@
 .hobiui-data-table-wrap { width: 100%; max-width: 100%; overflow-x: auto; border: 1px solid var(--hobiui-color-border-subtle); border-radius: var(--hobiui-radius-control); }
-.hobiui-data-table { width: 100%; border-collapse: collapse; background: var(--hobiui-color-surface-canvas); color: var(--hobiui-color-text-primary); text-align: left; font-size: var(--hobiui-font-size-md); }
-.hobiui-data-table caption { padding: 12px 14px; color: var(--hobiui-color-text-secondary); text-align: left; font-weight: 600; }
+.hobiui-data-table { width: 100%; border-collapse: collapse; background: var(--hobiui-color-surface-canvas); color: var(--hobiui-color-text-primary); text-align: start; font-size: var(--hobiui-font-size-md); line-height: var(--hobiui-line-height-body, 1.5); }
+.hobiui-data-table caption { padding: 12px 14px; color: var(--hobiui-color-text-secondary); text-align: start; font-weight: 600; }
 .hobiui-data-table th,
 .hobiui-data-table td { min-width: 96px; padding: 10px 14px; border-top: 1px solid var(--hobiui-color-border-subtle); vertical-align: middle; }
 .hobiui-data-table thead { background: var(--hobiui-color-surface-subtle); color: var(--hobiui-color-text-primary); font-size: var(--hobiui-font-size-sm); }

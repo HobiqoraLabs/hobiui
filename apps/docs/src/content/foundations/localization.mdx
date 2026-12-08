@@ -1,48 +1,79 @@
 import CodeBlock from "../../components/code-block/CodeBlock";
 
-export const localizedDateExample = `const locale = navigator.language;
-const date = new Date();
+export const providerExample = `import { HobiProvider, Dialog, DataTable, formatINR } from "@hobiui/react";
 
-const formattedDate = new Intl.DateTimeFormat(locale, {
-  dateStyle: "medium",
-}).format(date);`;
+export function BilingualApp() {
+  return (
+    <HobiProvider locale="hi-IN" syncDocument>
+      <DataTable
+        caption="योजना अनुदान"
+        columns={[
+          { id: "name", header: "योजना", rowHeader: true, cell: (r) => r.name },
+          { id: "grant", header: "राशि", cell: (r) => formatINR(r.amount, { locale: "hi-IN" }) },
+        ]}
+        data={[{ name: "ग्रामीण डिजिटल केंद्र", amount: 125000 }]}
+      />
+    </HobiProvider>
+  );
+}`;
 
-export const localizedNumberExample = `const locale = navigator.language;
+export const futureLanguageExample = `import { HobiProvider } from "@hobiui/react";
 
-const amount = new Intl.NumberFormat(locale, {
-  style: "currency",
-  currency: "INR",
-}).format(1234.56);`;
+export function TamilApp({ children }: { children: React.ReactNode }) {
+  return (
+    <HobiProvider
+      locale="ta-IN"
+      locales={{
+        "ta-IN": {
+          dialog: { closeLabel: "உரையாடலை மூடு" },
+          dataTable: { emptyMessage: "காண்பிக்க தரவு இல்லை." },
+        },
+      }}
+    >
+      {children}
+    </HobiProvider>
+  );
+}`;
+
+export const indianUtilitiesExample = `import {
+  formatINR,
+  formatIndianDate,
+  formatIndianMobile,
+  isValidIndianPinCode,
+  INDIAN_STATES_AND_UTS,
+} from "@hobiui/react";
+
+formatINR(123456.5);                 // "₹1,23,456.50"
+formatIndianDate("2026-08-15");      // "15/08/2026"
+formatIndianMobile("9876543210");    // "+91 98765 43210"
+isValidIndianPinCode("110001");      // true
+INDIAN_STATES_AND_UTS.length;        // 36 (28 States + 8 UTs)`;
 
 # Localization
 
-Localization prepares the interface for different languages, writing systems, and regional conventions. Keep content flexible so translations can change length and direction without breaking the layout.
+Hobi UI ships first-class support for English (`en-IN`) and Hindi (`hi-IN`), with a lightweight provider and token architecture designed to scale cleanly to Tamil, Marathi, Bengali, Telugu, Urdu, and other Indian languages.
 
-<h2 id="translate-content">Translate interface content</h2>
+<h2 id="hobi-provider">Use HobiProvider for English and Hindi</h2>
 
-Keep user-facing text separate from layout code so it can be translated consistently. Avoid building sentences by joining fragments; word order and grammar can differ between languages. Leave room for translated labels to grow.
+Wrap your application in `HobiProvider` to supply localized labels (`Dialog`, `DataTable`, `Tabs`, `Alert`, `Breadcrumb`, `Pagination`, `Steps`, `HobiBanner`, `SiteHeader`), locale-aware Devanagari sorting in `DataTable`, and automatic `lang` / `dir` attributes so `@hobiui/tokens` applies Devanagari line-height and *shirorekha*-safe tracking.
 
-<h2 id="format-values">Format dates and numbers</h2>
+<CodeBlock code={providerExample} label="Copy HobiProvider example" />
 
-Use the browser's internationalization APIs to format dates, numbers, and currencies for the selected locale instead of hard-coding punctuation or ordering.
+<h2 id="indian-formatting">Format Indian currency, dates, and inputs</h2>
 
-<CodeBlock code={localizedDateExample} />
+`@hobiui/react` exports zero-dependency helpers for Indian lakh/crore grouping (`formatINR`, `formatIndianNumber`), `DD/MM/YYYY` dates (`formatIndianDate`), `+91` mobile formatting/validation (`formatIndianMobile`, `isValidIndianMobile`), 6-digit PIN validation (`isValidIndianPinCode`), and all 36 bilingual States and Union Territories (`INDIAN_STATES_AND_UTS`, `getIndianRegionName`).
 
-For currency, pass an ISO 4217 currency code that matches the value being shown. A locale controls formatting conventions; it does not convert the amount into another currency.
+<CodeBlock code={indianUtilitiesExample} label="Copy Indian formatting helpers" />
 
-<CodeBlock code={localizedNumberExample} />
+<h2 id="add-indian-languages">Add other Indian languages later</h2>
 
-<h2 id="right-to-left">Support right-to-left layouts</h2>
+Register additional BCP 47 locales through the `locales` prop on `HobiProvider`. Unspecified keys automatically fall back to English, and right-to-left languages such as Urdu (`ur-IN`) and Kashmiri (`ks-IN`) infer `dir="rtl"` automatically.
 
-Prefer CSS logical properties such as `margin-inline`, `padding-inline`, and `inset-inline-start` when the relationship is about reading direction. Set the document's `dir` attribute for right-to-left content, and check icon direction, alignment, and keyboard flow.
-
-<CodeBlock code={`<div lang="ar" dir="rtl">
-  <p>مثال على محتوى عربي من اليمين إلى اليسار</p>
-</div>`} />
+<CodeBlock code={futureLanguageExample} label="Copy custom Indian locale example" />
 
 <h2 id="localization-guidance">Localization guidance</h2>
 
-- Set the page language with the correct `lang` attribute.
-- Test long translations and mixed-direction text in real layouts.
-- Avoid text embedded in images and avoid assuming one language's word lengths.
-- Use locale-aware formatting for dates, numbers, and currencies.
+- Always keep `<html lang="...">` synchronized with the active language (`syncDocument` on `HobiProvider`).
+- Use `@hobiui/tokens` `:lang()` rules instead of hardcoded line-heights so Devanagari *matras* never clip inside buttons or inputs.
+- Prefer CSS logical properties (`margin-inline`, `padding-inline`, `inset-inline-start`) so layouts adapt cleanly across LTR and RTL scripts.
+- Leave room in navigation bars and buttons for translated labels to expand without wrapping awkwardly.

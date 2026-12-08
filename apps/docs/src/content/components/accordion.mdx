@@ -1,0 +1,25 @@
+import CodeBlock from "../../components/code-block/CodeBlock";
+import { AccordionPlayground } from "../../components/component-playground/PortalPlaygrounds";
+
+export const accordionExample = `import { Accordion } from "@hobiui/react";
+
+<Accordion
+  exclusive
+  aria-label="Frequently asked questions"
+  items={[
+    { title: "Who can apply?", content: "Any Indian resident above 18 years.", defaultOpen: true },
+    { title: "Is there a fee?", content: "Online submission is free of charge." },
+  ]}
+/>`;
+
+# Accordion
+
+`Accordion` builds progressive disclosure groups from native `<details>` and `<summary>` elements so content stays keyboard-accessible and searchable via browser find-in-page. Set `exclusive` to link items with a shared `name` attribute.
+
+<h2 id="playground">Playground</h2>
+
+<AccordionPlayground />
+
+<h2 id="usage">Usage</h2>
+
+<CodeBlock code={accordionExample} />

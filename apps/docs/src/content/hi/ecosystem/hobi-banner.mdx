@@ -1,0 +1,24 @@
+import CodeBlock from "../../../components/code-block/CodeBlock";
+import { HobiBannerPlayground } from "../../../components/component-playground/PortalPlaygrounds";
+
+export const bannerExample = `import { HobiBanner } from "@hobiui/react";
+
+<HobiBanner
+  locales={[
+    { code: "en-IN", label: "English" },
+    { code: "hi-IN", label: "हिन्दी" },
+  ]}
+  onLocaleChange={(next) => setLocale(next)}
+/>`;
+
+# HobiBanner (पहचान पट्टी)
+
+`HobiBanner` हर होबिकोरा वेबसाइट के सबसे ऊपर दिखाई देने वाली पहचान पट्टी है—जिसमें 8×8 `DotGridMark`, केसरिया किनारा, स्थानीयकृत श्रेय और भाषा स्विचर शामिल होता है।
+
+<h2 id="preview">लाइव पूर्वावलोकन</h2>
+
+<HobiBannerPlayground />
+
+<h2 id="usage">उपयोग</h2>
+
+<CodeBlock code={bannerExample} label="HobiBanner उदाहरण कॉपी करें" />

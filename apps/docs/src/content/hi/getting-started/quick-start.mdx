@@ -1,0 +1,60 @@
+import CodeBlock from "../../../components/code-block/CodeBlock";
+
+export const appExample = `import { useState } from "react";
+import { Button, HobiProvider, Input, isValidIndianPinCode } from "@hobiui/react";
+
+export function PinCodeForm() {
+  const [pin, setPin] = useState("");
+  const isInvalid = pin.length > 0 && !isValidIndianPinCode(pin);
+
+  return (
+    <HobiProvider locale="hi-IN" syncDocument>
+      <form onSubmit={(event) => event.preventDefault()}>
+        <label htmlFor="pin-code">पिन कोड (PIN Code)</label>
+        <Input
+          id="pin-code"
+          value={pin}
+          invalid={isInvalid}
+          onChange={(event) => setPin(event.target.value)}
+          placeholder="110001"
+        />
+        <Button type="submit" disabled={!isValidIndianPinCode(pin)}>
+          आगे बढ़ें
+        </Button>
+      </form>
+    </HobiProvider>
+  );
+}`;
+
+# त्वरित शुरुआत (Quick start)
+
+यह गाइड आपको पैकेज इंस्टॉल करने से लेकर एक हिन्दी-सक्षम React फ़ॉर्म बनाने तक ले जाती है। यदि आपने पैकेज इंस्टॉल नहीं किए हैं, तो पहले [इंस्टॉलेशन](?page=installation) पढ़ें।
+
+<h2 id="load-css">1. स्टाइलशीट जोड़ें</h2>
+
+अपनी मुख्य फ़ाइल (`src/main.tsx`) में टोकन और कॉम्पोनेंट CSS एक बार लोड करें:
+
+```tsx
+import "@hobiui/tokens/index.css";
+import "@hobiui/react/style.css";
+```
+
+<h2 id="render-component">2. हिन्दी और भारतीय सत्यापन के साथ फ़ॉर्म</h2>
+
+`HobiProvider` के साथ `Input`, `Button` और भारतीय पिन कोड सत्यापन (`isValidIndianPinCode`) का उपयोग करें:
+
+<CodeBlock code={appExample} label="फ़ॉर्म उदाहरण कॉपी करें" />
+
+<h2 id="add-icons">3. भारतीय आइकन जोड़ें</h2>
+
+```tsx
+import { Button } from "@hobiui/react";
+import { RupeeIcon } from "@hobiui/icons";
+
+<Button>
+  <RupeeIcon aria-hidden="true" size={18} />
+  भुगतान देखें
+</Button>
+```
+
+सभी आइकन देखने के लिए [आइकन कैटलॉग](?page=icons) पर जाएं।

@@ -1,12 +1,14 @@
 import { ChevronRightIcon } from "@hobiui/icons";
 import { Button } from "@hobiui/react";
-import { navigationSections } from "../../config/navigation";
+import { docsStrings, type DocsLang } from "../../config/i18n";
+import { getNavigationLabel, getSectionTitle, navigationSections } from "../../config/navigation";
 import "./DocumentationSidebar.css";
 
 interface DocumentationSidebarProps {
   navId: string;
   activePage: string;
   searchQuery: string;
+  lang: DocsLang;
   onPageChange: (pageId: string) => void;
 }
 
@@ -14,15 +16,17 @@ export default function DocumentationSidebar({
   navId,
   activePage,
   searchQuery,
+  lang,
   onPageChange,
 }: DocumentationSidebarProps) {
+  const t = docsStrings[lang];
   const query = searchQuery.trim().toLocaleLowerCase();
   const visibleSections = query
     ? navigationSections
         .map((section) => ({
           ...section,
           items: section.items.filter((item) =>
-            item.label.toLocaleLowerCase().includes(query),
+            `${item.label} ${item.labelHi}`.toLocaleLowerCase().includes(query),
           ),
         }))
         .filter((section) => section.items.length > 0)
@@ -33,12 +37,12 @@ export default function DocumentationSidebar({
       <nav
         id={navId}
         className="hobiui-sidebar"
-        aria-label="Documentation"
+        aria-label={t.sidebarAriaLabel}
       >
         {visibleSections.length > 0 ? (
           visibleSections.map((section) => (
             <section className="hobiui-sidebar__section" key={section.id}>
-              <h2 className="hobiui-sidebar__heading">{section.title}</h2>
+              <h2 className="hobiui-sidebar__heading">{getSectionTitle(section, lang)}</h2>
               <ul className="hobiui-sidebar__items">
                 {section.items.map((item) => {
                   const isActive = activePage === item.id;
@@ -55,7 +59,7 @@ export default function DocumentationSidebar({
                         onClick={() => onPageChange(item.id)}
                       >
                         <ItemIcon size={17} className="hobiui-nav-icon" />
-                        <span>{item.label}</span>
+                        <span>{getNavigationLabel(item, lang)}</span>
                         {!isActive && (
                           <ChevronRightIcon className="hobiui-sidebar__chevron" />
                         )}
@@ -67,7 +71,7 @@ export default function DocumentationSidebar({
             </section>
           ))
         ) : (
-          <p className="hobiui-sidebar__empty">No pages match “{searchQuery}”.</p>
+          <p className="hobiui-sidebar__empty">{t.noPagesMatch(searchQuery)}</p>
         )}
       </nav>
     </div>

@@ -1,4 +1,6 @@
 import { useEffect, useState, type ComponentType } from "react";
+import { Alert } from "@hobiui/react";
+import { docsStrings, type DocsLang } from "../../config/i18n";
 import "./DocumentationContent.css";
 
 type MdxModule = { default: ComponentType };
@@ -7,17 +9,31 @@ const mdxModules = import.meta.glob("../../content/**/*.mdx", {
   eager: true,
 }) as Record<string, MdxModule>;
 
-function getDocument(pageId: string) {
-  return Object.entries(mdxModules).find(([path]) => path.endsWith(`/${pageId}.mdx`))?.[1].default;
+function getDocument(pageId: string, lang: DocsLang): { Document?: ComponentType; isFallback: boolean } {
+  if (lang === "hi") {
+    const hindiMatch = Object.entries(mdxModules).find(
+      ([path]) => path.includes("/content/hi/") && path.endsWith(`/${pageId}.mdx`),
+    )?.[1].default;
+    if (hindiMatch) return { Document: hindiMatch, isFallback: false };
+  }
+
+  const englishMatch = Object.entries(mdxModules).find(
+    ([path]) => !path.includes("/content/hi/") && path.endsWith(`/${pageId}.mdx`),
+  )?.[1].default;
+
+  return { Document: englishMatch, isFallback: lang === "hi" && Boolean(englishMatch) };
 }
 
 export function DocumentationOutline({
   pageId,
+  lang,
   onNavigate,
 }: {
   pageId: string;
+  lang: DocsLang;
   onNavigate?: () => void;
 }) {
+  const t = docsStrings[lang];
   const [headings, setHeadings] = useState<Array<{ id: string; label: string }>>([]);
   const [currentSection, setCurrentSection] = useState("");
 
@@ -43,12 +59,12 @@ export function DocumentationOutline({
 
     headingElements.forEach((heading) => observer.observe(heading));
     return () => observer.disconnect();
-  }, [pageId]);
+  }, [pageId, lang]);
 
   if (headings.length === 0) return null;
 
   return (
-    <nav className="docs-outline" aria-label="Page sections">
+    <nav className="docs-outline" aria-label={t.pageSectionsAriaLabel}>
       {headings.map(({ id, label }) => (
         <a
           href={`#${id}`}
@@ -65,19 +81,23 @@ export function DocumentationOutline({
 
 export default function DocumentationContent({
   pageId,
+  lang,
   onNavigate,
 }: {
   pageId: string;
+  lang: DocsLang;
   onNavigate?: (pageId: string) => void;
 }) {
-  const Document = getDocument(pageId);
+  const t = docsStrings[lang];
+  const { Document, isFallback } = getDocument(pageId, lang);
 
   if (!Document) return null;
 
   return (
     <article
       className={`hobiui-docs-page hobiui-docs-page--${pageId}`}
-      key={pageId}
+      key={`${lang}-${pageId}`}
+      lang={isFallback ? "en" : lang}
       onClick={(event) => {
         const target = event.target;
         if (!(target instanceof Element)) return;
@@ -90,6 +110,16 @@ export default function DocumentationContent({
         onNavigate?.(destination);
       }}
     >
+      {isFallback && (
+        <Alert
+          variant="info"
+          title={t.fallbackNoticeTitle}
+          lang={lang}
+          className="hobiui-docs-fallback-notice"
+        >
+          {t.fallbackNoticeBody}
+        </Alert>
+      )}
       <Document />
     </article>
   );

@@ -1,0 +1,29 @@
+# Hobi UI (Hobiqora Design System)
+
+> Official India-first React design system by Hobiqora (`https://ui.hobiqora.in`) for building consistent, recognizable, bilingual (English & Hindi) institutional and product websites.
+
+- Website: https://ui.hobiqora.in/
+- Hindi Documentation: https://ui.hobiqora.in/?lang=hi
+- Full LLM Reference: https://ui.hobiqora.in/llms-full.txt
+- Source Repository: https://github.com/HobiqoraLabs/hobiui
+
+## Packages
+
+- `@hobiui/react` (`https://www.npmjs.com/package/@hobiui/react`) — Accessible React 18/19 components, `HobiProvider` (`en-IN` / `hi-IN`), Hobiqora ecosystem shell (`HobiBanner`, `SiteHeader`, `SiteFooter`, `PageContainer`, `PageHeader`), brand marks (`DotGridMark`, `PixelDivider`, `InteractivePixels`), and India-first formatting/validation helpers.
+- `@hobiui/tokens` (`https://www.npmjs.com/package/@hobiui/tokens`) — CSS design tokens, navy/saffron/green institutional palette, light/dark/forced-colors themes, and Devanagari-safe `:lang(hi)` typography rules.
+- `@hobiui/icons` (`https://www.npmjs.com/package/@hobiui/icons`) — Tree-shakeable 24x24 React SVG icons including Core UI, Navigation, Forms, Feedback, and Indian Institutional icons (`RupeeIcon`, `LanguageIndicIcon`, `DigitalPaymentIcon`, `AshokaChakraIcon`, `LotusIcon`, `IndiaGateIcon`, `InstitutionIcon`, `HeritageIcon`, `CitizenServicesIcon`, `AgricultureIcon`, `DocumentVerifiedIcon`, `NamasteIcon`).
+
+## Key Documentation Pages
+
+- [Introduction](https://ui.hobiqora.in/?page=introduction&lang=en) | [परिचय (Hindi)](https://ui.hobiqora.in/?page=introduction&lang=hi)
+- [Installation](https://ui.hobiqora.in/?page=installation&lang=en) | [इंस्टॉलेशन (Hindi)](https://ui.hobiqora.in/?page=installation&lang=hi)
+- [Quick Start](https://ui.hobiqora.in/?page=quick-start&lang=en) | [त्वरित शुरुआत (Hindi)](https://ui.hobiqora.in/?page=quick-start&lang=hi)
+- [Hobiqora Ecosystem](https://ui.hobiqora.in/?page=hobiqora-ecosystem&lang=en) | [होबिकोरा इकोसिस्टम (Hindi)](https://ui.hobiqora.in/?page=hobiqora-ecosystem&lang=hi)
+- [Localization & Hindi](https://ui.hobiqora.in/?page=localization&lang=en) | [स्थानीयकरण व हिन्दी (Hindi)](https://ui.hobiqora.in/?page=localization&lang=hi)
+- [Design Tokens](https://ui.hobiqora.in/?page=design-tokens&lang=en)
+- [Icons Catalog](https://ui.hobiqora.in/?page=icons&lang=en) | [आइकन कैटलॉग (Hindi)](https://ui.hobiqora.in/?page=icons&lang=hi)
+- [HobiProvider](https://ui.hobiqora.in/?page=hobi-provider&lang=en)
+- [HobiBanner](https://ui.hobiqora.in/?page=hobi-banner&lang=en)
+- [SiteHeader & SiteFooter](https://ui.hobiqora.in/?page=site-shell&lang=en)
+- [FormField & Textarea](https://ui.hobiqora.in/?page=form-field&lang=en)
+- [DataTable](https://ui.hobiqora.in/?page=data-table&lang=en)

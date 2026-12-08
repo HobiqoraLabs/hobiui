@@ -1,0 +1,23 @@
+import CodeBlock from "../../components/code-block/CodeBlock";
+import { ToastPlayground } from "../../components/component-playground/PortalPlaygrounds";
+
+export const toastExample = `import { ToastRegion } from "@hobiui/react";
+
+<ToastRegion
+  toasts={[
+    { id: "saved", title: "Saved", description: "Draft saved successfully.", variant: "success", duration: 4000 },
+  ]}
+  onDismiss={(id) => removeToast(id)}
+/>`;
+
+# Toast
+
+`ToastRegion` renders stackable notifications inside an accessible `role="region"` with live-region announcements, explicit keyboard-focusable dismiss buttons, and automatic timer pausing on hover or focus.
+
+<h2 id="playground">Playground</h2>
+
+<ToastPlayground />
+
+<h2 id="usage">Usage</h2>
+
+<CodeBlock code={toastExample} />
