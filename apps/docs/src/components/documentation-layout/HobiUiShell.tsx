@@ -9,7 +9,7 @@ import {
   SearchIcon,
   SunIcon,
 } from "@hobiui/icons";
-import { DotGridMark, HobiProvider, InteractivePixels } from "@hobiui/react";
+import { HobiProvider, InteractivePixels } from "@hobiui/react";
 import leftRailArtwork from "../../assets/hobiui-left-rail.png";
 import leftRailArtworkDark from "../../assets/hobiui-left-rail.dark.png";
 import rightRailArtwork from "../../assets/hobiui-right-rail.png";
@@ -19,6 +19,7 @@ import { getNavigationLabel, navigationSections } from "../../config/navigation"
 import ChapterNavigation from "./ChapterNavigation";
 import DocumentationContent, { DocumentationOutline } from "./DocumentationContent";
 import DocumentationSidebar from "./DocumentationSidebar";
+import HobiLogo from "./HobiLogo";
 import "./HobiUiShell.css";
 
 import iconsPkg from "../../../../../packages/icons/package.json";
@@ -270,7 +271,7 @@ export default function HobiUiShell() {
         <header className={`hobiui-navbar${isMobileSearchOpen ? " is-search-open" : ""}`}>
           <div className="hobiui-navbar__identity">
             <div className="hobiui-brand">
-              <DotGridMark size={28} tone="civic" className="hobiui-brand__mark" />
+              <HobiLogo className="hobiui-brand__mark" aria-hidden="true" />
               <span className="hobiui-brand__name">{t.brandName}</span>
               <div className="hobiui-version-menu" ref={versionContainerRef}>
                 <button
