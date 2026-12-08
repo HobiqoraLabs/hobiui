@@ -1,7 +1,7 @@
 {
   "name": "@hobiui/react",
   "description": "Hobiqora's India-first accessible React components, ecosystem shell, Hindi/English localization, and Indian formatting utilities.",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "license": "MIT",
   "type": "module",
   "repository": {
@@ -47,7 +47,7 @@
     "./style.css": "./dist/style.css"
   },
   "peerDependencies": {
-    "@hobiui/tokens": "^0.1.1",
+    "@hobiui/tokens": "^0.2.0",
     "react": ">=18 <20"
   }
 }

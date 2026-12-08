@@ -1,7 +1,7 @@
 {
   "name": "@hobiui/icons",
   "description": "Tree-shakeable 24x24 SVG icons for React, including Indian civic and institutional motifs.",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "license": "MIT",
   "type": "module",
   "repository": {
