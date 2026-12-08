@@ -1,0 +1,41 @@
+import CodeBlock from "../../components/code-block/CodeBlock";
+
+export const providerExample = `import { HobiProvider, useHobiLocale } from "@hobiui/react";
+
+function StatusLabel() {
+  const { locale, dir, messages } = useHobiLocale();
+  return <p>{locale} ({dir}): {messages.dialog.closeLabel}</p>;
+}
+
+export function AppRoot() {
+  return (
+    <HobiProvider locale="hi-IN" syncDocument>
+      <StatusLabel />
+    </HobiProvider>
+  );
+}`;
+
+# HobiProvider
+
+`HobiProvider` distributes the active BCP 47 `locale`, text direction (`ltr`/`rtl`), and translated component dictionaries (`en-IN` and `hi-IN`, plus any custom locales you register) to all Hobi UI components.
+
+<h2 id="usage">Usage</h2>
+
+Wrap your application root with `HobiProvider` and enable `syncDocument` so `<html lang>` and Devanagari typography tokens update automatically.
+
+<CodeBlock code={providerExample} />
+
+<h2 id="props">Props</h2>
+
+<div className="foundation-table-wrap">
+  <table className="foundation-table">
+    <caption className="visually-hidden">HobiProvider props</caption>
+    <thead><tr><th scope="col">Prop</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Purpose</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>locale</code></th><td><code>string</code></td><td><code>"en-IN"</code></td><td>Active BCP 47 locale tag</td></tr>
+      <tr><th scope="row"><code>dir</code></th><td><code>"ltr" | "rtl" | "auto"</code></td><td><code>"auto"</code></td><td>Infers RTL automatically for Urdu/Kashmiri</td></tr>
+      <tr><th scope="row"><code>locales</code></th><td><code>Record&lt;string, HobiMessagesPatch&gt;</code></td><td>—</td><td>Register additional Indian languages</td></tr>
+      <tr><th scope="row"><code>syncDocument</code></th><td><code>boolean</code></td><td><code>false</code></td><td>Sync <code>document.documentElement</code> lang/dir</td></tr>
+    </tbody>
+  </table>
+</div>

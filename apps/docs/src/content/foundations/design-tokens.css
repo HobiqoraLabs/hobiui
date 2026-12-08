@@ -1,23 +1,25 @@
 .token-page-intro h1 {
   margin: 0 0 var(--hobiui-space-2);
   color: var(--hobiui-color-text-strong);
-  font-size: clamp(2.25rem, 3.25vw, 3.25rem);
+  font-size: var(--hobiui-font-size-4xl, clamp(2rem, 1.4rem + 2.2vw, 3rem));
   font-weight: 750;
-  line-height: 1.06;
-  letter-spacing: -.035em;
+  line-height: var(--hobiui-line-height-heading, 1.15);
+  letter-spacing: var(--hobiui-letter-spacing-heading, -.025em);
+  text-wrap: balance;
 }
 
 .token-page-intro p,
 .token-section > p {
-  max-width: 72ch;
+  max-width: var(--hobiui-measure, 68ch);
   margin: 0;
   color: var(--hobiui-color-text-muted);
   font-size: 1rem;
-  line-height: 1.55;
+  line-height: var(--hobiui-line-height-body, 1.55);
+  text-wrap: pretty;
 }
 
 .token-section { margin-top: 25px; scroll-margin-top: 24px; }
-.token-section h2 { margin: 0 0 4px; color: var(--hobiui-color-text-strong); font-size: 1.6875rem; font-weight: 700; line-height: 1.2; letter-spacing: -.025em; }
+.token-section h2 { margin: 0 0 4px; color: var(--hobiui-color-text-strong); font-size: var(--hobiui-font-size-3xl, 1.6875rem); font-weight: 700; line-height: var(--hobiui-line-height-heading, 1.2); letter-spacing: var(--hobiui-letter-spacing-heading, -.025em); text-wrap: balance; }
 .token-section > p { font-size: .875rem; }
 .token-section .docs-code-block { margin-top: 12px; }
 
@@ -128,5 +130,5 @@
   .effect-list,
   .theme-previews { grid-template-columns: minmax(0, 1fr); }
   .spacing-row,
-  .type-row { grid-template-columns: minmax(130px, 1fr) 44px minmax(48px, .8fr); gap: 8px; }
+  .type-row { grid-template-columns: minmax(110px, 1fr) 44px minmax(42px, .7fr); gap: 8px; }
 }

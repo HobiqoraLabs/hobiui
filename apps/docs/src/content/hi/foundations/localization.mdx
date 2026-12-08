@@ -1,0 +1,56 @@
+import CodeBlock from "../../../components/code-block/CodeBlock";
+
+export const providerExample = `import { HobiProvider, DataTable, formatINR } from "@hobiui/react";
+
+export function BilingualApp() {
+  return (
+    <HobiProvider locale="hi-IN" syncDocument>
+      <DataTable
+        caption="योजना अनुदान"
+        columns={[
+          { id: "name", header: "योजना", rowHeader: true, cell: (r) => r.name },
+          { id: "grant", header: "राशि", cell: (r) => formatINR(r.amount, { locale: "hi-IN" }) },
+        ]}
+        data={[{ name: "ग्रामीण डिजिटल केंद्र", amount: 125000 }]}
+      />
+    </HobiProvider>
+  );
+}`;
+
+export const futureLanguageExample = `import { HobiProvider } from "@hobiui/react";
+
+export function TamilApp({ children }: { children: React.ReactNode }) {
+  return (
+    <HobiProvider
+      locale="ta-IN"
+      locales={{
+        "ta-IN": {
+          dialog: { closeLabel: "உரையாடலை மூடு" },
+          dataTable: { emptyMessage: "காண்பிக்க தரவு இல்லை." },
+        },
+      }}
+    >
+      {children}
+    </HobiProvider>
+  );
+}`;
+
+# स्थानीयकरण व हिन्दी (Localization)
+
+Hobi UI अंग्रेज़ी (`en-IN`) और हिन्दी (`hi-IN`) के लिए अंतर्निहित सहायता प्रदान करता है, और आगे तमिल, मराठी, बांग्ला, तेलुगु व उर्दू जैसी अन्य भारतीय भाषाओं को आसानी से जोड़ने के लिए तैयार है।
+
+<h2 id="hobi-provider">हिन्दी और अंग्रेज़ी के लिए HobiProvider</h2>
+
+अपने ऐप को `HobiProvider` में रखें। इससे `Dialog`, `DataTable`, `Tabs`, `Alert`, `Breadcrumb`, `Pagination`, `Steps`, `HobiBanner` और `SiteHeader` के सभी डिफ़ॉल्ट लेबल अपने आप हिन्दी में बदल जाते हैं, `DataTable` देवनागरी वर्णमाला के अनुसार सॉर्ट करता है, और देवनागरी लाइन-हाइट सक्रिय हो जाती है।
+
+<CodeBlock code={providerExample} label="HobiProvider उदाहरण कॉपी करें" />
+
+<h2 id="indian-formatting">भारतीय मुद्रा, दिनांक और फ़ॉर्म यूटिलिटीज़</h2>
+
+`@hobiui/react` में `formatINR` (`₹1,23,456.50`), `formatIndianNumber`, `formatIndianDate` (`DD/MM/YYYY`), `formatIndianMobile` (`+91 98765 43210`), `isValidIndianPinCode` (6 अंकों का पिन कोड), और भारत के सभी 28 राज्यों व 8 केंद्र शासित प्रदेशों की द्विभाषी सूची (`INDIAN_STATES_AND_UTS`) शामिल है।
+
+<h2 id="add-indian-languages">भविष्य में अन्य भारतीय भाषाएं जोड़ना</h2>
+
+`HobiProvider` के `locales` प्रॉप में कोई भी नया भाषा कोड (जैसे `ta-IN`, `mr-IN`, `bn-IN`, `ur-IN`) जोड़ा जा सकता है। उर्दू (`ur-IN`) और कश्मीरी (`ks-IN`) जैसी दाएं-से-बाएं (RTL) भाषाओं के लिए `dir="rtl"` स्वतः लागू हो जाता है।
+
+<CodeBlock code={futureLanguageExample} label="नई भाषा का उदाहरण कॉपी करें" />

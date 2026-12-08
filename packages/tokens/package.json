@@ -1,6 +1,6 @@
 {
   "name": "@hobiui/tokens",
-  "description": "Customizable CSS design tokens and light and dark themes for Hobi UI.",
+  "description": "Customizable CSS design tokens, Devanagari/Hindi typography rules, and light/dark/forced-colors themes for Hobi UI.",
   "version": "0.1.1",
   "license": "MIT",
   "type": "module",
@@ -13,7 +13,18 @@
   "bugs": {
     "url": "https://github.com/HobiqoraLabs/hobiui/issues"
   },
-  "keywords": ["design-tokens", "css-variables", "design-system", "theme", "dark-mode"],
+  "keywords": [
+    "design-tokens",
+    "css-variables",
+    "design-system",
+    "theme",
+    "dark-mode",
+    "hobiqora",
+    "hobiui",
+    "devanagari",
+    "hindi",
+    "india"
+  ],
   "files": ["src"],
   "publishConfig": {
     "access": "public"

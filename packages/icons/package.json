@@ -1,6 +1,6 @@
 {
   "name": "@hobiui/icons",
-  "description": "Tree-shakeable SVG icons for React, with accessible defaults.",
+  "description": "Tree-shakeable 24x24 SVG icons for React, including Indian civic and institutional motifs.",
   "version": "0.1.1",
   "license": "MIT",
   "type": "module",
@@ -13,7 +13,17 @@
   "bugs": {
     "url": "https://github.com/HobiqoraLabs/hobiui/issues"
   },
-  "keywords": ["react", "icons", "svg", "icon-library", "design-system"],
+  "keywords": [
+    "react",
+    "icons",
+    "svg",
+    "icon-library",
+    "design-system",
+    "hobiqora",
+    "hobiui",
+    "india",
+    "institutional"
+  ],
   "types": "./dist/types/index.d.ts",
   "files": ["dist"],
   "sideEffects": false,

@@ -1,0 +1,24 @@
+import CodeBlock from "../../../components/code-block/CodeBlock";
+import { FormFieldPlayground } from "../../../components/component-playground/PortalPlaygrounds";
+
+export const fieldExample = `import { FormField, Input, Textarea } from "@hobiui/react";
+
+<FormField label="मोबाइल नंबर" hint="10 अंकों का भारतीय मोबाइल" error={error} required>
+  <Input startAddon="+91" type="tel" placeholder="9876543210" />
+</FormField>
+
+<FormField label="पता" optional>
+  <Textarea placeholder="मकान संख्या, गली, शहर" />
+</FormField>`;
+
+# FormField व Textarea
+
+`FormField` दृश्यमान `<label>`, अनिवार्य/वैकल्पिक संकेत, सहायक पाठ (`hint`) और सुलभ त्रुटि संदेश को इनपुट नियंत्रण से जोड़ता है। `Input` में `+91` या `₹` जैसे प्रीफ़िक्स के लिए `startAddon` और `endAddon` भी उपलब्ध हैं।
+
+<h2 id="playground">प्लेग्राउंड</h2>
+
+<FormFieldPlayground />
+
+<h2 id="usage">उपयोग</h2>
+
+<CodeBlock code={fieldExample} label="FormField उदाहरण कॉपी करें" />

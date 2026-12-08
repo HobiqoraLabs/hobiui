@@ -1,4 +1,5 @@
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useHobiLocale } from "../provider/HobiProvider";
 import "./tabs.css";
 
 export interface TabItem {
@@ -25,9 +26,11 @@ export function Tabs({
   defaultValue,
   onValueChange,
   orientation = "horizontal",
-  "aria-label": ariaLabel = "Tabs",
+  "aria-label": ariaLabel,
   className = "",
 }: TabsProps) {
+  const { messages } = useHobiLocale();
+  const resolvedAriaLabel = ariaLabel ?? messages.tabs.ariaLabel;
   const baseId = useId();
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const enabledItems = items.filter((item) => !item.disabled);
@@ -65,7 +68,7 @@ export function Tabs({
 
   return (
     <div className={`hobiui-tabs hobiui-tabs--${orientation} ${className}`.trim()}>
-      <div className="hobiui-tabs__list" role="tablist" aria-label={ariaLabel} aria-orientation={orientation}>
+      <div className="hobiui-tabs__list" role="tablist" aria-label={resolvedAriaLabel} aria-orientation={orientation}>
         {items.map((item, index) => {
           const isSelected = item.value === selectedItem.value;
           const tabId = `${baseId}-tab-${index}`;

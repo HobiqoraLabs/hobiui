@@ -1,0 +1,85 @@
+import CodeBlock from "../../components/code-block/CodeBlock";
+
+export const shellSnippet = `import {
+  HobiBanner,
+  HobiProvider,
+  PageContainer,
+  PageHeader,
+  SiteFooter,
+  SiteHeader,
+} from "@hobiui/react";`;
+
+export const ecosystemExample = `import { useState } from "react";
+import {
+  Badge,
+  HobiBanner,
+  HobiProvider,
+  PageContainer,
+  PageHeader,
+  SiteFooter,
+  SiteHeader,
+} from "@hobiui/react";
+
+export function HobiqoraPortal({ children }: { children: React.ReactNode }) {
+  const [locale, setLocale] = useState<"en-IN" | "hi-IN">("en-IN");
+
+  return (
+    <HobiProvider locale={locale} syncDocument>
+      <HobiBanner
+        locales={[
+          { code: "en-IN", label: "English" },
+          { code: "hi-IN", label: "हिन्दी" },
+        ]}
+        onLocaleChange={(next) => setLocale(next as "en-IN" | "hi-IN")}
+      />
+      <SiteHeader
+        siteName={locale === "hi-IN" ? "जन सेवा पोर्टल" : "Citizen Portal"}
+        subtitle="Hobiqora Ecosystem"
+        navItems={[
+          { label: locale === "hi-IN" ? "मुख्य पृष्ठ" : "Home", href: "/", current: true },
+          { label: locale === "hi-IN" ? "सेवाएं" : "Services", href: "/services" },
+        ]}
+      />
+      <main id="main-content" tabIndex={-1}>
+        <PageContainer>
+          <PageHeader
+            eyebrow={<Badge variant="civic">Hobiqora Verified</Badge>}
+            title={locale === "hi-IN" ? "सार्वजनिक सेवा डैशबोर्ड" : "Public Service Dashboard"}
+          />
+          {children}
+        </PageContainer>
+      </main>
+      <SiteFooter
+        siteName="Hobiqora"
+        legal="© 2026 Hobiqora"
+      />
+    </HobiProvider>
+  );
+}`;
+
+# Hobiqora ecosystem
+
+Every Hobiqora website shares one recognizable visual grammar—much like national public design systems such as USWDS or GOV.UK—while carrying an authentic Indian institutional identity.
+
+<h2 id="visual-signature">Visual signature</h2>
+
+Consistency comes from repeating the same structural frame across every site:
+
+- **Top identity bar (`HobiBanner`)**: Anchors every product with the 8×8 `DotGridMark`, a restrained saffron border, and an integrated English/Hindi language toggle.
+- **Navy-first editorial palette**: Deep institutional navy (`--hobiui-blue-900`, `--hobiui-brand-blue`) with generous white/slate surfaces, restrained saffron (`--hobiui-saffron-500`) for primary highlights, and civic green (`--hobiui-green-700`) for verified states.
+- **Serif + sans pairing**: Editorial serif headings (`--hobiui-font-heading`) paired with legible sans-serif UI controls (`--hobiui-font-body`) and Devanagari-safe line-heights.
+- **Dither & monument details**: Subtle dot-matrix dividers (`PixelDivider`) and interactive monument artwork (`InteractivePixels`) used deliberately in shells and footers—never crowding form controls.
+
+<h2 id="standard-shell">Standard page shell</h2>
+
+Compose `HobiProvider`, `HobiBanner`, `SiteHeader`, `PageContainer`, `PageHeader`, and `SiteFooter` in every new app so navigation, skip links, bilingual switches, and footers behave identically across your ecosystem.
+
+<CodeBlock code={shellSnippet} label="Copy shell imports" />
+
+<CodeBlock code={ecosystemExample} label="Copy ecosystem layout example" />
+
+<h2 id="content-and-tone">Bilingual editorial voice</h2>
+
+- Write clear, direct sentences in both English (Indian conventions for dates, currency `₹`, and lakh/crore grouping) and natural, idiomatic Hindi—avoid literal word-by-word translations.
+- Never place negative `letter-spacing` on Devanagari headings; Hobi UI's `:lang(hi)` token layer resets heading tracking to `0em` automatically to preserve the *shirorekha*.
+- Use Indian cultural and institutional icons (`@hobiui/icons`) respectfully as clarifying cues—never fabricate official government seals.

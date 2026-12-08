@@ -1,0 +1,24 @@
+import CodeBlock from "../../components/code-block/CodeBlock";
+import { SummaryListPlayground } from "../../components/component-playground/PortalPlaygrounds";
+
+export const summaryExample = `import { SummaryList } from "@hobiui/react";
+
+<SummaryList
+  rows={[
+    { label: "Full name", value: "Aarav Sharma", onAction: () => editStep(0) },
+    { label: "Mobile", value: "+91 98765 43210", onAction: () => editStep(0) },
+    { label: "State", value: "Uttar Pradesh" },
+  ]}
+/>`;
+
+# SummaryList
+
+`SummaryList` presents structured key-value review rows (using semantic `<dl>`, `<dt>`, and `<dd>` elements) with localized `"Change"` / `"बदलें"` action triggers for multi-step portals.
+
+<h2 id="playground">Playground</h2>
+
+<SummaryListPlayground />
+
+<h2 id="usage">Usage</h2>
+
+<CodeBlock code={summaryExample} />

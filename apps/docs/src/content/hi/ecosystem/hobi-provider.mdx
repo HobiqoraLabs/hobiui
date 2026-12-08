@@ -1,0 +1,33 @@
+import CodeBlock from "../../../components/code-block/CodeBlock";
+
+export const providerExample = `import { HobiProvider, useHobiLocale } from "@hobiui/react";
+
+function StatusLabel() {
+  const { locale, dir, messages } = useHobiLocale();
+  return <p>{locale} ({dir}): {messages.dialog.closeLabel}</p>;
+}
+
+export function AppRoot() {
+  return (
+    <HobiProvider locale="hi-IN" syncDocument>
+      <StatusLabel />
+    </HobiProvider>
+  );
+}`;
+
+# HobiProvider (स्थानीयकरण)
+
+`HobiProvider` सभी Hobi UI कॉम्पोनेंट्स को सक्रिय `locale`, लेखन दिशा (`ltr`/`rtl`), और अंग्रेज़ी/हिन्दी संदेश शब्दकोश प्रदान करता है।
+
+<h2 id="usage">उपयोग</h2>
+
+अपने ऐप के रूट पर `HobiProvider` लगाएं और `syncDocument` सक्षम करें ताकि `<html lang>` और देवनागरी टाइपोग्राफी टोकन अपने आप लागू हो जाएं।
+
+<CodeBlock code={providerExample} label="HobiProvider उदाहरण कॉपी करें" />
+
+<h2 id="props">मुख्य प्रॉप्स</h2>
+
+- `locale`: सक्रिय भाषा कोड (`"en-IN"`, `"hi-IN"`, या कोई कस्टम भारतीय भाषा जैसे `"ta-IN"`).
+- `dir`: `"auto"` रखने पर उर्दू/कश्मीरी के लिए `rtl` स्वतः लागू होता है।
+- `locales`: भविष्य में नई भारतीय भाषाओं के संदेश जोड़ने के लिए।
+- `syncDocument`: `document.documentElement` के `lang` और `dir` को सिंक करता है।

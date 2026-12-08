@@ -217,7 +217,7 @@ import { SearchIcon } from "@hobiui/icons";
 </button>
 ```
 
-Institutional motif (illustrates the API for a future, approved icon; it is not part of the current package exports):
+Institutional motif (`AshokaChakraIcon` in `packages/icons/src/institutional`):
 
 ```tsx
 import { AshokaChakraIcon } from "@hobiui/icons";

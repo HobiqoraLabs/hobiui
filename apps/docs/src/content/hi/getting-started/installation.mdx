@@ -1,0 +1,43 @@
+import CodeBlock from "../../../components/code-block/CodeBlock";
+
+export const coreInstall = "npm install @hobiui/react @hobiui/tokens";
+export const iconInstall = "npm install @hobiui/icons";
+export const styleImports = `import "@hobiui/tokens/index.css";
+import "@hobiui/react/style.css";`;
+export const componentExample = `import { Button, HobiProvider } from "@hobiui/react";
+
+export function SaveAction() {
+  return (
+    <HobiProvider locale="hi-IN">
+      <Button>परिवर्तन सहेजें</Button>
+    </HobiProvider>
+  );
+}`;
+
+# इंस्टॉलेशन (Installation)
+
+अपने React प्रोजेक्ट में Hobi UI जोड़ने के लिए नीचे दिए गए चरणों का पालन करें।
+
+<h2 id="install-components">1. मुख्य पैकेज इंस्टॉल करें</h2>
+
+कॉम्पोनेंट्स और आवश्यक डिज़ाइन टोकन इंस्टॉल करें:
+
+<CodeBlock code={coreInstall} label="इंस्टॉल कमांड कॉपी करें" />
+
+<h2 id="install-icons">2. आइकन इंस्टॉल करें (वैकल्पिक)</h2>
+
+यदि आप `@hobiui/icons` के आइकन उपयोग करना चाहते हैं, तो इसे भी जोड़ें:
+
+<CodeBlock code={iconInstall} label="आइकन इंस्टॉल कमांड कॉपी करें" />
+
+<h2 id="load-styles">3. स्टाइलशीट लोड करें</h2>
+
+अपने ऐप की एंट्री फ़ाइल में दोनों स्टाइलशीट एक बार इम्पोर्ट करें (टोकन हमेशा पहले रखें):
+
+<CodeBlock code={styleImports} label="स्टाइलशीट इम्पोर्ट कॉपी करें" />
+
+<h2 id="use-component">4. कॉम्पोनेंट रेंडर करें</h2>
+
+<CodeBlock code={componentExample} label="उदाहरण कॉपी करें" />
+
+आगे बढ़ने के लिए [त्वरित शुरुआत](?page=quick-start) देखें।

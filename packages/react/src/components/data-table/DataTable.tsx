@@ -1,4 +1,5 @@
 import { useMemo, useState, type ReactNode } from "react";
+import { useHobiLocale } from "../provider/HobiProvider";
 import "./data-table.css";
 
 export type DataTableSortDirection = "ascending" | "descending";
@@ -31,11 +32,13 @@ export function DataTable<Row>({
   columns,
   data,
   getRowId,
-  emptyMessage = "No rows to display.",
+  emptyMessage,
   className = "",
 }: DataTableProps<Row>) {
+  const { locale, messages } = useHobiLocale();
+  const resolvedEmptyMessage = emptyMessage ?? messages.dataTable.emptyMessage;
   const [sort, setSort] = useState<SortState | null>(null);
-  const collator = useMemo(() => new Intl.Collator(undefined, { numeric: true, sensitivity: "base" }), []);
+  const collator = useMemo(() => new Intl.Collator(locale, { numeric: true, sensitivity: "base" }), [locale]);
   const sortedRows = useMemo(() => {
     if (!sort) return data.map((row, index) => ({ row, index }));
     const column = columns.find((candidate) => candidate.id === sort.columnId);
@@ -82,7 +85,7 @@ export function DataTable<Row>({
         </thead>
         <tbody>
           {sortedRows.length === 0 ? (
-            <tr><td className="hobiui-data-table__empty" colSpan={Math.max(columns.length, 1)}>{emptyMessage}</td></tr>
+            <tr><td className="hobiui-data-table__empty" colSpan={Math.max(columns.length, 1)}>{resolvedEmptyMessage}</td></tr>
           ) : sortedRows.map(({ row, index }) => (
             <tr key={getRowId ? getRowId(row, index) : index}>
               {columns.map((column) => {

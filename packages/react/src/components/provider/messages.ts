@@ -1,0 +1,267 @@
+export type HobiDirection = "ltr" | "rtl";
+
+export type HobiLocale = "en-IN" | "hi-IN" | (string & {});
+
+export interface HobiMessages {
+  dialog: {
+    closeLabel: string;
+  };
+  dataTable: {
+    emptyMessage: string;
+  };
+  tabs: {
+    ariaLabel: string;
+  };
+  navigation: {
+    skipToContent: string;
+    openMenu: string;
+    closeMenu: string;
+    previous: string;
+    next: string;
+  };
+  alert: {
+    dismissLabel: string;
+  };
+  banner: {
+    attribution: string;
+  };
+  breadcrumb: {
+    ariaLabel: string;
+  };
+  fileUpload: {
+    chooseFiles: string;
+    removeFile: string;
+    noFileSelected: string;
+  };
+  formField: {
+    optionalLabel: string;
+  };
+  loading: {
+    label: string;
+  };
+  pagination: {
+    ariaLabel: string;
+    previous: string;
+    next: string;
+    pageLabel: string;
+  };
+  siteHeader: {
+    primaryNavLabel: string;
+  };
+  steps: {
+    ariaLabel: string;
+  };
+  summaryList: {
+    changeAction: string;
+  };
+  toast: {
+    regionLabel: string;
+    dismissLabel: string;
+  };
+  locale: {
+    switchLanguage: string;
+  };
+  theme: {
+    switchTheme: string;
+  };
+}
+
+export type DeepPartial<T> = {
+  [K in keyof T]?: T[K] extends object ? DeepPartial<T[K]> : T[K];
+};
+
+export type HobiMessagesPatch = DeepPartial<HobiMessages>;
+
+export const DEFAULT_MESSAGES_EN: HobiMessages = {
+  dialog: {
+    closeLabel: "Close dialog",
+  },
+  dataTable: {
+    emptyMessage: "No rows to display.",
+  },
+  tabs: {
+    ariaLabel: "Tabs",
+  },
+  navigation: {
+    skipToContent: "Skip to main content",
+    openMenu: "Open navigation menu",
+    closeMenu: "Close navigation menu",
+    previous: "Previous",
+    next: "Next",
+  },
+  alert: {
+    dismissLabel: "Dismiss notice",
+  },
+  banner: {
+    attribution: "Built with Hobiqora Design System",
+  },
+  breadcrumb: {
+    ariaLabel: "Breadcrumb",
+  },
+  fileUpload: {
+    chooseFiles: "Choose file",
+    removeFile: "Remove",
+    noFileSelected: "No file selected",
+  },
+  formField: {
+    optionalLabel: "(optional)",
+  },
+  loading: {
+    label: "Loading...",
+  },
+  pagination: {
+    ariaLabel: "Pagination",
+    previous: "Previous",
+    next: "Next",
+    pageLabel: "Page",
+  },
+  siteHeader: {
+    primaryNavLabel: "Primary",
+  },
+  steps: {
+    ariaLabel: "Progress",
+  },
+  summaryList: {
+    changeAction: "Change",
+  },
+  toast: {
+    regionLabel: "Notifications",
+    dismissLabel: "Dismiss notification",
+  },
+  locale: {
+    switchLanguage: "Switch language",
+  },
+  theme: {
+    switchTheme: "Switch theme",
+  },
+};
+
+export const DEFAULT_MESSAGES_HI: HobiMessages = {
+  dialog: {
+    closeLabel: "संवाद बंद करें",
+  },
+  dataTable: {
+    emptyMessage: "दिखाने के लिए कोई पंक्ति नहीं है।",
+  },
+  tabs: {
+    ariaLabel: "टैब",
+  },
+  navigation: {
+    skipToContent: "मुख्य सामग्री पर जाएं",
+    openMenu: "नेविगेशन मेनू खोलें",
+    closeMenu: "नेविगेशन मेनू बंद करें",
+    previous: "पिछला",
+    next: "अगला",
+  },
+  alert: {
+    dismissLabel: "सूचना बंद करें",
+  },
+  banner: {
+    attribution: "होबिकोरा डिज़ाइन सिस्टम द्वारा निर्मित",
+  },
+  breadcrumb: {
+    ariaLabel: "ब्रेडक्रंब",
+  },
+  fileUpload: {
+    chooseFiles: "फ़ाइल चुनें",
+    removeFile: "हटाएं",
+    noFileSelected: "कोई फ़ाइल नहीं चुनी गई",
+  },
+  formField: {
+    optionalLabel: "(वैकल्पिक)",
+  },
+  loading: {
+    label: "लोड हो रहा है...",
+  },
+  pagination: {
+    ariaLabel: "पृष्ठ संख्या",
+    previous: "पिछला",
+    next: "अगला",
+    pageLabel: "पृष्ठ",
+  },
+  siteHeader: {
+    primaryNavLabel: "मुख्य",
+  },
+  steps: {
+    ariaLabel: "प्रगति",
+  },
+  summaryList: {
+    changeAction: "बदलें",
+  },
+  toast: {
+    regionLabel: "सूचनाएं",
+    dismissLabel: "सूचना बंद करें",
+  },
+  locale: {
+    switchLanguage: "भाषा बदलें",
+  },
+  theme: {
+    switchTheme: "थीम बदलें",
+  },
+};
+
+const BUILTIN_LOCALES: Record<string, HobiMessages> = {
+  en: DEFAULT_MESSAGES_EN,
+  hi: DEFAULT_MESSAGES_HI,
+};
+
+const RTL_LANGUAGE_SUBTAGS = new Set(["ar", "fa", "he", "ks", "sd", "ur"]);
+
+/** Extract the primary BCP 47 language subtag (e.g. "hi-IN" -> "hi"). */
+export function getPrimaryLanguageSubtag(locale: string): string {
+  return locale.trim().toLowerCase().split(/[-_]/)[0] || "en";
+}
+
+/** Resolve text direction for a locale unless overridden explicitly. */
+export function resolveDirection(locale: string, dir: HobiDirection | "auto" = "auto"): HobiDirection {
+  if (dir === "ltr" || dir === "rtl") return dir;
+  return RTL_LANGUAGE_SUBTAGS.has(getPrimaryLanguageSubtag(locale)) ? "rtl" : "ltr";
+}
+
+function mergeMessages(base: HobiMessages, patch?: HobiMessagesPatch): HobiMessages {
+  if (!patch) return base;
+
+  return {
+    dialog: { ...base.dialog, ...patch.dialog },
+    dataTable: { ...base.dataTable, ...patch.dataTable },
+    tabs: { ...base.tabs, ...patch.tabs },
+    navigation: { ...base.navigation, ...patch.navigation },
+    alert: { ...base.alert, ...patch.alert },
+    banner: { ...base.banner, ...patch.banner },
+    breadcrumb: { ...base.breadcrumb, ...patch.breadcrumb },
+    fileUpload: { ...base.fileUpload, ...patch.fileUpload },
+    formField: { ...base.formField, ...patch.formField },
+    loading: { ...base.loading, ...patch.loading },
+    pagination: { ...base.pagination, ...patch.pagination },
+    siteHeader: { ...base.siteHeader, ...patch.siteHeader },
+    steps: { ...base.steps, ...patch.steps },
+    summaryList: { ...base.summaryList, ...patch.summaryList },
+    toast: { ...base.toast, ...patch.toast },
+    locale: { ...base.locale, ...patch.locale },
+    theme: { ...base.theme, ...patch.theme },
+  };
+}
+
+/** Merge default, built-in, custom-registered, and inline message overrides. */
+export function resolveMessages(
+  locale: string,
+  customLocales?: Record<string, HobiMessagesPatch>,
+  inlineMessages?: HobiMessagesPatch,
+): HobiMessages {
+  const normalized = locale.trim().toLowerCase();
+  const baseSubtag = getPrimaryLanguageSubtag(locale);
+
+  let resolved = BUILTIN_LOCALES[baseSubtag] ?? DEFAULT_MESSAGES_EN;
+
+  if (customLocales) {
+    const customEntries = Object.entries(customLocales);
+    const baseMatch = customEntries.find(([key]) => key.trim().toLowerCase() === baseSubtag)?.[1];
+    const exactMatch = customEntries.find(([key]) => key.trim().toLowerCase() === normalized)?.[1];
+    resolved = mergeMessages(resolved, baseMatch);
+    if (exactMatch && exactMatch !== baseMatch) {
+      resolved = mergeMessages(resolved, exactMatch);
+    }
+  }
+
+  return mergeMessages(resolved, inlineMessages);
+}

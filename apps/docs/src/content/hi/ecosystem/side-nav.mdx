@@ -1,0 +1,25 @@
+import CodeBlock from "../../../components/code-block/CodeBlock";
+import { SideNavLinkPlayground } from "../../../components/component-playground/PortalPlaygrounds";
+
+export const sideNavExample = `import { Link, SideNav } from "@hobiui/react";
+
+<SideNav
+  aria-label="पोर्टल अनुभाग"
+  items={[
+    { label: "परिचय", href: "/overview", current: true },
+    { label: "पात्रता", href: "/eligibility" },
+  ]}
+/>
+<Link href="https://ui.hobiqora.in" external>पूर्ण दिशानिर्देश पढ़ें</Link>`;
+
+# SideNav व Link
+
+`SideNav` पोर्टल के भीतर नेस्टेड साइड नेविगेशन दिखाता है और सक्रिय पृष्ठ पर `aria-current="page"` लगाता है। `Link` एकसमान अंडरलाइन स्टाइल और `external` पर बाहरी लिंक संकेत देता है।
+
+<h2 id="preview">लाइव पूर्वावलोकन</h2>
+
+<SideNavLinkPlayground />
+
+<h2 id="usage">उपयोग</h2>
+
+<CodeBlock code={sideNavExample} label="SideNav उदाहरण कॉपी करें" />

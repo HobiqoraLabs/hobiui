@@ -1,0 +1,28 @@
+.hobiui-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  color: var(--hobiui-color-brand);
+  font-weight: 550;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.hobiui-link--hover {
+  text-decoration: none;
+}
+
+.hobiui-link--hover:hover {
+  text-decoration: underline;
+}
+
+.hobiui-link:hover {
+  color: var(--hobiui-color-brand-hover);
+}
+
+.hobiui-link:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--hobiui-color-focus);
+  outline-offset: 2px;
+}

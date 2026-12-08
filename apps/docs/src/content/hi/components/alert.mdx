@@ -1,0 +1,20 @@
+import CodeBlock from "../../../components/code-block/CodeBlock";
+import { AlertPlayground } from "../../../components/component-playground/PortalPlaygrounds";
+
+export const alertExample = `import { Alert } from "@hobiui/react";
+
+<Alert variant="warning" title="रखरखाव सूचना" dismissible onDismiss={handleDismiss}>
+  पोर्टल सेवाएं आज रात 01:00 से 02:00 बजे तक उपलब्ध नहीं रहेंगी।
+</Alert>`;
+
+# Alert (सूचना)
+
+`Alert` प्रमुख सूचनाओं (`info`, `success`, `warning`, `error`) को बॉर्डर, आइकन और स्पष्ट पाठ के साथ दिखाता है ताकि संदेश केवल रंग पर निर्भर न रहे।
+
+<h2 id="playground">प्लेग्राउंड</h2>
+
+<AlertPlayground />
+
+<h2 id="usage">उपयोग</h2>
+
+<CodeBlock code={alertExample} label="Alert उदाहरण कॉपी करें" />

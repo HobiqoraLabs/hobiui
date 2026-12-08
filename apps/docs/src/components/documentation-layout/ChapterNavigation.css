@@ -62,8 +62,16 @@
 }
 
 @media (max-width: 47.5em) {
-  .hobiui-chapter-navigation { padding-top: 16px; }
+  .hobiui-chapter-navigation { padding: 16px 16px 0; }
   .hobiui-chapter-navigation__content { min-height: 48px; }
   .hobiui-chapter-navigation__title { font-size: var(--hobiui-font-size-sm); }
-  .hobiui-chapter-navigation__art { max-height: 76px; }
+  .hobiui-chapter-navigation__art { width: calc(100% + 32px); max-height: 76px; margin-inline: -16px; }
+}
+
+@media (max-width: 30em) {
+  .hobiui-chapter-navigation__content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--hobiui-space-3);
+  }
+  .hobiui-chapter-navigation__item--next { justify-items: start; }
 }

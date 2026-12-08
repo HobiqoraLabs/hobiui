@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, type DialogHTMLAttributes, type ReactNode } from "react";
 import { Button } from "../button/Button";
+import { useHobiLocale } from "../provider/HobiProvider";
 import "./dialog.css";
 
 export interface DialogProps extends Omit<DialogHTMLAttributes<HTMLDialogElement>, "open" | "onClose" | "onCancel" | "onClick" | "title" | "children"> {
@@ -20,7 +21,7 @@ export function Dialog({
   title,
   description,
   footer,
-  closeLabel = "Close dialog",
+  closeLabel,
   closeOnEscape = true,
   closeOnBackdrop = false,
   onOpenChange,
@@ -28,6 +29,8 @@ export function Dialog({
   className = "",
   ...props
 }: DialogProps) {
+  const { messages } = useHobiLocale();
+  const resolvedCloseLabel = closeLabel ?? messages.dialog.closeLabel;
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const descriptionId = useId();
@@ -69,7 +72,7 @@ export function Dialog({
           className="hobiui-dialog__close"
           variant="ghost"
           type="button"
-          aria-label={closeLabel}
+          aria-label={resolvedCloseLabel}
           onClick={() => dialogRef.current?.close()}
         >
           <span aria-hidden="true">×</span>

@@ -1,5 +1,5 @@
 :root {
-  font-family: var(--hobiui-font-sans);
+  font-family: var(--hobiui-font-body, var(--hobiui-font-sans));
   color: var(--hobiui-color-text-primary);
   background: var(--hobiui-color-surface-canvas);
   font-synthesis: none;
@@ -23,6 +23,6 @@ body,
 body {
   min-height: 100vh;
   min-height: 100dvh;
-  line-height: 1.5;
+  line-height: var(--hobiui-line-height-body, 1.5);
   background: var(--hobiui-color-surface-canvas);
 }

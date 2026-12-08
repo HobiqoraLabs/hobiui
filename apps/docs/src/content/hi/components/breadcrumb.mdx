@@ -1,0 +1,24 @@
+import CodeBlock from "../../../components/code-block/CodeBlock";
+import { BreadcrumbPlayground } from "../../../components/component-playground/PortalPlaygrounds";
+
+export const breadcrumbExample = `import { Breadcrumb } from "@hobiui/react";
+
+<Breadcrumb
+  items={[
+    { label: "मुख्य पृष्ठ", href: "/" },
+    { label: "सेवाएं", href: "/services" },
+    { label: "प्रमाणपत्र", href: "/services/certificates" },
+  ]}
+/>`;
+
+# Breadcrumb (ब्रेडक्रंब)
+
+`Breadcrumb` पदानुक्रमित मार्ग दिखाता है और अंतिम आइटम पर `aria-current="page"` सेट करता है, जबकि `/` विभाजक CSS द्वारा सजावटी रूप में जोड़ा जाता है।
+
+<h2 id="playground">प्लेग्राउंड</h2>
+
+<BreadcrumbPlayground />
+
+<h2 id="usage">उपयोग</h2>
+
+<CodeBlock code={breadcrumbExample} label="Breadcrumb उदाहरण कॉपी करें" />

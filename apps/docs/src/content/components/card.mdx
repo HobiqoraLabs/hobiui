@@ -1,0 +1,26 @@
+import CodeBlock from "../../components/code-block/CodeBlock";
+import { CardBadgePlayground } from "../../components/component-playground/PortalPlaygrounds";
+
+export const cardExample = `import { Badge, Button, Card } from "@hobiui/react";
+
+<Card
+  interactive
+  title="Citizen Services"
+  description="Apply or track requests online"
+  header={<Badge variant="civic">Verified</Badge>}
+  footer={<Button size="sm">Open portal</Button>}
+>
+  Check eligibility and download official certificates.
+</Card>`;
+
+# Card & Badge
+
+`Card` groups related content with optional media, header, and footer bands (`default`, `subtle`, `elevated`). `Badge` provides compact category and status pills including `accent` (saffron) and `civic` (Indian green).
+
+<h2 id="playground">Playground</h2>
+
+<CardBadgePlayground />
+
+<h2 id="usage">Usage</h2>
+
+<CodeBlock code={cardExample} />

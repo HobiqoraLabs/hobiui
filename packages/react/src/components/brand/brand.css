@@ -1,0 +1,52 @@
+.hobiui-dot-grid {
+  display: block;
+  flex: 0 0 auto;
+  color: var(--hobiui-color-brand);
+}
+
+.hobiui-dot-grid__dot--saffron {
+  fill: var(--hobiui-color-accent);
+}
+
+.hobiui-dot-grid__dot--green {
+  fill: var(--hobiui-color-accent-secondary);
+}
+
+.hobiui-pixel-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--hobiui-pixel-gap, 4px);
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background-image: radial-gradient(circle, var(--hobiui-color-pixel-dot) 1.15px, transparent 1.15px);
+  background-size: 8px 3px;
+  background-repeat: repeat-x;
+  background-position: left center;
+  min-height: 4px;
+}
+
+.hobiui-pixel-divider--accent {
+  background-image:
+    linear-gradient(
+      to right,
+      var(--hobiui-color-accent) 0 28px,
+      var(--hobiui-color-brand) 28px 56px,
+      var(--hobiui-color-accent-secondary) 56px 84px,
+      transparent 84px
+    ),
+    radial-gradient(circle, var(--hobiui-color-pixel-dot) 1.15px, transparent 1.15px);
+  background-size: 100% 2px, 8px 3px;
+  background-repeat: no-repeat, repeat-x;
+  background-position: left center, left center;
+}
+
+@media (forced-colors: active) {
+  .hobiui-pixel-divider,
+  .hobiui-pixel-divider--accent {
+    background-image: none;
+    border-block-start: 1px solid ButtonBorder;
+    min-height: 0;
+  }
+}

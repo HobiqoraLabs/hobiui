@@ -1,0 +1,20 @@
+import CodeBlock from "../../components/code-block/CodeBlock";
+import { AlertPlayground } from "../../components/component-playground/PortalPlaygrounds";
+
+export const alertExample = `import { Alert } from "@hobiui/react";
+
+<Alert variant="warning" title="Scheduled maintenance" dismissible onDismiss={handleDismiss}>
+  Portal services will be unavailable from 01:00 to 02:00 IST.
+</Alert>`;
+
+# Alert
+
+`Alert` renders semantic notice banners (`info`, `success`, `warning`, `error`) combining a start accent border, status icon, and text so status is never conveyed by color alone.
+
+<h2 id="playground">Playground</h2>
+
+<AlertPlayground />
+
+<h2 id="usage">Usage</h2>
+
+<CodeBlock code={alertExample} />

@@ -1,0 +1,22 @@
+import CodeBlock from "../../../components/code-block/CodeBlock";
+import { PaginationPlayground } from "../../../components/component-playground/PortalPlaygrounds";
+
+export const paginationExample = `import { Pagination } from "@hobiui/react";
+
+<Pagination
+  currentPage={page}
+  totalPages={12}
+  onPageChange={(nextPage) => setPage(nextPage)}
+/>`;
+
+# Pagination (पृष्ठ संख्या)
+
+`Pagination` बड़े तालिका या सूची डेटा के लिए "पिछला"/"अगला" नियंत्रण और सक्रिय पृष्ठ पर `aria-current="page"` प्रदान करता है।
+
+<h2 id="playground">प्लेग्राउंड</h2>
+
+<PaginationPlayground />
+
+<h2 id="usage">उपयोग</h2>
+
+<CodeBlock code={paginationExample} label="Pagination उदाहरण कॉपी करें" />

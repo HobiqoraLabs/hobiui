@@ -7,7 +7,7 @@
   border-radius: var(--hobiui-radius-control);
   font: inherit;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: var(--hobiui-line-height-ui, 1.35);
   cursor: pointer;
   transition: background-color var(--hobiui-motion-fast), border-color var(--hobiui-motion-fast), color var(--hobiui-motion-fast), box-shadow var(--hobiui-motion-fast);
 }

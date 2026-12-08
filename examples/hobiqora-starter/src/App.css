@@ -1,0 +1,63 @@
+body {
+  margin: 0;
+  background: var(--hobiui-color-surface-canvas);
+  color: var(--hobiui-color-text-primary);
+  font-family: var(--hobiui-font-body, var(--hobiui-font-sans));
+  line-height: var(--hobiui-line-height-body, 1.5);
+}
+
+.starter-main {
+  display: grid;
+  gap: var(--hobiui-space-6);
+  padding-block-end: var(--hobiui-space-12);
+}
+
+.starter-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: var(--hobiui-space-6);
+  align-items: start;
+}
+
+.starter-form {
+  display: grid;
+  gap: var(--hobiui-space-4);
+}
+
+.starter-field {
+  display: grid;
+  gap: var(--hobiui-space-1);
+}
+
+.starter-field label {
+  color: var(--hobiui-color-text-strong);
+  font-size: var(--hobiui-font-size-sm);
+  font-weight: 600;
+}
+
+.starter-error {
+  color: var(--hobiui-color-error);
+  font-size: var(--hobiui-font-size-xs);
+}
+
+.starter-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hobiui-space-1);
+  min-height: 28px;
+  padding: 2px 8px;
+  border: 1px solid color-mix(in srgb, var(--hobiui-color-on-banner) 24%, transparent);
+  border-radius: var(--hobiui-radius-sm);
+  background: transparent;
+  color: var(--hobiui-color-on-banner);
+  font: inherit;
+  font-size: var(--hobiui-font-size-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 56em) {
+  .starter-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

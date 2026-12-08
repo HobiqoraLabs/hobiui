@@ -21,12 +21,16 @@
   --hobiui-color-surface-canvas: #111827;
   --hobiui-color-surface-subtle: #1f2937;
   --hobiui-color-surface-control: #172033;
+  --hobiui-color-surface-elevated: #172033;
+  --hobiui-color-surface-banner: #091326;
+  --hobiui-color-on-banner: #f8fafc;
   --hobiui-color-text-primary: #e5edf8;
   --hobiui-color-text-strong: #f8fafc;
   --hobiui-color-text-secondary: #c3d1e5;
   --hobiui-color-text-muted: #a8bad4;
   --hobiui-color-border-subtle: #334155;
   --hobiui-color-border-control: #475569;
+  --hobiui-color-border-strong: #64748b;
   --hobiui-color-focus: #93b4ee;
   --hobiui-color-brand: #557ddd;
   --hobiui-color-brand-hover: #6e91e8;
@@ -34,6 +38,11 @@
   --hobiui-color-on-brand: #08152e;
   --hobiui-color-surface-selected: #293b59;
   --hobiui-color-accent: #ffad70;
+  --hobiui-color-accent-text: #ffad70;
+  --hobiui-color-accent-subtle: #352113;
+  --hobiui-color-accent-secondary: #78d99b;
+  --hobiui-color-accent-secondary-subtle: #142e24;
+  --hobiui-color-pixel-dot: color-mix(in srgb, var(--hobiui-color-brand) 36%, transparent);
   --hobiui-color-info: #72b7ff;
   --hobiui-color-info-subtle: #152c43;
   --hobiui-color-info-border: #284b70;
@@ -54,12 +63,16 @@
     --hobiui-color-surface-canvas: #111827;
     --hobiui-color-surface-subtle: #1f2937;
     --hobiui-color-surface-control: #172033;
+    --hobiui-color-surface-elevated: #172033;
+    --hobiui-color-surface-banner: #091326;
+    --hobiui-color-on-banner: #f8fafc;
     --hobiui-color-text-primary: #e5edf8;
     --hobiui-color-text-strong: #f8fafc;
     --hobiui-color-text-secondary: #c3d1e5;
     --hobiui-color-text-muted: #a8bad4;
     --hobiui-color-border-subtle: #334155;
     --hobiui-color-border-control: #475569;
+    --hobiui-color-border-strong: #64748b;
     --hobiui-color-focus: #93b4ee;
     --hobiui-color-brand: #557ddd;
     --hobiui-color-brand-hover: #6e91e8;
@@ -67,6 +80,11 @@
     --hobiui-color-on-brand: #08152e;
     --hobiui-color-surface-selected: #293b59;
     --hobiui-color-accent: #ffad70;
+    --hobiui-color-accent-text: #ffad70;
+    --hobiui-color-accent-subtle: #352113;
+    --hobiui-color-accent-secondary: #78d99b;
+    --hobiui-color-accent-secondary-subtle: #142e24;
+    --hobiui-color-pixel-dot: color-mix(in srgb, var(--hobiui-color-brand) 36%, transparent);
     --hobiui-color-info: #72b7ff;
     --hobiui-color-info-subtle: #152c43;
     --hobiui-color-info-border: #284b70;
@@ -80,5 +98,27 @@
     --hobiui-color-error-subtle: #3c2023;
     --hobiui-color-error-border: #63353a;
     --hobiui-shadow-surface: 0 12px 32px rgb(0 0 0 / 32%);
+  }
+}
+
+@media (forced-colors: active) {
+  :where(:root) {
+    --hobiui-color-surface-canvas: Canvas;
+    --hobiui-color-surface-subtle: Canvas;
+    --hobiui-color-surface-control: Field;
+    --hobiui-color-surface-elevated: Canvas;
+    --hobiui-color-surface-banner: Canvas;
+    --hobiui-color-on-banner: CanvasText;
+    --hobiui-color-text-primary: CanvasText;
+    --hobiui-color-text-strong: CanvasText;
+    --hobiui-color-text-secondary: CanvasText;
+    --hobiui-color-text-muted: GrayText;
+    --hobiui-color-border-subtle: ButtonBorder;
+    --hobiui-color-border-control: ButtonBorder;
+    --hobiui-color-border-strong: CanvasText;
+    --hobiui-color-focus: Highlight;
+    --hobiui-color-brand: Highlight;
+    --hobiui-color-on-brand: HighlightText;
+    --hobiui-color-surface-selected: Highlight;
   }
 }

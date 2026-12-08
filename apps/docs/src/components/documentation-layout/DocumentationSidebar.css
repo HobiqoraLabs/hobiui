@@ -11,8 +11,11 @@
   width: 100%;
   height: 100%;
   overflow-x: hidden;
-  overflow-y: hidden;
-  padding: var(--hobiui-space-4) var(--hobiui-space-3) var(--hobiui-space-3) clamp(18px, 2.2vw, 34px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hobiui-color-border-control) transparent;
+  padding: var(--hobiui-space-4) var(--hobiui-space-3) var(--hobiui-space-8) clamp(18px, 2.2vw, 34px);
 }
 
 .hobiui-sidebar__section + .hobiui-sidebar__section {
@@ -29,6 +32,11 @@
   line-height: 1.25;
   letter-spacing: .09em;
   text-transform: uppercase;
+}
+
+:lang(hi) .hobiui-sidebar__heading {
+  letter-spacing: 0em;
+  text-transform: none;
 }
 
 .hobiui-sidebar__items { display: grid; gap: 1px; margin: 0; padding: 0; list-style: none; }
@@ -48,8 +56,8 @@
   cursor: pointer;
   font: inherit;
   font-size: .8125rem;
-  line-height: 1.2;
-  text-align: left;
+  line-height: var(--hobiui-line-height-ui, 1.3);
+  text-align: start;
   transition: background-color var(--hobiui-motion-fast), color var(--hobiui-motion-fast);
 }
 
@@ -62,14 +70,7 @@
 .hobiui-sidebar__empty { margin: var(--hobiui-space-2) 2px; color: var(--hobiui-color-text-muted); font-size: var(--hobiui-font-size-sm); line-height: 1.5; }
 
 @media (max-width: 47.5em) {
-  .hobiui-sidebar { padding: 20px 18px 28px; background: color-mix(in srgb, var(--hobiui-color-surface-canvas) 96%, transparent); }
-  .hobiui-sidebar-frame { inset: 0 0 calc(21% - var(--hobiui-sidebar-row-extension)) 0; }
-  .hobiui-sidebar { overflow-y: auto; }
+  .hobiui-sidebar { padding: 16px 18px 28px; background: color-mix(in srgb, var(--hobiui-color-surface-canvas) 96%, transparent); }
   .hobiui-sidebar__heading { font-size: .625rem; }
   .hobiui-button.hobiui-sidebar__link { grid-template-columns: 19px minmax(0, 1fr) 12px; gap: var(--hobiui-space-3); padding-inline: 10px; font-size: .8125rem; }
-}
-
-@media (min-width: 47.5625em) and (max-height: 47.5em) {
-  .hobiui-sidebar { overflow-y: auto; scrollbar-width: none; }
-  .hobiui-sidebar::-webkit-scrollbar { display: none; }
 }

@@ -1,0 +1,40 @@
+import CodeBlock from "../../components/code-block/CodeBlock";
+import { ShellPreviewPlayground } from "../../components/component-playground/PortalPlaygrounds";
+
+export const shellExample = `import { PageContainer, PageHeader, SiteFooter, SiteHeader } from "@hobiui/react";
+
+<SiteHeader
+  siteName="Jan Seva Portal"
+  subtitle="Hobiqora Ecosystem"
+  navItems={[
+    { label: "Home", href: "/", current: true },
+    { label: "Schemes", href: "/schemes" },
+  ]}
+/>
+<main id="main-content" tabIndex={-1}>
+  <PageContainer size="lg">
+    <PageHeader title="Citizen Dashboard" description="Unified portal services." />
+  </PageContainer>
+</main>
+<SiteFooter
+  siteName="Hobiqora"
+  columns={[{ heading: "Links", links: [{ label: "Help", href: "/help" }] }]}
+  legal="© 2026 Hobiqora"
+/>`;
+
+# SiteHeader, SiteFooter & Page Layout
+
+Use `SiteHeader`, `PageContainer`, `PageHeader`, and `SiteFooter` together so every Hobiqora website shares identical landmarks, skip links, responsive navigation, and footer structure.
+
+<h2 id="preview">Preview</h2>
+
+<ShellPreviewPlayground />
+
+<h2 id="usage">Usage</h2>
+
+<CodeBlock code={shellExample} />
+
+<h2 id="accessibility">Accessibility</h2>
+
+- `SiteHeader` includes a built-in skip link targeting `#main-content` and marks the active route with `aria-current="page"`.
+- Mobile navigation toggles with `aria-expanded`, `aria-controls`, and `Escape` dismissal that returns focus to the menu button.
