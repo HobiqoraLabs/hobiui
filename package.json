@@ -27,7 +27,6 @@
     "packages/*"
   ],
   "scripts": {
-    "predev": "npm run build:packages",
     "dev": "npm run dev --workspace @hobiui/docs",
     "test": "vitest run",
     "build:packages": "npm run build --workspace @hobiui/icons && npm run build --workspace @hobiui/react",

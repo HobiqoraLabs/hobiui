@@ -64,7 +64,7 @@
 .radius-item code,
 .effect-sample code,
 .theme-preview code,
-.token-guidelines code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: .75rem; }
+.token-guidelines code { font-family: var(--hobiui-font-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace); font-size: .75rem; }
 .color-swatch { display: block; width: 56px; height: 26px; border: 1px solid var(--hobiui-color-border-subtle); border-radius: var(--hobiui-radius-sm); }
 
 .spacing-list,
