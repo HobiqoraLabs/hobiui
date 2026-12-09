@@ -1,0 +1,21 @@
+import { CheckboxPlayground } from "../../../components/component-playground/ComponentPlayground";
+
+# चेकबॉक्स (Checkbox)
+
+`Checkbox` नेटिव `<input type="checkbox">` पर आधारित एक सुलभ विकल्प नियंत्रण है, जिसमें `44px` का स्पर्श लक्ष्य, मिश्रित चयन के लिए `indeterminate` स्थिति और सहायक विवरण का समर्थन मिलता है।
+
+<h2 id="playground">प्लेग्राउंड</h2>
+
+प्रीव्यू में `indeterminate` और `disabled` स्थितियों को बदलकर देखें।
+
+<CheckboxPlayground />
+
+<h2 id="usage">उपयोग और समूह</h2>
+
+संक्षिप्त `label` और वैकल्पिक `description` दें। जब कई स्वतंत्र विकल्प एक साथ चुनने हों, तब संबंधित `Checkbox` विकल्पों को `<fieldset>` और `<legend>` के भीतर रखें। किसी पेरेंट चयन की आंशिक स्थिति दिखाने के लिए `indeterminate` प्रॉप का उपयोग करें।
+
+<h2 id="guidance">दिशानिर्देश</h2>
+
+- एक से अधिक विकल्प चुनने के लिए `Checkbox` और केवल एक विकल्प चुनने के लिए [Radio](?page=radio&lang=hi) चुनें।
+- तुरंत लागू होने वाली सेटिंग (जैसे सूचनाएं चालू/बंद करना) के लिए [Switch](?page=switch&lang=hi) का उपयोग करें।
+- अमान्य स्थिति दर्शाने के लिए `invalid` के साथ स्पष्ट त्रुटि पाठ भी दिखाएं।

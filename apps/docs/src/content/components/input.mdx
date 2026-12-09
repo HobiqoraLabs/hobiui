@@ -1,44 +1,44 @@
 import { InputPlayground } from "../../components/component-playground/ComponentPlayground";
 import CodeBlock from "../../components/code-block/CodeBlock";
 
-export const inputErrorExample = `import { Input } from "@hobiui/react";
+export const inputErrorExample = `import { Input, FormField } from "@hobiui/react";
 
-<label htmlFor="email">Email address</label>
-<Input
-  id="email"
-  name="email"
-  type="email"
-  invalid
-  aria-describedby="email-error"
-/>
-<p id="email-error">Enter a valid email address.</p>`;
+<FormField
+  label="Aadhaar number"
+  hint="12-digit identifier formatted in 4-4-4 groups"
+  error="Enter a valid 12-digit Aadhaar number."
+  required
+>
+  <Input
+    id="aadhaar"
+    name="aadhaar"
+    indianFormat="aadhaar"
+    tabularNums
+    startAddon="IN"
+    invalid
+  />
+</FormField>`;
 
 # Input
 
-Input is a styled native text control. It forwards standard HTML input attributes and uses the shared semantic tokens for its surface, border, focus, and error state.
+`Input` is a recessed-well native `<input>` control built on hairline borders, high-contrast `:focus-visible` rings, `:user-invalid` browser validation awareness, non-editable addons (`startAddon`/`endAddon`), and India-first formatting presets.
 
 <h2 id="playground">Playground</h2>
 
-Change the input type and native required or disabled state. The copyable example updates to match.
+Switch between `indianFormat` presets, toggle `required` or `disabled`, and test Hindi Devanagari labels directly in the preview.
 
 <InputPlayground />
 
 <h2 id="label-and-description">Labels and descriptions</h2>
 
-Input does not render a label for you. Connect a visible `<label>` to the input with matching `htmlFor` and `id` values. Use `aria-describedby` to connect helper or error text.
+Connect a visible `<label>` with matching `htmlFor` and `id`, or wrap `Input` in [FormField](?page=form-field) for automatic `aria-describedby` and `aria-invalid` wiring with zero layout shift.
 
-<h2 id="validation">Validation</h2>
+<h2 id="validation">Validation & Indian presets</h2>
 
-Set the `invalid` prop to expose `aria-invalid="true"` and style the error border. The prop does not create or announce an error message; render clear text and connect it with `aria-describedby`.
+Pass `indianFormat="aadhaar" | "pan" | "ifsc" | "pin" | "mobile"` to apply `inputMode`, `maxLength`, casing normalization, and automatic `4-4-4` / `5-5` digit grouping. Enable `tabularNums` for aligned monospace numeric entry.
 
 <CodeBlock code={inputErrorExample} />
 
 <h2 id="input-props">Props</h2>
 
-`size` accepts `sm`, `md`, or `lg`. `invalid` controls error styling and the invalid state. `startAddon` and `endAddon` add non-editable prefix/suffix labels (such as `+91` or `₹`) inside the input frame. All other standard `input` attributes are forwarded, including `type`, `name`, `value`, `defaultValue`, `required`, `disabled`, and `autoComplete`. For automatic label, hint, and error wiring, pair `Input` with [FormField](?page=form-field).
-
-<h2 id="input-guidance">Guidance</h2>
-
-- Keep labels visible; placeholders are hints, not labels.
-- Prefer native input types such as `email`, `search`, and `number` when they match the data.
-- Explain validation errors in text and preserve the value when validation fails.
+`size` accepts `sm`, `md`, or `lg`. `invalid` sets `aria-invalid="true"`. `indianFormat` configures Indian identifier rules (`aadhaar`, `pan`, `ifsc`, `pin`, `mobile`). `tabularNums` toggles `tabular-nums` alignment. `startAddon` and `endAddon` render crisp inline prefix/suffix labels (such as `+91` or `₹`).

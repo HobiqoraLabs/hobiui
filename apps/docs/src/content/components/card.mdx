@@ -5,17 +5,18 @@ export const cardExample = `import { Badge, Button, Card } from "@hobiui/react";
 
 <Card
   interactive
+  variant="hairline"
   title="Citizen Services"
   description="Apply or track requests online"
-  header={<Badge variant="civic">Verified</Badge>}
-  footer={<Button size="sm">Open portal</Button>}
+  header={<Badge variant="civic" dot>Verified</Badge>}
+  footer={<Button variant="hairline" size="sm">Open portal</Button>}
 >
   Check eligibility and download official certificates.
 </Card>`;
 
 # Card & Badge
 
-`Card` groups related content with optional media, header, and footer bands (`default`, `subtle`, `elevated`). `Badge` provides compact category and status pills including `accent` (saffron) and `civic` (Indian green).
+`Card` groups structured content inside `default`, `hairline`, `subtle`, or `elevated` architectural frames with optional media, header, and footer bands. `Badge` provides high-contrast status and category tags (`neutral`, `info`, `success`, `warning`, `error`, `accent`, `civic`) with optional `6px` `dot` hardware LEDs and `mono` telemetry typography.
 
 <h2 id="playground">Playground</h2>
 

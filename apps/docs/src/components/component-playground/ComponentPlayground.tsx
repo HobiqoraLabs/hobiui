@@ -1,9 +1,10 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   Button,
   Checkbox,
   DataTable,
   Dialog,
+  HobiProvider,
   Input,
   Radio,
   Select,
@@ -11,21 +12,185 @@ import {
   Tabs,
   Tooltip,
   type ButtonSize,
+  type ButtonStatus,
   type ButtonVariant,
   type DataTableColumn,
+  type HobiDensityMode,
+  type HobiRadiusMode,
+  type IndianInputFormat,
+  useHobiLocale,
 } from "@hobiui/react";
 import CodeBlock from "../code-block/CodeBlock";
 import "./ComponentPlayground.css";
+
+type PreviewTheme = "light" | "dark";
+type PreviewLang = "en" | "hi";
 
 interface ComponentPlaygroundProps {
   title: string;
   description: string;
   controls: ReactNode;
   code: string;
+  tokenSummary?: string[];
   children: ReactNode;
 }
 
-function ComponentPlayground({ title, description, controls, code, children }: ComponentPlaygroundProps) {
+function getInitialPreviewTheme(): PreviewTheme {
+  if (typeof document !== "undefined") {
+    const attr = document.documentElement.getAttribute("data-theme");
+    if (attr === "dark" || attr === "light") return attr;
+  }
+  if (typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+    return "dark";
+  }
+  return "light";
+}
+
+function formatTokenSnippet(
+  theme: PreviewTheme,
+  radius: HobiRadiusMode,
+  density: HobiDensityMode,
+  lang: PreviewLang,
+  extraTokens?: string[],
+): string {
+  const palette = theme === "dark"
+    ? {
+        canvas: "#0E0E0D (Deep Graphite)",
+        control: "#161614",
+        ink: "#F4F3EE (Warm Bone)",
+        accent: "#F05B32 (Vermilion)",
+        hairline: "rgba(255, 255, 255, 0.14)",
+      }
+    : {
+        canvas: "#F6F5F1 (Warm Bone)",
+        control: "#FFFFFF",
+        ink: "#181816 (Obsidian Ink)",
+        accent: "#E5481F (International Vermilion)",
+        hairline: "rgba(24, 24, 22, 0.14)",
+      };
+
+  const radiusVal = radius === "architectural" ? "2px" : "6px";
+  const scale = density === "compact" ? "0.875" : "1";
+
+  return [
+    `<HobiProvider`,
+    `  locale="${lang === "hi" ? "hi-IN" : "en-IN"}"`,
+    `  theme="${theme}"`,
+    `  radius="${radius}"`,
+    `  density="${density}"`,
+    `>`,
+    ``,
+    `/* Active attribute selector */`,
+    `[data-theme="${theme}"][data-radius="${radius}"][data-density="${density}"] {`,
+    `  color-scheme: only ${theme};`,
+    `  --hobiui-color-surface-canvas: ${palette.canvas};`,
+    `  --hobiui-color-surface-control: ${palette.control};`,
+    `  --hobiui-color-brand: ${palette.ink};`,
+    `  --hobiui-color-accent: ${palette.accent};`,
+    `  --hobiui-color-border-hairline: ${palette.hairline};`,
+    `  --hobiui-radius-control: ${radiusVal};`,
+    `  --hobiui-density-scale: ${scale};`,
+    ...(extraTokens && extraTokens.length > 0
+      ? ["", "  /* Component tokens */", ...extraTokens.map((t) => `  ${t}`)]
+      : []),
+    `}`,
+  ].join("\n");
+}
+
+function ComponentPlayground({
+  title,
+  description,
+  controls,
+  code,
+  tokenSummary,
+  children,
+}: ComponentPlaygroundProps) {
+  const { locale } = useHobiLocale();
+  const outerLang: PreviewLang = locale.startsWith("hi") ? "hi" : "en";
+
+  const [previewTheme, setPreviewTheme] = useState<PreviewTheme>(getInitialPreviewTheme);
+  const [previewRadius, setPreviewRadius] = useState<HobiRadiusMode>("precision");
+  const [previewDensity, setPreviewDensity] = useState<HobiDensityMode>("comfortable");
+  const [previewLang, setPreviewLang] = useState<PreviewLang>(outerLang);
+  const [inspectorTab, setInspectorTab] = useState<"code" | "tokens">("code");
+  const toolbarRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    setPreviewLang(outerLang);
+  }, [outerLang]);
+
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    const syncDocTheme = () => {
+      const attr = document.documentElement.getAttribute("data-theme");
+      if (attr === "dark" || attr === "light") {
+        setPreviewTheme(attr);
+      }
+    };
+    const observer = new MutationObserver(syncDocTheme);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+    return () => observer.disconnect();
+  }, []);
+
+  // Roving tabindex fallback only when native focusgroup is unsupported.
+  useEffect(() => {
+    const bar = toolbarRef.current;
+    if (!bar || "focusGroup" in HTMLElement.prototype) return;
+
+    const buttons = Array.from(bar.querySelectorAll<HTMLButtonElement>("button"));
+    if (buttons.length === 0) return;
+
+    buttons.forEach((btn, idx) => {
+      btn.tabIndex = idx === 0 ? 0 : -1;
+    });
+
+    const onFocusIn = (event: FocusEvent) => {
+      const target = event.target;
+      if (!(target instanceof HTMLButtonElement) || !bar.contains(target)) return;
+      buttons.forEach((btn) => {
+        btn.tabIndex = btn === target ? 0 : -1;
+      });
+    };
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target;
+      if (!(target instanceof HTMLButtonElement) || !bar.contains(target)) return;
+      const idx = buttons.indexOf(target);
+      if (idx === -1) return;
+
+      const rtl = getComputedStyle(bar).direction === "rtl";
+      let nextIdx: number | null = null;
+      if (event.key === "ArrowRight") {
+        nextIdx = (idx + (rtl ? -1 : 1) + buttons.length) % buttons.length;
+      } else if (event.key === "ArrowLeft") {
+        nextIdx = (idx + (rtl ? 1 : -1) + buttons.length) % buttons.length;
+      } else if (event.key === "Home") {
+        nextIdx = 0;
+      } else if (event.key === "End") {
+        nextIdx = buttons.length - 1;
+      }
+
+      if (nextIdx !== null) {
+        event.preventDefault();
+        buttons[nextIdx].focus();
+      }
+    };
+
+    bar.addEventListener("focusin", onFocusIn);
+    bar.addEventListener("keydown", onKeyDown);
+    return () => {
+      bar.removeEventListener("focusin", onFocusIn);
+      bar.removeEventListener("keydown", onKeyDown);
+    };
+  }, []);
+
+  const previewLocale = previewLang === "hi" ? "hi-IN" : "en-IN";
+  const isOuterHi = outerLang === "hi";
+  const tokenCode = formatTokenSnippet(previewTheme, previewRadius, previewDensity, previewLang, tokenSummary);
+
   return (
     <section className="component-playground" aria-label={`${title} playground`}>
       <div className="component-playground__heading">
@@ -33,20 +198,174 @@ function ComponentPlayground({ title, description, controls, code, children }: C
           <h3>{title}</h3>
           <p>{description}</p>
         </div>
-        <span className="component-playground__badge">Interactive</span>
+        <span className="component-playground__badge">
+          {previewTheme} / {previewRadius} / {previewDensity}
+        </span>
       </div>
+
+      <div
+        ref={toolbarRef}
+        className="component-playground__toolbar"
+        role="toolbar"
+        aria-label={isOuterHi ? "प्रीव्यू थीम, त्रिज्या, घनत्व व भाषा विकल्प" : "Preview theme, geometry, density, and language"}
+        {...({ focusgroup: "toolbar wrap" } as Record<string, string>)}
+      >
+        <div className="component-playground__toolbar-group" role="group" aria-label="Color theme">
+          <button
+            type="button"
+            className="component-playground__toolbar-btn"
+            aria-pressed={previewTheme === "light"}
+            onClick={() => setPreviewTheme("light")}
+          >
+            Light
+          </button>
+          <button
+            type="button"
+            className="component-playground__toolbar-btn"
+            aria-pressed={previewTheme === "dark"}
+            onClick={() => setPreviewTheme("dark")}
+          >
+            Dark
+          </button>
+        </div>
+
+        <span className="component-playground__toolbar-sep" role="separator" aria-orientation="vertical" />
+
+        <div className="component-playground__toolbar-group" role="group" aria-label="Corner radius">
+          <button
+            type="button"
+            className="component-playground__toolbar-btn"
+            aria-pressed={previewRadius === "precision"}
+            onClick={() => setPreviewRadius("precision")}
+          >
+            Precision
+          </button>
+          <button
+            type="button"
+            className="component-playground__toolbar-btn"
+            aria-pressed={previewRadius === "architectural"}
+            onClick={() => setPreviewRadius("architectural")}
+          >
+            Architectural
+          </button>
+        </div>
+
+        <span className="component-playground__toolbar-sep" role="separator" aria-orientation="vertical" />
+
+        <div className="component-playground__toolbar-group" role="group" aria-label="Control density">
+          <button
+            type="button"
+            className="component-playground__toolbar-btn"
+            aria-pressed={previewDensity === "comfortable"}
+            onClick={() => setPreviewDensity("comfortable")}
+          >
+            Comfort
+          </button>
+          <button
+            type="button"
+            className="component-playground__toolbar-btn"
+            aria-pressed={previewDensity === "compact"}
+            onClick={() => setPreviewDensity("compact")}
+          >
+            Compact
+          </button>
+        </div>
+
+        <span className="component-playground__toolbar-sep" role="separator" aria-orientation="vertical" />
+
+        <div className="component-playground__toolbar-group" role="group" aria-label="Preview language">
+          <button
+            type="button"
+            className="component-playground__toolbar-btn"
+            aria-pressed={previewLang === "en"}
+            onClick={() => setPreviewLang("en")}
+          >
+            EN
+          </button>
+          <button
+            type="button"
+            className="component-playground__toolbar-btn"
+            aria-pressed={previewLang === "hi"}
+            onClick={() => setPreviewLang("hi")}
+          >
+            हिन्दी
+          </button>
+        </div>
+      </div>
+
       <div className="component-playground__body">
-        <div className="component-playground__preview" role="group" aria-label="Live preview">
-          {children}
+        <div
+          className="component-playground__preview"
+          role="group"
+          aria-label="Live preview"
+          data-theme={previewTheme}
+          data-radius={previewRadius}
+          data-density={previewDensity}
+          lang={previewLocale}
+          dir="ltr"
+        >
+          <HobiProvider
+            locale={previewLocale}
+            theme={previewTheme}
+            radius={previewRadius}
+            density={previewDensity}
+            wrap={false}
+          >
+            {children}
+          </HobiProvider>
         </div>
         <fieldset className="component-playground__controls">
-          <legend>Adjust props</legend>
+          <legend>{isOuterHi ? "प्रॉप्स बदलें" : "Adjust props"}</legend>
           {controls}
         </fieldset>
       </div>
+
       <div className="component-playground__code">
-        <p>Example code updates with the selected props.</p>
-        <CodeBlock code={code} />
+        <div className="component-playground__inspector-bar">
+          <div className="component-playground__inspector-tabs" role="group" aria-label="Code and token inspector">
+            <button
+              type="button"
+              aria-pressed={inspectorTab === "code"}
+              onClick={() => setInspectorTab("code")}
+            >
+              React JSX
+            </button>
+            <button
+              type="button"
+              aria-pressed={inspectorTab === "tokens"}
+              onClick={() => setInspectorTab("tokens")}
+            >
+              Live Tokens
+            </button>
+          </div>
+          <div className="component-playground__token-pills" aria-label="Active theme swatches">
+            <span className="component-playground__token-pill">
+              <span
+                className="component-playground__token-swatch"
+                style={{ background: previewTheme === "dark" ? "#0E0E0D" : "#F6F5F1" }}
+              />
+              canvas
+            </span>
+            <span className="component-playground__token-pill">
+              <span
+                className="component-playground__token-swatch"
+                style={{ background: previewTheme === "dark" ? "#F4F3EE" : "#181816" }}
+              />
+              brand
+            </span>
+            <span className="component-playground__token-pill">
+              <span
+                className="component-playground__token-swatch"
+                style={{ background: previewTheme === "dark" ? "#F05B32" : "#E5481F" }}
+              />
+              vermilion
+            </span>
+          </div>
+        </div>
+        <CodeBlock
+          code={inspectorTab === "tokens" ? tokenCode : code}
+          label={inspectorTab === "tokens" ? "Copy active CSS tokens" : "Copy React example"}
+        />
       </div>
     </section>
   );
@@ -107,265 +426,577 @@ function TextControl({
   );
 }
 
+function ButtonPreviewInner({
+  variant,
+  size,
+  status,
+  holdToConfirm,
+  led,
+  shortcut,
+  disabled,
+}: {
+  variant: ButtonVariant;
+  size: ButtonSize;
+  status: ButtonStatus;
+  holdToConfirm: boolean;
+  led: boolean;
+  shortcut: boolean;
+  disabled: boolean;
+}) {
+  const { locale } = useHobiLocale();
+  const isHi = locale.startsWith("hi");
+  const [confirmedCount, setConfirmedCount] = useState(0);
+
+  return (
+    <div style={{ display: "grid", gap: "10px", justifyItems: "center" }}>
+      <Button
+        variant={variant}
+        size={size}
+        status={status}
+        holdToConfirm={holdToConfirm}
+        led={led ? "emerald" : false}
+        shortcut={shortcut ? "⌘⏎" : undefined}
+        disabled={disabled}
+        onConfirm={() => setConfirmedCount((c) => c + 1)}
+      >
+        {isHi ? (holdToConfirm ? "पुष्टि करने के लिए दबाए रखें" : "आवेदन जमा करें") : (holdToConfirm ? "Hold to confirm" : "Submit application")}
+      </Button>
+      {holdToConfirm && confirmedCount > 0 ? (
+        <span className="component-playground__control-note">
+          {isHi ? `पुष्टि हुई: ${confirmedCount} बार` : `Confirmed: ${confirmedCount}x`}
+        </span>
+      ) : null}
+    </div>
+  );
+}
+
 export function ButtonPlayground() {
   const [variant, setVariant] = useState<ButtonVariant>("solid");
   const [size, setSize] = useState<ButtonSize>("md");
-  const [active, setActive] = useState(false);
+  const [status, setStatus] = useState<ButtonStatus>("idle");
+  const [holdToConfirm, setHoldToConfirm] = useState(false);
+  const [led, setLed] = useState(false);
+  const [shortcut, setShortcut] = useState(false);
   const [disabled, setDisabled] = useState(false);
-  const code = `import { Button } from "@hobiui/react";\n\n<Button variant="${variant}" size="${size}"${active ? " active" : ""}${disabled ? " disabled" : ""}>\n  Continue\n</Button>`;
+
+  const code = `import { Button } from "@hobiui/react";\n\n<Button\n  variant="${variant}"\n  size="${size}"${status !== "idle" ? `\n  status="${status}"` : ""}${holdToConfirm ? "\n  holdToConfirm" : ""}${led ? '\n  led="emerald"' : ""}${shortcut ? '\n  shortcut="⌘⏎"' : ""}${disabled ? "\n  disabled" : ""}\n>\n  Submit application\n</Button>`;
 
   return (
     <ComponentPlayground
       title="Button"
-      description="Try the supported variants, sizes, and states."
+      description="Tactile keycaps with Obsidian, Vermilion signal, status morphing, hold-to-confirm, LED, and shortcut chips."
       code={code}
+      tokenSummary={[
+        "--hobiui-color-brand: Obsidian Ink / Warm Bone;",
+        "--hobiui-color-accent: International Vermilion;",
+        "--hobiui-shadow-keycap: Tactile bevel depth;",
+      ]}
       controls={(
         <>
-          <SelectControl label="Variant" value={variant} options={["solid", "outline", "ghost"]} onChange={(value) => setVariant(value as ButtonVariant)} />
+          <SelectControl
+            label="Variant"
+            value={variant}
+            options={["solid", "signal", "tactile", "hairline", "ghost", "destructive"]}
+            onChange={(value) => setVariant(value as ButtonVariant)}
+          />
           <SelectControl label="Size" value={size} options={["sm", "md", "lg"]} onChange={(value) => setSize(value as ButtonSize)} />
-          <ToggleControl label="Active" checked={active} onChange={setActive} />
+          <SelectControl label="Status" value={status} options={["idle", "loading", "success"]} onChange={(value) => setStatus(value as ButtonStatus)} />
+          <ToggleControl label="Hold to confirm (1.2s)" checked={holdToConfirm} onChange={setHoldToConfirm} />
+          <ToggleControl label="LED indicator" checked={led} onChange={setLed} />
+          <ToggleControl label="Shortcut chip (⌘⏎)" checked={shortcut} onChange={setShortcut} />
           <ToggleControl label="Disabled" checked={disabled} onChange={setDisabled} />
         </>
       )}
     >
-      <Button variant={variant} size={size} active={active} disabled={disabled}>Continue</Button>
+      <ButtonPreviewInner
+        variant={variant}
+        size={size}
+        status={status}
+        holdToConfirm={holdToConfirm}
+        led={led}
+        shortcut={shortcut}
+        disabled={disabled}
+      />
     </ComponentPlayground>
   );
 }
 
-type InputType = "text" | "email" | "search";
+type InputFormatOption = "none" | IndianInputFormat;
+
+function InputPreviewInner({
+  indianFormat,
+  required,
+  disabled,
+}: {
+  indianFormat: InputFormatOption;
+  required: boolean;
+  disabled: boolean;
+}) {
+  const { locale } = useHobiLocale();
+  const isHi = locale.startsWith("hi");
+
+  const meta: Record<InputFormatOption, { labelEn: string; labelHi: string; placeholder: string; type: string }> = {
+    none: { labelEn: "Applicant name", labelHi: "आवेदक का नाम", placeholder: isHi ? "आदित्य शर्मा" : "Aditya Sharma", type: "text" },
+    aadhaar: { labelEn: "Aadhaar number (4-4-4)", labelHi: "आधार संख्या (4-4-4)", placeholder: "1234 5678 9012", type: "text" },
+    pan: { labelEn: "PAN number", labelHi: "पैन संख्या (PAN)", placeholder: "ABCDE1234F", type: "text" },
+    ifsc: { labelEn: "Bank IFSC code", labelHi: "बैंक IFSC कोड", placeholder: "SBIN0001234", type: "text" },
+    pin: { labelEn: "Postal PIN code", labelHi: "पिन कोड", placeholder: "110001", type: "text" },
+    mobile: { labelEn: "Mobile number", labelHi: "मोबाइल नंबर", placeholder: "98765 43210", type: "tel" },
+  };
+
+  const active = meta[indianFormat];
+
+  return (
+    <form className="component-playground__input-demo" onSubmit={(event) => event.preventDefault()}>
+      <label htmlFor="playground-input">{isHi ? active.labelHi : active.labelEn}</label>
+      <Input
+        id="playground-input"
+        name={`demo-${indianFormat}`}
+        type={active.type}
+        indianFormat={indianFormat === "none" ? undefined : indianFormat}
+        tabularNums={indianFormat !== "none"}
+        startAddon={indianFormat === "mobile" ? "+91" : indianFormat === "none" ? undefined : "IN"}
+        required={required}
+        disabled={disabled}
+        placeholder={active.placeholder}
+        aria-describedby="playground-input-hint"
+      />
+      <span id="playground-input-hint">
+        {isHi ? "अंकीय मानों में स्वचालित प्रारूप और tabular-nums लागू होता है।" : "Uses recessed surface well, hairline ring, and tabular-nums."}
+      </span>
+    </form>
+  );
+}
 
 export function InputPlayground() {
-  const [type, setType] = useState<InputType>("email");
+  const [indianFormat, setIndianFormat] = useState<InputFormatOption>("aadhaar");
   const [required, setRequired] = useState(true);
   const [disabled, setDisabled] = useState(false);
-  const label = type === "email" ? "Email address" : type === "search" ? "Search" : "Your name";
-  const autoComplete = type === "email" ? "email" : type === "search" ? "off" : "name";
-  const code = `import { Input } from "@hobiui/react";\n\n<label htmlFor="playground-input">${label}</label>\n<Input\n  id="playground-input"\n  name="${type === "email" ? "email" : type === "search" ? "search" : "name"}"\n  type="${type}"\n  autoComplete="${autoComplete}"${required ? "\n  required" : ""}${disabled ? "\n  disabled" : ""}\n/>`;
+
+  const code = `import { Input } from "@hobiui/react";\n\n<Input\n  id="applicant-field"\n  ${indianFormat !== "none" ? `indianFormat="${indianFormat}"\n  tabularNums\n  startAddon="${indianFormat === "mobile" ? "+91" : "IN"}"` : 'type="text"'}${required ? "\n  required" : ""}${disabled ? "\n  disabled" : ""}\n/>`;
 
   return (
     <ComponentPlayground
-      title="Native input pattern"
-      description="Change the input type and native required or disabled state."
+      title="Input"
+      description="Recessed control well with Indian identifier formatting (Aadhaar, PAN, IFSC, PIN, Mobile) and tabular figures."
       code={code}
+      tokenSummary={[
+        "--hobiui-color-surface-recessed: Recessed well;",
+        "--hobiui-font-variant-numeric: tabular-nums;",
+      ]}
       controls={(
         <>
-          <SelectControl label="Type" value={type} options={["text", "email", "search"]} onChange={(value) => setType(value as InputType)} />
+          <SelectControl
+            label="Indian format"
+            value={indianFormat}
+            options={["none", "aadhaar", "pan", "ifsc", "pin", "mobile"]}
+            onChange={(value) => setIndianFormat(value as InputFormatOption)}
+          />
           <ToggleControl label="Required" checked={required} onChange={setRequired} />
           <ToggleControl label="Disabled" checked={disabled} onChange={setDisabled} />
         </>
       )}
     >
-      <form className="component-playground__input-demo" onSubmit={(event) => event.preventDefault()}>
-        <label htmlFor="playground-input">{label}</label>
-        <Input
-          id="playground-input"
-          name={type === "email" ? "email" : type === "search" ? "search" : "name"}
-          type={type}
-          autoComplete={autoComplete}
-          required={required}
-          disabled={disabled}
-          placeholder={type === "email" ? "name@example.com" : type === "search" ? "Search docs" : "Enter a name"}
-          aria-describedby="playground-input-hint"
-        />
-        <span id="playground-input-hint">A visible label stays in place when a value is entered.</span>
-      </form>
+      <InputPreviewInner indianFormat={indianFormat} required={required} disabled={disabled} />
     </ComponentPlayground>
+  );
+}
+
+function DialogPreviewInner({ showDescription }: { showDescription: boolean }) {
+  const { locale } = useHobiLocale();
+  const isHi = locale.startsWith("hi");
+  const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>{isHi ? "डायलॉग खोलें" : "Open dialog"}</Button>
+      <Dialog
+        open={open}
+        onOpenChange={setOpen}
+        title={isHi ? "परिवर्तन की समीक्षा करें" : "Review changes"}
+        description={showDescription ? (isHi ? "आगे बढ़ने से पहले विवरण जांच लें।" : "Check the details before continuing.") : undefined}
+        footer={<Button variant="hairline" onClick={() => setOpen(false)}>{isHi ? "बंद करें" : "Close"}</Button>}
+      >
+        {isHi ? "सहेजने के बाद आपकी पोर्टल सेटिंग्स तुरंत लागू हो जाएंगी।" : "Changes to your settings will be applied after you save."}
+      </Dialog>
+    </>
   );
 }
 
 export function DialogPlayground() {
-  const [open, setOpen] = useState(false);
   const [showDescription, setShowDescription] = useState(true);
-  const code = `import { useState } from "react";\nimport { Button, Dialog } from "@hobiui/react";\n\nfunction DialogExample() {\n  const [open, setOpen] = useState(false);\n\n  return (\n    <>\n      <Button onClick={() => setOpen(true)}>Open dialog</Button>\n      <Dialog\n        open={open}\n        onOpenChange={setOpen}\n        title="Review changes"${showDescription ? '\n        description="Check the details before continuing."' : ""}\n        footer={<Button variant="outline" onClick={() => setOpen(false)}>Close</Button>}\n      >\n        Changes to your settings will be applied after you save.\n      </Dialog>\n    </>\n  );\n}`;
+  const code = `import { useState } from "react";\nimport { Button, Dialog } from "@hobiui/react";\n\nfunction DialogExample() {\n  const [open, setOpen] = useState(false);\n\n  return (\n    <>\n      <Button onClick={() => setOpen(true)}>Open dialog</Button>\n      <Dialog\n        open={open}\n        onOpenChange={setOpen}\n        title="Review changes"${showDescription ? '\n        description="Check the details before continuing."' : ""}\n        footer={<Button variant="hairline" onClick={() => setOpen(false)}>Close</Button>}\n      >\n        Changes to your settings will be applied after you save.\n      </Dialog>\n    </>\n  );\n}`;
 
   return (
     <ComponentPlayground
-      title="Native dialog pattern"
-      description="Try the controlled Hobi UI dialog and toggle its description."
+      title="Dialog"
+      description="Native top-layer modal with ESC keycap trigger, backdrop pointer guard, and scroll containment."
       code={code}
       controls={<ToggleControl label="Show description" checked={showDescription} onChange={setShowDescription} />}
     >
-      <Button onClick={() => setOpen(true)}>Open dialog</Button>
-      <Dialog
-        open={open}
-        onOpenChange={setOpen}
-        title="Review changes"
-        description={showDescription ? "Check the details before continuing." : undefined}
-        footer={<Button variant="outline" onClick={() => setOpen(false)}>Close</Button>}
-      >
-        Changes to your settings will be applied after you save.
-      </Dialog>
+      <DialogPreviewInner showDescription={showDescription} />
     </ComponentPlayground>
+  );
+}
+
+function SelectPreviewInner({ preset, disabled }: { preset: "custom" | "indian-states"; disabled: boolean }) {
+  const { locale } = useHobiLocale();
+  const isHi = locale.startsWith("hi");
+  const [value, setValue] = useState(preset === "indian-states" ? "DL" : "docs");
+
+  useEffect(() => {
+    setValue(preset === "indian-states" ? "DL" : "docs");
+  }, [preset]);
+
+  return (
+    <div className="component-playground__input-demo">
+      <label htmlFor="playground-select">
+        {preset === "indian-states" ? (isHi ? "राज्य / केंद्र शासित प्रदेश" : "State / Union Territory") : (isHi ? "टीम चुनें" : "Team")}
+      </label>
+      {preset === "indian-states" ? (
+        <Select
+          id="playground-select"
+          preset="indian-states"
+          value={value}
+          disabled={disabled}
+          onChange={(event) => setValue(event.currentTarget.value)}
+        />
+      ) : (
+        <Select
+          id="playground-select"
+          value={value}
+          disabled={disabled}
+          onChange={(event) => setValue(event.currentTarget.value)}
+        >
+          <option value="docs">{isHi ? "दस्तावेज़" : "Documentation"}</option>
+          <option value="design">{isHi ? "डिज़ाइन प्रणाली" : "Design systems"}</option>
+          <option value="platform">{isHi ? "प्लेटफ़ॉर्म" : "Platform"}</option>
+        </Select>
+      )}
+    </div>
   );
 }
 
 export function SelectPlayground() {
-  const [value, setValue] = useState("docs");
+  const [preset, setPreset] = useState<"custom" | "indian-states">("indian-states");
   const [disabled, setDisabled] = useState(false);
-  const code = `import { Select } from "@hobiui/react";\n\n<label htmlFor="team-select">Team</label>\n<Select id="team-select" defaultValue="${value}"${disabled ? " disabled" : ""}>\n  <option value="docs">Documentation</option>\n  <option value="design">Design systems</option>\n  <option value="platform">Platform</option>\n</Select>`;
+
+  const code = preset === "indian-states"
+    ? `import { Select } from "@hobiui/react";\n\n<Select id="state-select" preset="indian-states" defaultValue="DL"${disabled ? " disabled" : ""} />`
+    : `import { Select } from "@hobiui/react";\n\n<Select id="team-select" defaultValue="docs"${disabled ? " disabled" : ""}>\n  <option value="docs">Documentation</option>\n  <option value="design">Design systems</option>\n</Select>`;
 
   return (
     <ComponentPlayground
       title="Select"
-      description="Choose an option using the native select control."
+      description="Native select control with localized 36 Indian States & Union Territories preset."
       code={code}
-      controls={<ToggleControl label="Disabled" checked={disabled} onChange={setDisabled} />}
+      controls={(
+        <>
+          <SelectControl
+            label="Mode"
+            value={preset}
+            options={["indian-states", "custom"]}
+            onChange={(v) => setPreset(v as "custom" | "indian-states")}
+          />
+          <ToggleControl label="Disabled" checked={disabled} onChange={setDisabled} />
+        </>
+      )}
     >
-      <div className="component-playground__input-demo">
-        <label htmlFor="team-select">Team</label>
-        <Select id="team-select" value={value} disabled={disabled} onChange={(event) => setValue(event.currentTarget.value)}>
-          <option value="docs">Documentation</option>
-          <option value="design">Design systems</option>
-          <option value="platform">Platform</option>
-        </Select>
-      </div>
+      <SelectPreviewInner preset={preset} disabled={disabled} />
     </ComponentPlayground>
+  );
+}
+
+function CheckboxPreviewInner({ indeterminate, disabled }: { indeterminate: boolean; disabled: boolean }) {
+  const { locale } = useHobiLocale();
+  const isHi = locale.startsWith("hi");
+  const [checked, setChecked] = useState(true);
+
+  return (
+    <Checkbox
+      label={isHi ? "सेवा संबंधी ईमेल अपडेट भेजें" : "Send me service updates"}
+      description={isHi ? "आप इस प्राथमिकता को बाद में कभी भी बदल सकते हैं।" : "You can change this preference later."}
+      checked={checked}
+      indeterminate={indeterminate}
+      disabled={disabled}
+      onChange={(event) => setChecked(event.currentTarget.checked)}
+    />
   );
 }
 
 export function CheckboxPlayground() {
-  const [checked, setChecked] = useState(true);
+  const [indeterminate, setIndeterminate] = useState(false);
   const [disabled, setDisabled] = useState(false);
-  const code = `import { Checkbox } from "@hobiui/react";\n\n<Checkbox\n  label="Send me product updates"\n  description="You can change this preference later."\n  defaultChecked={${checked}}${disabled ? "\n  disabled" : ""}\n/>`;
+
+  const code = `import { Checkbox } from "@hobiui/react";\n\n<Checkbox\n  label="Send me service updates"\n  description="You can change this preference later."\n  defaultChecked${indeterminate ? "\n  indeterminate" : ""}${disabled ? "\n  disabled" : ""}\n/>`;
 
   return (
     <ComponentPlayground
       title="Checkbox"
-      description="Use checkboxes for independent options that can be selected together."
+      description="Custom hairline checkmark with true indeterminate state and 44px touch target."
       code={code}
-      controls={<ToggleControl label="Disabled" checked={disabled} onChange={setDisabled} />}
+      controls={(
+        <>
+          <ToggleControl label="Indeterminate" checked={indeterminate} onChange={setIndeterminate} />
+          <ToggleControl label="Disabled" checked={disabled} onChange={setDisabled} />
+        </>
+      )}
     >
-      <Checkbox
-        label="Send me product updates"
-        description="You can change this preference later."
-        checked={checked}
-        disabled={disabled}
-        onChange={(event) => setChecked(event.currentTarget.checked)}
-      />
+      <CheckboxPreviewInner indeterminate={indeterminate} disabled={disabled} />
     </ComponentPlayground>
+  );
+}
+
+function RadioPreviewInner() {
+  const { locale } = useHobiLocale();
+  const isHi = locale.startsWith("hi");
+  const [plan, setPlan] = useState("standard");
+
+  return (
+    <fieldset className="component-playground__radio-group">
+      <legend>{isHi ? "सदस्यता योजना" : "Plan"}</legend>
+      <Radio
+        name="plan"
+        value="standard"
+        label={isHi ? "मानक (Standard)" : "Standard"}
+        description={isHi ? "व्यक्तिगत पोर्टल परियोजनाओं के लिए।" : "For individual projects."}
+        checked={plan === "standard"}
+        onChange={() => setPlan("standard")}
+      />
+      <Radio
+        name="plan"
+        value="team"
+        label={isHi ? "टीम (Team)" : "Team"}
+        description={isHi ? "साझा कार्यक्षेत्रों के लिए।" : "For shared workspaces."}
+        checked={plan === "team"}
+        onChange={() => setPlan("team")}
+      />
+    </fieldset>
   );
 }
 
 export function RadioPlayground() {
-  const [plan, setPlan] = useState("standard");
-  const code = `import { Radio } from "@hobiui/react";\n\n<fieldset>\n  <legend>Plan</legend>\n  <Radio name="plan" value="standard" label="Standard" defaultChecked={${plan === "standard"}} />\n  <Radio name="plan" value="team" label="Team" defaultChecked={${plan === "team"}} />\n</fieldset>`;
+  const code = `import { Radio } from "@hobiui/react";\n\n<fieldset>\n  <legend>Plan</legend>\n  <Radio name="plan" value="standard" label="Standard" defaultChecked />\n  <Radio name="plan" value="team" label="Team" />\n</fieldset>`;
 
   return (
     <ComponentPlayground
       title="Radio group"
-      description="Use radios when one option must be selected from a group."
+      description="Exclusive single choice with tactile 44px row hit targets."
       code={code}
-      controls={<span className="component-playground__control-note">Select an option in the preview.</span>}
+      controls={<span className="component-playground__control-note">Select an option directly inside the preview.</span>}
     >
-      <fieldset className="component-playground__radio-group">
-        <legend>Plan</legend>
-        <Radio name="plan" value="standard" label="Standard" description="For individual projects." checked={plan === "standard"} onChange={() => setPlan("standard")} />
-        <Radio name="plan" value="team" label="Team" description="For shared workspaces." checked={plan === "team"} onChange={() => setPlan("team")} />
-      </fieldset>
+      <RadioPreviewInner />
     </ComponentPlayground>
+  );
+}
+
+function SwitchPreviewInner({ tone }: { tone: "brand" | "signal" }) {
+  const { locale } = useHobiLocale();
+  const isHi = locale.startsWith("hi");
+  const [enabled, setEnabled] = useState(true);
+
+  return (
+    <Switch
+      label={isHi ? "ईमेल और SMS सूचनाएं" : "Email notifications"}
+      description={isHi ? "आवेदन स्थिति की त्वरित जानकारी प्राप्त करें।" : "Receive important account updates."}
+      tone={tone}
+      checked={enabled}
+      onChange={(event) => setEnabled(event.currentTarget.checked)}
+    />
   );
 }
 
 export function SwitchPlayground() {
-  const [enabled, setEnabled] = useState(true);
-  const code = `import { Switch } from "@hobiui/react";\n\n<Switch\n  label="Email notifications"\n  description="Receive important account updates."\n  defaultChecked={${enabled}}\n/>`;
+  const [tone, setTone] = useState<"brand" | "signal">("brand");
+  const code = `import { Switch } from "@hobiui/react";\n\n<Switch\n  label="Email notifications"\n  description="Receive important account updates."${tone === "signal" ? '\n  tone="signal"' : ""}\n  defaultChecked\n/>`;
 
   return (
     <ComponentPlayground
       title="Switch"
-      description="Use a switch for a setting that takes effect immediately."
+      description="Physical rocker toggle with role=switch and Obsidian or Vermilion active tone."
       code={code}
-      controls={<span className="component-playground__control-note">Toggle the switch in the preview.</span>}
+      controls={(
+        <SelectControl
+          label="Tone"
+          value={tone}
+          options={["brand", "signal"]}
+          onChange={(v) => setTone(v as "brand" | "signal")}
+        />
+      )}
     >
-      <Switch
-        label="Email notifications"
-        description="Receive important account updates."
-        checked={enabled}
-        onChange={(event) => setEnabled(event.currentTarget.checked)}
-      />
+      <SwitchPreviewInner tone={tone} />
     </ComponentPlayground>
   );
 }
 
+function TabsPreviewInner({ orientation }: { orientation: "horizontal" | "vertical" }) {
+  const { locale } = useHobiLocale();
+  const isHi = locale.startsWith("hi");
+
+  return (
+    <Tabs
+      aria-label={isHi ? "कार्यक्षेत्र सेटिंग्स" : "Workspace settings"}
+      orientation={orientation}
+      items={[
+        {
+          value: "profile",
+          label: isHi ? "प्रोफ़ाइल" : "Profile",
+          content: <p>{isHi ? "अपना नाम और संपर्क विवरण अपडेट करें।" : "Manage your profile details."}</p>,
+        },
+        {
+          value: "security",
+          label: isHi ? "सुरक्षा" : "Security",
+          content: <p>{isHi ? "साइन-इन सत्र और प्रमाणीकरण जांचें।" : "Review sign-in settings."}</p>,
+        },
+        {
+          value: "billing",
+          label: isHi ? "बिलिंग व शुल्क" : "Billing",
+          content: <p>{isHi ? "योजना और रसीद इतिहास देखें।" : "Manage your plan and invoices."}</p>,
+        },
+      ]}
+    />
+  );
+}
+
 export function TabsPlayground() {
-  const [orientation, setOrientation] = useState("horizontal");
+  const [orientation, setOrientation] = useState<"horizontal" | "vertical">("horizontal");
   const code = `import { Tabs } from "@hobiui/react";\n\n<Tabs\n  aria-label="Workspace settings"\n  orientation="${orientation}"\n  items={[\n    { value: "profile", label: "Profile", content: "Manage your profile." },\n    { value: "security", label: "Security", content: "Review sign-in settings." },\n    { value: "billing", label: "Billing", content: "Manage your plan." },\n  ]}\n/>`;
 
   return (
     <ComponentPlayground
       title="Tabs"
-      description="Use arrow keys to move between tabs; activation follows focus."
+      description="2px International Vermilion active border indicator and roving arrow-key navigation."
       code={code}
-      controls={<SelectControl label="Orientation" value={orientation} options={["horizontal", "vertical"]} onChange={setOrientation} />}
+      controls={(
+        <SelectControl
+          label="Orientation"
+          value={orientation}
+          options={["horizontal", "vertical"]}
+          onChange={(v) => setOrientation(v as "horizontal" | "vertical")}
+        />
+      )}
     >
-      <Tabs
-        aria-label="Workspace settings"
-        orientation={orientation as "horizontal" | "vertical"}
-        items={[
-          { value: "profile", label: "Profile", content: <p>Manage your profile details.</p> },
-          { value: "security", label: "Security", content: <p>Review sign-in settings.</p> },
-          { value: "billing", label: "Billing", content: <p>Manage your plan and invoices.</p> },
-        ]}
-      />
+      <TabsPreviewInner orientation={orientation} />
     </ComponentPlayground>
+  );
+}
+
+function TooltipPreviewInner({ content, showShortcut }: { content: string; showShortcut: boolean }) {
+  const { locale } = useHobiLocale();
+  const isHi = locale.startsWith("hi");
+
+  return (
+    <Tooltip
+      content={isHi ? (content === "Opens workspace settings" ? "कार्यक्षेत्र सेटिंग्स खोलता है" : content) : content}
+      shortcut={showShortcut ? "⌘," : undefined}
+    >
+      <Button variant="hairline">{isHi ? "सेटिंग्स" : "Settings"}</Button>
+    </Tooltip>
   );
 }
 
 export function TooltipPlayground() {
   const [content, setContent] = useState("Opens workspace settings");
-  const code = `import { Button, Tooltip } from "@hobiui/react";\n\n<Tooltip content="${content.replaceAll('"', '\\"')}">\n  <Button variant="outline">Settings</Button>\n</Tooltip>`;
+  const [showShortcut, setShowShortcut] = useState(true);
+  const code = `import { Button, Tooltip } from "@hobiui/react";\n\n<Tooltip content="${content.replaceAll('"', '\\"')}"${showShortcut ? ' shortcut="⌘,"' : ""}>\n  <Button variant="hairline">Settings</Button>\n</Tooltip>`;
 
   return (
     <ComponentPlayground
       title="Tooltip"
-      description="Hover or focus the button to reveal the supplementary description."
+      description="Inverted keycap tooltip with optional shortcut hint and Escape dismissal."
       code={code}
-      controls={<TextControl label="Tooltip text" value={content} onChange={setContent} />}
+      controls={(
+        <>
+          <TextControl label="Tooltip text" value={content} onChange={setContent} />
+          <ToggleControl label="Shortcut hint (⌘,)" checked={showShortcut} onChange={setShowShortcut} />
+        </>
+      )}
     >
-      <Tooltip content={content}>
-        <Button variant="outline">Settings</Button>
-      </Tooltip>
+      <TooltipPreviewInner content={content} showShortcut={showShortcut} />
     </ComponentPlayground>
   );
 }
 
 interface DemoProject {
-  name: string;
-  owner: string;
-  status: string;
+  nameEn: string;
+  nameHi: string;
+  ownerEn: string;
+  ownerHi: string;
+  budget: number;
+  statusEn: string;
+  statusHi: string;
 }
 
 const demoProjects: DemoProject[] = [
-  { name: "Docs refresh", owner: "Maya", status: "In review" },
-  { name: "Token package", owner: "Arjun", status: "In progress" },
-  { name: "Icon catalog", owner: "Sam", status: "Ready" },
-  { name: "Component guides", owner: "Riya", status: "In progress" },
+  { nameEn: "Docs refresh", nameHi: "दस्तावेज़ अद्यतन", ownerEn: "Maya", ownerHi: "माया", budget: 185000, statusEn: "In review", statusHi: "समीक्षाधीन" },
+  { nameEn: "Token package", nameHi: "टोकन पैकेज", ownerEn: "Arjun", ownerHi: "अर्जुन", budget: 240000, statusEn: "Active", statusHi: "सक्रिय" },
+  { nameEn: "Icon catalog", nameHi: "आइकन सूची", ownerEn: "Sam", ownerHi: "सैम", budget: 95000, statusEn: "Ready", statusHi: "तैयार" },
+  { nameEn: "Portal rollout", nameHi: "पोर्टल परिनियोजन", ownerEn: "Riya", ownerHi: "रिया", budget: 310000, statusEn: "Active", statusHi: "सक्रिय" },
 ];
 
-const projectColumns: DataTableColumn<DemoProject>[] = [
-  { id: "name", header: "Project", rowHeader: true, cell: (project) => project.name, sortValue: (project) => project.name },
-  { id: "owner", header: "Owner", cell: (project) => project.owner, sortValue: (project) => project.owner },
-  { id: "status", header: "Status", cell: (project) => project.status, sortValue: (project) => project.status },
-];
+function DataTablePreviewInner({ rowCount, searchable }: { rowCount: number; searchable: boolean }) {
+  const { locale } = useHobiLocale();
+  const isHi = locale.startsWith("hi");
+
+  const columns: DataTableColumn<DemoProject>[] = [
+    {
+      id: "name",
+      header: isHi ? "परियोजना" : "Project",
+      rowHeader: true,
+      cell: (project) => (isHi ? project.nameHi : project.nameEn),
+      sortValue: (project) => (isHi ? project.nameHi : project.nameEn),
+    },
+    {
+      id: "owner",
+      header: isHi ? "प्रमुख" : "Owner",
+      cell: (project) => (isHi ? project.ownerHi : project.ownerEn),
+      sortValue: (project) => (isHi ? project.ownerHi : project.ownerEn),
+    },
+    {
+      id: "budget",
+      header: isHi ? "अनुदान" : "Grant (INR)",
+      numeric: true,
+      cell: (project) => `₹${project.budget.toLocaleString("en-IN")}`,
+      sortValue: (project) => project.budget,
+    },
+    {
+      id: "status",
+      header: isHi ? "स्थिति" : "Status",
+      cell: (project) => (isHi ? project.statusHi : project.statusEn),
+      sortValue: (project) => (isHi ? project.statusHi : project.statusEn),
+    },
+  ];
+
+  return (
+    <DataTable
+      caption={isHi ? "सक्रिय परियोजनाएँ" : "Projects"}
+      data={demoProjects.slice(0, rowCount)}
+      getRowId={(project) => project.nameEn}
+      columns={columns}
+      searchable={searchable}
+    />
+  );
+}
 
 export function DataTablePlayground() {
   const [rowCount, setRowCount] = useState("4");
-  const code = `import { DataTable, type DataTableColumn } from "@hobiui/react";\n\ntype Project = { name: string; owner: string; status: string };\nconst projects: Project[] = [\n  { name: "Docs refresh", owner: "Maya", status: "In review" },\n  { name: "Token package", owner: "Arjun", status: "In progress" },\n  { name: "Icon catalog", owner: "Sam", status: "Ready" },\n  { name: "Component guides", owner: "Riya", status: "In progress" },\n];\n\nconst columns: DataTableColumn<Project>[] = [\n  { id: "name", header: "Project", rowHeader: true, cell: (row) => row.name, sortValue: (row) => row.name },\n  { id: "owner", header: "Owner", cell: (row) => row.owner, sortValue: (row) => row.owner },\n  { id: "status", header: "Status", cell: (row) => row.status, sortValue: (row) => row.status },\n];\n\n<DataTable caption="Projects" data={projects.slice(0, ${rowCount})} getRowId={(row) => row.name} columns={columns} />`;
+  const [searchable, setSearchable] = useState(true);
+
+  const code = `import { DataTable, type DataTableColumn } from "@hobiui/react";\n\n<DataTable\n  caption="Projects"\n  data={projects.slice(0, ${rowCount})}\n  getRowId={(row) => row.name}${searchable ? "\n  searchable" : ""}\n  columns={columns}\n/>`;
 
   return (
     <ComponentPlayground
       title="Data table"
-      description="Sort a column with its header button."
+      description="1px hairline grid with sortable columns, numeric tabular-nums alignment, and live filtering."
       code={code}
-      controls={<SelectControl label="Rows" value={rowCount} options={["2", "4"]} onChange={setRowCount} />}
+      controls={(
+        <>
+          <SelectControl label="Rows" value={rowCount} options={["2", "4"]} onChange={setRowCount} />
+          <ToggleControl label="Searchable toolbar" checked={searchable} onChange={setSearchable} />
+        </>
+      )}
     >
-      <DataTable
-        caption="Projects"
-        data={demoProjects.slice(0, Number(rowCount))}
-        getRowId={(project) => project.name}
-        columns={projectColumns}
-      />
+      <DataTablePreviewInner rowCount={Number(rowCount)} searchable={searchable} />
     </ComponentPlayground>
   );
 }

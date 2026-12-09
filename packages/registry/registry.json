@@ -171,7 +171,7 @@
       "name": "checkbox",
       "title": "Checkbox",
       "category": "forms",
-      "description": "Labeled native checkbox with accessible helper description and invalid state.",
+      "description": "Labeled native checkbox with indeterminate state, helper description, 44px hit target, and invalid state.",
       "dependencies": ["react", "@hobiui/tokens"],
       "files": [
         "packages/react/src/components/checkbox/Checkbox.tsx",
@@ -211,7 +211,8 @@
       "dependencies": ["react", "@hobiui/tokens"],
       "files": [
         "packages/react/src/components/input/Input.tsx",
-        "packages/react/src/components/form-controls.css"
+        "packages/react/src/components/form-controls.css",
+        "packages/react/src/utils/indian-inputs.ts"
       ]
     },
     {
@@ -311,7 +312,7 @@
       "name": "form-field",
       "title": "FormField",
       "category": "forms",
-      "description": "Field wrapper connecting label, hint, required/optional cue, and error message.",
+      "description": "Zero-layout-shift field wrapper connecting label, hint, required/optional cue, valid feedback, and error message.",
       "dependencies": ["react", "@hobiui/tokens"],
       "files": [
         "packages/react/src/components/form-field/FormField.tsx",
@@ -323,7 +324,7 @@
       "name": "file-upload",
       "title": "FileUpload",
       "category": "forms",
-      "description": "Accessible file picker with selected file list and localized removal controls.",
+      "description": "Drag-and-drop file picker with hairline zone, selected file list, total size telemetry, and localized removal controls.",
       "dependencies": ["react", "@hobiui/tokens"],
       "files": [
         "packages/react/src/components/file-upload/FileUpload.tsx",

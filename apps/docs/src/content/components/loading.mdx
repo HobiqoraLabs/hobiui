@@ -1,15 +1,16 @@
 import CodeBlock from "../../components/code-block/CodeBlock";
 import { LoadingPlayground } from "../../components/component-playground/PortalPlaygrounds";
 
-export const loadingExample = `import { Skeleton, Spinner } from "@hobiui/react";
+export const loadingExample = `import { ProgressBar, Skeleton, Spinner } from "@hobiui/react";
 
 <Spinner size="md" />
+<ProgressBar value={68} label="Document verification" showValue />
 <Skeleton variant="text" lines={3} />
 <Skeleton variant="block" height="120px" />`;
 
-# Spinner & Skeleton
+# Spinner, ProgressBar & Skeleton
 
-`Spinner` renders an accessible `role="status"` loading indicator with localized visually-hidden status text (`"Loading..."` / `"लोड हो रहा है..."`). `Skeleton` provides decorative placeholders (`aria-hidden="true"`). Both respect `prefers-reduced-motion: reduce`.
+`Spinner` renders an accessible `role="status"` indicator with localized visually-hidden status text (`"Loading..."` / `"लोड हो रहा है..."`). `ProgressBar` wraps the native `<progress>` element with crisp hairline tracks, Vermilion signal fill (`tone="signal"` or `"brand"`), and `tabular-nums` percentage readout. `Skeleton` renders decorative content placeholders (`aria-hidden="true"`). All respect `prefers-reduced-motion: reduce`.
 
 <h2 id="playground">Playground</h2>
 

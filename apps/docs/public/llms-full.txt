@@ -21,7 +21,7 @@ import "@hobiui/react/style.css";
 
 ## 2. Standard Hobiqora Ecosystem Page Shell
 
-To ensure every website built by Hobiqora shares a unified institutional signature (analogous to USWDS or GOV.UK), compose `HobiProvider`, `HobiBanner`, `SiteHeader`, `PageContainer`, `PageHeader`, `PixelDivider`, and `SiteFooter`:
+Compose `HobiProvider`, `HobiBanner`, `SiteHeader`, `PageContainer`, `PageHeader`, `PixelDivider`, and `SiteFooter`:
 
 ```tsx
 import {
@@ -38,7 +38,13 @@ import {
 
 export function HobiqoraLayout({ locale, onLocaleChange, children }) {
   return (
-    <HobiProvider locale={locale} syncDocument>
+    <HobiProvider
+      locale={locale}
+      theme="light"
+      radius="precision"
+      density="comfortable"
+      syncDocument
+    >
       <HobiBanner
         locales={[
           { code: "en-IN", label: "English" },
@@ -55,7 +61,7 @@ export function HobiqoraLayout({ locale, onLocaleChange, children }) {
         <PageContainer size="lg">
           <PageHeader
             breadcrumb={<Breadcrumb items={[{ label: "Home", href: "/" }]} />}
-            eyebrow={<Badge variant="civic">Hobiqora Verified</Badge>}
+            eyebrow={<Badge variant="civic" dot>Hobiqora Verified</Badge>}
             title={locale === "hi-IN" ? "सार्वजनिक सेवा" : "Public Services"}
           />
           {children}
@@ -70,12 +76,13 @@ export function HobiqoraLayout({ locale, onLocaleChange, children }) {
 
 ## 3. Exported Components (`@hobiui/react`)
 
-- **Provider**: `HobiProvider`, `useHobiLocale`, `DEFAULT_MESSAGES_EN`, `DEFAULT_MESSAGES_HI`, `resolveDirection`, `resolveMessages`
-- **Brand & Artwork**: `DotGridMark` (`tone="mono" | "civic"`), `PixelDivider` (`variant="subtle" | "accent"`), `InteractivePixels`
+- **Provider**: `HobiProvider` (`locale`, `dir`, `theme`, `radius`, `density`, `syncDocument`, `wrap`), `useHobiLocale`, `useHobiMessages`, `DEFAULT_MESSAGES_EN`, `DEFAULT_MESSAGES_HI`, `resolveDirection`, `resolveMessages`
+- **Brand & Artwork**: `DotGridMark` (`tone="mono" | "civic" | "signal"`), `PixelDivider` (`variant="subtle" | "accent"`), `InteractivePixels`
 - **Shell & Layout**: `HobiBanner`, `SiteHeader`, `SiteFooter`, `PageContainer` (`sm | md | lg`), `PageHeader`, `SideNav`, `Link`
-- **Forms**: `FormField`, `Input` (`size`, `invalid`, `startAddon`, `endAddon`), `Textarea`, `Select`, `Checkbox`, `Radio`, `Switch`, `Button` (`solid | outline | ghost`), `FileUpload`
-- **Navigation & Data**: `Breadcrumb`, `Pagination`, `Steps`, `Tabs`, `DataTable` (uses `Intl.Collator(locale)` for Devanagari sorting)
-- **Feedback & Overlay**: `Alert` (`info | success | warning | error`), `ToastRegion`, `Dialog`, `Tooltip`, `Card`, `Badge` (`neutral | brand | accent | civic | success | warning | error`), `Accordion`, `SummaryList`, `Spinner`, `Skeleton`
+- **Actions**: `Button` (`variant="solid" | "signal" | "tactile" | "hairline" | "ghost" | "destructive"`, `status="idle" | "loading" | "success"`, `holdToConfirm`, `onConfirm`, `led`, `pressed`, `shortcut`), `IconButton`, `ButtonGroup`, `SplitButton`
+- **Forms**: `FormField` (`reserveStatusSpace`, `validMessage`), `Input` (`size`, `invalid`, `indianFormat="aadhaar" | "pan" | "ifsc" | "pin" | "mobile"`, `tabularNums`, `startAddon`, `endAddon`), `Textarea`, `Select` (`preset="indian-states"`), `Checkbox` (`indeterminate`), `Radio`, `Switch` (`tone="brand" | "signal"`), `FileUpload` (drag-and-drop + total size)
+- **Navigation & Data**: `Breadcrumb`, `Pagination`, `Steps`, `Tabs` (2px Vermilion active border), `DataTable` (`searchable`, `loading`, `numeric`, `onRowClick`, `Intl.Collator(locale)` sorting)
+- **Feedback & Overlay**: `Alert` (left-rail accent), `ToastRegion` (LED dots + swipe/Escape dismiss), `Dialog` (ESC keycap trigger + scroll containment), `Tooltip` (`shortcut` `<kbd>` + Escape), `Card` (`default | hairline | subtle | elevated`), `Badge` (`neutral | brand | info | success | warning | error | accent | civic`, `dot`, `mono`), `Accordion`, `SummaryList` (`mono`), `Spinner`, `ProgressBar`, `Skeleton`
 
 ## 4. India-First Utilities (`@hobiui/react`)
 
@@ -84,15 +91,19 @@ export function HobiqoraLayout({ locale, onLocaleChange, children }) {
 - `formatIndianDate(date, options?)` — `DD/MM/YYYY` default under `en-IN`
 - `normalizeIndianMobile(value)`, `isValidIndianMobile(value)`, `formatIndianMobile(value)` (`+91 98765 43210`)
 - `isValidIndianPinCode(value)` — 6-digit Indian PIN code validation
+- `formatIndianAadhaar(value)`, `isValidIndianAadhaar(value)`, `isValidIndianPan(value)`, `isValidIndianIfsc(value)`
 - `INDIAN_STATES_AND_UTS` (36 entries: 28 States + 8 Union Territories with `code`, `name`, `nameHi`, `type`) and `getIndianRegionName(code, locale?)`
 
 ## 5. Indian Institutional Icons (`@hobiui/icons`)
 
-`RupeeIcon`, `LanguageIndicIcon`, `DigitalPaymentIcon`, `AshokaChakraIcon`, `LotusIcon`, `IndiaGateIcon`, `InstitutionIcon`, `HeritageIcon`, `CitizenServicesIcon`, `AgricultureIcon`, `DocumentVerifiedIcon`, `NamasteIcon` (alongside Core UI, Navigation, Forms, and Feedback sets).
+24×24 grid (`1.75px` square stroke, `strokeLinejoin="miter"`, optical sizing): `RupeeIcon`, `LanguageIndicIcon`, `DigitalPaymentIcon`, `AshokaChakraIcon`, `LotusIcon`, `IndiaGateIcon`, `InstitutionIcon`, `HeritageIcon`, `CitizenServicesIcon`, `AgricultureIcon`, `DocumentVerifiedIcon`, `NamasteIcon` (alongside Core UI, Navigation, Forms, and Feedback sets).
 
 ## 6. Design Tokens (`@hobiui/tokens`)
 
-- Navy anchor: `--hobiui-blue-950`..`--hobiui-blue-50`, `--hobiui-brand-blue` (`--hobiui-color-brand`)
-- Restrained accents: `--hobiui-color-accent` (`#ff7416` saffron), `--hobiui-color-accent-text` (`#c24900` WCAG-accessible on light), `--hobiui-color-accent-secondary` (`#0f6b33` Indian civic green)
-- Devanagari typography: `:where(:lang(hi), :lang(mr), :lang(ne), :lang(sa))` automatically raises `--hobiui-line-height-ui` (`1.45`) and `--hobiui-line-height-body` (`1.7`) and sets `--hobiui-letter-spacing-heading: 0em` so the *shirorekha* is preserved.
-- Themes: system preference default, explicit `data-theme="light"` / `data-theme="dark"`, and `@media (forced-colors: active)`.
+- Architectural palette (`light-dark()`):
+  - Light canvas Warm Bone `#F6F5F1` (`--hobiui-color-surface-canvas`), Dark canvas Deep Graphite `#0E0E0D`
+  - Brand ink Obsidian `#181816` (light) / Warm Bone `#F4F3EE` (dark) (`--hobiui-color-brand`)
+  - Accent International Vermilion `#E5481F` (light) / `#F05B32` (dark) (`--hobiui-color-accent`)
+  - Hardware LEDs: `--hobiui-color-led-success`, `--hobiui-color-led-signal`, `--hobiui-color-led-danger`
+- Modes on `:root` or subtree: `data-theme="light" | "dark"`, `data-radius="precision" | "architectural"`, `data-density="comfortable" | "compact"`, plus `@media (forced-colors: active)` and `@media (prefers-reduced-motion: reduce)`.
+- Devanagari typography: `:where(:lang(hi), :lang(mr), :lang(ne), :lang(sa))` raises `--hobiui-line-height-ui` and `--hobiui-line-height-body`, sets `--hobiui-indic-optical-scale: 1.06`, and locks `--hobiui-letter-spacing-heading: 0em` so the *shirorekha* is preserved.

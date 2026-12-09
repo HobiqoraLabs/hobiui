@@ -1,0 +1,19 @@
+import { DialogPlayground } from "../../../components/component-playground/ComponentPlayground";
+
+# डायलॉग (Dialog)
+
+`Dialog` नेटिव HTML `<dialog>` (`showModal()`) पर आधारित टॉप-लेयर मॉडल विंडो है। इसमें `ESC` कीकैप क्लोज़ बटन, `overscroll-behavior: contain` और सुरक्षित पॉइंटर बैकड्रॉप गार्ड अंतर्निहित है।
+
+<h2 id="playground">प्लेग्राउंड</h2>
+
+डायलॉग खोलें, विवरण को टॉगल करें और `Escape` कुंजी या `ESC` बटन से बंद करके देखें।
+
+<DialogPlayground />
+
+<h2 id="controlled">नियंत्रित स्थिति और सामग्री</h2>
+
+डायलॉग को `open` और `onOpenChange` से नियंत्रित करें। `title` प्रॉप सुलभ शीर्षक प्रदान करता है और `description` को `aria-describedby` से जोड़ता है। प्राथमिक या बंद करने वाले बटन `footer` स्लॉट में रखें।
+
+<h2 id="dismissal">बंद करने के नियम</h2>
+
+डिफ़ॉल्ट रूप से `Escape` कुंजी डायलॉग बंद कर देती है (इसे रोकने के लिए `closeOnEscape={false}` उपयोग करें)। बाहर क्लिक करके बंद करने के लिए `closeOnBackdrop` सक्षम करें। डायलॉग बंद होने पर कीबोर्ड फ़ोकस अपने आप खोलने वाले ट्रिगर पर लौट आता है।

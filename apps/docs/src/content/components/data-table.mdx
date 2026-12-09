@@ -2,29 +2,24 @@ import { DataTablePlayground } from "../../components/component-playground/Compo
 
 # Data table
 
-DataTable renders structured rows and columns as a semantic HTML table. Columns can opt into client-side sorting by providing a `sortValue` function.
+`DataTable` renders structured data inside an architectural `1px` hairline grid with sticky headers, optional live filter toolbar (`searchable`), `tabular-nums` numeric columns (`numeric`), keyboard row focus (`onRowClick`), and locale-aware sorting (`sortValue`).
 
 <h2 id="playground">Playground</h2>
 
-Sort by Project, Owner, or Status. Change the number of rows in the preview.
+Sort by Project, Owner, Grant (INR), or Status, toggle `searchable`, and inspect Light/Dark or Hindi mode.
 
 <DataTablePlayground />
 
-<h2 id="columns">Columns and rows</h2>
+<h2 id="columns">Columns, numeric alignment & search</h2>
 
-Provide a visible `caption`, a `data` array, and `columns`. Each column needs a unique `id`, a `header`, and a `cell` renderer. Set `rowHeader` on a column such as a record name to identify each row. Use `getRowId` to provide stable row keys when the data can change.
+Provide a visible `caption`, `data` array, and `columns` descriptor. Set `numeric: true` on numeric or currency columns (`₹`) to enforce right alignment and `tabular-nums`. Pass `searchable` (and optional `searchValue`/`onSearchChange`) to render a localized search input in the table toolbar. Table headers stay sticky inside scrollable containers, and `loading` displays a localized placeholder state.
 
-<h2 id="sorting">Sorting</h2>
+<h2 id="sorting">Sorting & row interaction</h2>
 
-Add `sortValue` to columns that can be sorted. The header becomes a keyboard-operable button and the column exposes its current direction with `aria-sort`. String values use locale-aware numeric collation; number values sort numerically. Columns without `sortValue` stay static.
-
-<h2 id="empty-state">Empty state</h2>
-
-When `data` is empty, DataTable renders `emptyMessage` in a cell spanning the table columns. The default message is “No rows to display.”
+Add `sortValue` to columns to expose keyboard-operable sort buttons and `aria-sort` state. Pass `onRowClick` to make rows focusable (`tabIndex={0}`) and activatable with `Enter` or `Space`.
 
 <h2 id="table-guidance">Guidance</h2>
 
-- Use a concise caption so people can identify the table's purpose.
-- Keep headers descriptive and make sure each cell has a clear relationship to its row and column headers.
-- On narrow screens, the table scrolls horizontally inside its own wrapper.
-- Use a dedicated grid pattern for interactive cell navigation; this component is a data table, not an ARIA grid.
+- Keep `caption` concise and descriptive of the table's scope.
+- Always mark primary identifier columns with `rowHeader: true` for `<th scope="row">`.
+- Allow horizontal overflow inside the table wrapper on narrow viewports rather than truncating columns.

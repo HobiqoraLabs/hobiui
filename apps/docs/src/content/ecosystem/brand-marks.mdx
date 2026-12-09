@@ -2,7 +2,7 @@ import CodeBlock from "../../components/code-block/CodeBlock";
 
 export const marksExample = `import { DotGridMark, InteractivePixels, PixelDivider } from "@hobiui/react";
 
-<DotGridMark size={28} tone="civic" title="Hobiqora emblem" />
+<DotGridMark size={28} tone="signal" title="Hobiqora emblem" />
 <PixelDivider variant="accent" />
 <InteractivePixels src="/monument.png" ariaLabel="Interactive India Gate artwork" />`;
 
@@ -16,6 +16,6 @@ export const marksExample = `import { DotGridMark, InteractivePixels, PixelDivid
 
 <h2 id="guidance">Guidance</h2>
 
-- Use `tone="civic"` on `DotGridMark` for subtle saffron and green corner accents, or `tone="mono"` to inherit `currentColor`.
+- Use `tone="signal"` on `DotGridMark` for Obsidian Ink + International Vermilion accents, `tone="civic"` for emerald/vermilion highlights, or `tone="mono"` to inherit `currentColor`.
 - Use `PixelDivider` as a decorative separator (`aria-hidden="true"` is applied automatically, with a `forced-colors` hairline fallback).
 - `InteractivePixels` automatically disables pointer ripple animation when `prefers-reduced-motion: reduce` is enabled.

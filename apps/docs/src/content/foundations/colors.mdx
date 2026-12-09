@@ -5,16 +5,16 @@ export const semanticColorExample = `@import "@hobiui/tokens/index.css";
 .card {
   color: var(--hobiui-color-text-primary);
   background: var(--hobiui-color-surface-canvas);
-  border: 1px solid var(--hobiui-color-border-subtle);
+  border: 1px solid var(--hobiui-color-border-hairline);
 }`;
 
 # Colors
 
-Color tokens have two jobs: primitive values form the palette, and semantic tokens describe how the interface uses color. Components should use semantic roles so themes can change without changing component styles.
+Hobi UI v1 uses a three-tier token architecture: **Obsidian Ink** and **International Vermilion** over **Warm Bone** (light) and **Deep Graphite** (dark) architectural surfaces. Components bind exclusively to semantic roles (`--hobiui-color-*`) powered by `light-dark()`.
 
 <h2 id="color-layers">Color layers</h2>
 
-The current primitive palette contains a blue scale, white, saffron, and a brand blue. Semantic tokens cover surfaces, text, borders, focus, brand, accent, and status roles. The palette is intentionally smaller than a utility-class color catalog; use semantic names for everyday component styling.
+Primitive scales define Warm Bone (`--hobiui-bone-*`), Deep Graphite (`--hobiui-graphite-*`), Vermilion (`--hobiui-vermilion-*`), Emerald, Crimson, and Amber. Semantic roles map those primitives to canvas, recessed control wells, hardware hairlines, focus rings, brand, signal accent, and hardware LED status dots.
 
 <div className="foundation-swatches" role="group" aria-label="Core semantic color examples">
   <div className="foundation-swatch"><span className="foundation-swatch__color" style={{ backgroundColor: "var(--hobiui-color-surface-canvas)" }} /><code>--hobiui-color-surface-canvas</code></div>
@@ -25,13 +25,13 @@ The current primitive palette contains a blue scale, white, saffron, and a brand
 
 <h2 id="semantic-roles">Semantic roles</h2>
 
-Choose a semantic role by what it means in the interface, not only by how its color looks. For example, use `--hobiui-color-text-primary` for primary text and `--hobiui-color-surface-canvas` for a page surface.
+Choose a semantic role by what it communicates in the interface: `--hobiui-color-surface-recessed` for recessed input wells, `--hobiui-color-brand` for primary Obsidian Ink actions, and `--hobiui-color-accent` for International Vermilion signal actions and active borders.
 
 <CodeBlock code={semanticColorExample} />
 
 <h2 id="theme-colors">Theme colors</h2>
 
-The system color scheme is the default. The dark theme remaps semantic variables while keeping their names stable. Set `data-theme="light"` or `data-theme="dark"` on a root element or subtree to select a theme explicitly.
+The system color scheme is the default (`color-scheme: light dark`). Setting `data-theme="light"` or `data-theme="dark"` on `document.documentElement` or any subtree flips every `light-dark()` token without duplicating CSS rule blocks.
 
 <CodeBlock code={`<section
   data-theme="dark"
@@ -43,24 +43,22 @@ The system color scheme is the default. The dark theme remaps semantic variables
   The semantic colors update with the theme.
 </section>`} />
 
-The swatches below follow the active theme. Primitive values stay the same in both themes; semantic values can change.
-
 <div className="foundation-table-wrap">
   <table className="foundation-table">
-    <caption className="visually-hidden">Primitive and semantic color token values in light and dark themes</caption>
+    <caption className="visually-hidden">Semantic color token values in light and dark themes</caption>
     <thead><tr><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th><th scope="col">Preview</th></tr></thead>
     <tbody>
-      <tr><th scope="row"><code>--hobiui-blue-900</code></th><td><code>#0b285b</code></td><td><code>#0b285b</code></td><td><span className="foundation-swatch__color" aria-hidden="true" style={{ backgroundColor: "var(--hobiui-blue-900)" }} /></td></tr>
-      <tr><th scope="row"><code>--hobiui-color-text-primary</code></th><td><code>#0b285b</code></td><td><code>#e5edf8</code></td><td><span className="foundation-swatch__color" aria-hidden="true" style={{ backgroundColor: "var(--hobiui-color-text-primary)" }} /></td></tr>
-      <tr><th scope="row"><code>--hobiui-color-brand</code></th><td><code>#062fa8</code></td><td><code>#557ddd</code></td><td><span className="foundation-swatch__color" aria-hidden="true" style={{ backgroundColor: "var(--hobiui-color-brand)" }} /></td></tr>
-      <tr><th scope="row"><code>--hobiui-color-accent</code></th><td><code>#ff7416</code></td><td><code>#ffad70</code></td><td><span className="foundation-swatch__color" aria-hidden="true" style={{ backgroundColor: "var(--hobiui-color-accent)" }} /></td></tr>
+      <tr><th scope="row"><code>--hobiui-color-surface-canvas</code></th><td><code>#F6F5F1</code></td><td><code>#0E0E0D</code></td><td><span className="foundation-swatch__color" aria-hidden="true" style={{ backgroundColor: "var(--hobiui-color-surface-canvas)" }} /></td></tr>
+      <tr><th scope="row"><code>--hobiui-color-text-primary</code></th><td><code>#181816</code></td><td><code>#F4F3EE</code></td><td><span className="foundation-swatch__color" aria-hidden="true" style={{ backgroundColor: "var(--hobiui-color-text-primary)" }} /></td></tr>
+      <tr><th scope="row"><code>--hobiui-color-brand</code></th><td><code>#181816</code></td><td><code>#F4F3EE</code></td><td><span className="foundation-swatch__color" aria-hidden="true" style={{ backgroundColor: "var(--hobiui-color-brand)" }} /></td></tr>
+      <tr><th scope="row"><code>--hobiui-color-accent</code></th><td><code>#E5481F</code></td><td><code>#F05B32</code></td><td><span className="foundation-swatch__color" aria-hidden="true" style={{ backgroundColor: "var(--hobiui-color-accent)" }} /></td></tr>
     </tbody>
   </table>
 </div>
 
 <h2 id="color-guidance">Usage guidance</h2>
 
-- Use semantic color variables in component styles.
-- Keep primitive palette values in theme definitions and token packages.
-- Pair color with text, shape, or another cue when it communicates status.
-- Check text and control contrast against the actual surface in each theme.
+- Always bind component CSS to `--hobiui-color-*` semantic tokens; reserve primitives for token layer definitions.
+- Keep `background` and `color` paired on any element that overrides `data-theme` so inherited `light-dark()` colors re-resolve safely.
+- Pair status LEDs (`--hobiui-color-led-success`, `--hobiui-color-led-signal`, `--hobiui-color-led-danger`) with visible text or geometric shape cues.
+- Test focus outlines (`--hobiui-color-focus`), active tabs, and hairline borders under `forced-colors: active`.
