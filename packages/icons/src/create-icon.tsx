@@ -1,7 +1,10 @@
 import type { ReactNode } from "react";
 import type { IconProps } from "./types";
 
-/** Shared SVG wrapper for consistent sizing, stroke, and accessible defaults. */
+/**
+ * Shared SVG wrapper enforcing the locked 24x24 grid, uniform 1.75px square
+ * hardware strokes, and accessible decorative-by-default semantics.
+ */
 export function createIcon(name: string, artwork: ReactNode) {
   function IconComponent({ size = 24, title, className, ...props }: IconProps) {
     const accessibleName = title ?? props["aria-label"];
@@ -14,12 +17,13 @@ export function createIcon(name: string, artwork: ReactNode) {
         height={size}
         fill="none"
         stroke="currentColor"
-        strokeWidth={2}
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        strokeWidth={1.75}
+        strokeLinecap="square"
+        strokeLinejoin="miter"
+        strokeMiterlimit={2.5}
         role={props.role ?? (isInformative ? "img" : undefined)}
         aria-label={accessibleName}
-        aria-hidden={props["aria-hidden"] ?? !isInformative}
+        aria-hidden={props["aria-hidden"] ?? (isInformative ? undefined : true)}
         focusable="false"
         className={className}
         {...props}
