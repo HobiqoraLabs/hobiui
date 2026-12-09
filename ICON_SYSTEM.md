@@ -244,7 +244,7 @@ Use the actual token utility/API available in the repository; do not introduce a
 - Do not add a second icon source folder in the docs app.
 - Do not mix icon libraries or stroke weights in the same UI without a documented reason.
 - Do not hard-code brand colors into generic SVG paths.
-- Do not apply saffron, green, pixelation, or Indian motifs to every standard icon.
+- Do not apply Vermilion, Emerald, pixelation, or Indian motifs to every standard icon.
 - Do not use emoji or tiny ASCII art as substitutes for production UI icons.
 - Do not use complex architectural illustrations as 16 px action icons.
 - Do not use unofficial seals or imply endorsement by an Indian government body.

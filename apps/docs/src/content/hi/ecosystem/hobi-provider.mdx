@@ -29,5 +29,8 @@ export function AppRoot() {
 
 - `locale`: सक्रिय भाषा कोड (`"en-IN"`, `"hi-IN"`, या कोई कस्टम भारतीय भाषा जैसे `"ta-IN"`).
 - `dir`: `"auto"` रखने पर उर्दू/कश्मीरी के लिए `rtl` स्वतः लागू होता है।
+- `theme`: `"light"`, `"dark"`, या `"system"` रंग मोड सेट करता है।
+- `radius`: `"precision"` (6px) या `"architectural"` (2px) कॉर्नर ज्यामिति चुनता है।
+- `density`: `"comfortable"` या `"compact"` नियंत्रण ऊँचाई व सेल पैडिंग चुनता है।
 - `locales`: भविष्य में नई भारतीय भाषाओं के संदेश जोड़ने के लिए।
-- `syncDocument`: `document.documentElement` के `lang` और `dir` को सिंक करता है।
+- `syncDocument`: `document.documentElement` के `lang`, `dir`, और `data-*` एट्रिब्यूट सिंक करता है।

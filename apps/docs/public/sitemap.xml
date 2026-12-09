@@ -32,13 +32,19 @@
   <url><loc>https://ui.hobiqora.in/?page=side-nav&amp;lang=en</loc></url>
   <url><loc>https://ui.hobiqora.in/?page=side-nav&amp;lang=hi</loc></url>
   <url><loc>https://ui.hobiqora.in/?page=button&amp;lang=en</loc></url>
+  <url><loc>https://ui.hobiqora.in/?page=button&amp;lang=hi</loc></url>
   <url><loc>https://ui.hobiqora.in/?page=input&amp;lang=en</loc></url>
+  <url><loc>https://ui.hobiqora.in/?page=input&amp;lang=hi</loc></url>
   <url><loc>https://ui.hobiqora.in/?page=form-field&amp;lang=en</loc></url>
   <url><loc>https://ui.hobiqora.in/?page=form-field&amp;lang=hi</loc></url>
   <url><loc>https://ui.hobiqora.in/?page=select&amp;lang=en</loc></url>
+  <url><loc>https://ui.hobiqora.in/?page=select&amp;lang=hi</loc></url>
   <url><loc>https://ui.hobiqora.in/?page=checkbox&amp;lang=en</loc></url>
+  <url><loc>https://ui.hobiqora.in/?page=checkbox&amp;lang=hi</loc></url>
   <url><loc>https://ui.hobiqora.in/?page=radio&amp;lang=en</loc></url>
+  <url><loc>https://ui.hobiqora.in/?page=radio&amp;lang=hi</loc></url>
   <url><loc>https://ui.hobiqora.in/?page=switch&amp;lang=en</loc></url>
+  <url><loc>https://ui.hobiqora.in/?page=switch&amp;lang=hi</loc></url>
   <url><loc>https://ui.hobiqora.in/?page=file-upload&amp;lang=en</loc></url>
   <url><loc>https://ui.hobiqora.in/?page=file-upload&amp;lang=hi</loc></url>
   <url><loc>https://ui.hobiqora.in/?page=alert&amp;lang=en</loc></url>
@@ -58,9 +64,13 @@
   <url><loc>https://ui.hobiqora.in/?page=steps&amp;lang=en</loc></url>
   <url><loc>https://ui.hobiqora.in/?page=steps&amp;lang=hi</loc></url>
   <url><loc>https://ui.hobiqora.in/?page=dialog&amp;lang=en</loc></url>
+  <url><loc>https://ui.hobiqora.in/?page=dialog&amp;lang=hi</loc></url>
   <url><loc>https://ui.hobiqora.in/?page=tabs&amp;lang=en</loc></url>
+  <url><loc>https://ui.hobiqora.in/?page=tabs&amp;lang=hi</loc></url>
   <url><loc>https://ui.hobiqora.in/?page=tooltip&amp;lang=en</loc></url>
+  <url><loc>https://ui.hobiqora.in/?page=tooltip&amp;lang=hi</loc></url>
   <url><loc>https://ui.hobiqora.in/?page=data-table&amp;lang=en</loc></url>
+  <url><loc>https://ui.hobiqora.in/?page=data-table&amp;lang=hi</loc></url>
   <url><loc>https://ui.hobiqora.in/?page=loading&amp;lang=en</loc></url>
   <url><loc>https://ui.hobiqora.in/?page=loading&amp;lang=hi</loc></url>
 </urlset>

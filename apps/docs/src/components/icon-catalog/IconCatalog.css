@@ -25,6 +25,7 @@
 
 .hobiui-icon-catalog__group { margin-top: 24px; }
 .hobiui-icon-catalog__group h3 { margin: 0 0 10px; color: var(--hobiui-color-text-secondary); font-size: .8125rem; font-weight: 700; letter-spacing: .04em; }
+:where(:lang(hi), :lang(mr), :lang(ne), :lang(sa)) .hobiui-icon-catalog__group h3 { letter-spacing: 0em; }
 .hobiui-icon-catalog__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 
 .hobiui-icon-catalog__item {
@@ -47,7 +48,7 @@
 .hobiui-icon-catalog__item:hover { border-color: var(--hobiui-color-border-control); background: var(--hobiui-color-surface-subtle); }
 .hobiui-icon-catalog__preview { display: grid; width: 34px; height: 34px; place-items: center; color: var(--hobiui-color-brand); }
 .hobiui-icon-catalog__preview svg { width: 26px; height: 26px; }
-.hobiui-icon-catalog__item code { max-width: 100%; overflow-wrap: anywhere; color: var(--hobiui-color-text-secondary); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: .6875rem; line-height: 1.35; }
+.hobiui-icon-catalog__item code { max-width: 100%; overflow-wrap: anywhere; color: var(--hobiui-color-text-secondary); font-family: var(--hobiui-font-mono); font-size: .6875rem; line-height: 1.35; }
 .hobiui-button.hobiui-icon-catalog__copy { position: absolute; top: 4px; right: 4px; width: 28px; min-height: 28px; padding: 5px; color: var(--hobiui-color-text-muted); }
 .hobiui-button.hobiui-icon-catalog__copy svg { width: 16px; height: 16px; }
 .hobiui-icon-catalog__empty { margin-top: 20px; color: var(--hobiui-color-text-muted); }
