@@ -17,6 +17,7 @@ import {
   PageHeader,
   Pagination,
   PixelDivider,
+  ProgressBar,
   SideNav,
   SiteFooter,
   SiteHeader,
@@ -405,12 +406,12 @@ export function LoadingPlayground() {
   const [lines, setLines] = useState("2");
   const { locale } = useHobiLocale();
   const isHi = locale.startsWith("hi");
-  const code = `import { Skeleton, Spinner } from "@hobiui/react";\n\n<Spinner size="${size}" />\n<Skeleton lines={${lines}} />`;
+  const code = `import { ProgressBar, Skeleton, Spinner } from "@hobiui/react";\n\n<Spinner size="${size}" />\n<ProgressBar value={68} label="${isHi ? "दस्तावेज़ सत्यापन" : "Document verification"}" showValue />\n<Skeleton lines={${lines}} />`;
 
   return (
     <ComponentPlayground
-      title={isHi ? "Spinner व Skeleton" : "Spinner & Skeleton"}
-      description={isHi ? "स्पिनर आकार और स्केलेटन पंक्तियाँ बदलें।" : "Adjust spinner size and skeleton line count."}
+      title={isHi ? "Spinner, ProgressBar व Skeleton" : "Spinner, ProgressBar & Skeleton"}
+      description={isHi ? "स्पिनर आकार, प्रगति बार और स्केलेटन पंक्तियाँ बदलें।" : "Adjust spinner size, progress bar, and skeleton line count."}
       code={code}
       controls={(
         <>
@@ -438,6 +439,11 @@ export function LoadingPlayground() {
           <Spinner size={size} />
           <span style={{ fontSize: "0.875rem" }}>{isHi ? "डेटा लोड हो रहा है..." : "Loading records..."}</span>
         </div>
+        <ProgressBar
+          value={68}
+          label={isHi ? "दस्तावेज़ सत्यापन" : "Document verification"}
+          showValue
+        />
         <Skeleton lines={Number(lines)} />
       </div>
     </ComponentPlayground>

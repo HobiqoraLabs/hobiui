@@ -1,11 +1,4 @@
-import CodeBlock from "../../components/code-block/CodeBlock";
 import { FileUploadPlayground } from "../../components/component-playground/PortalPlaygrounds";
-
-export const uploadExample = `import { FileUpload, FormField } from "@hobiui/react";
-
-<FormField label="Identity proof" hint="PDF or JPG up to 2 MB" required>
-  <FileUpload accept=".pdf,.jpg,.png" onFilesChange={(files) => console.log(files)} />
-</FormField>`;
 
 # FileUpload
 
@@ -14,7 +7,3 @@ export const uploadExample = `import { FileUpload, FormField } from "@hobiui/rea
 <h2 id="playground">Playground</h2>
 
 <FileUploadPlayground />
-
-<h2 id="usage">Usage</h2>
-
-<CodeBlock code={uploadExample} />

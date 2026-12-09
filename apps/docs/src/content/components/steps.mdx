@@ -1,17 +1,4 @@
-import CodeBlock from "../../components/code-block/CodeBlock";
 import { StepsPlayground } from "../../components/component-playground/PortalPlaygrounds";
-
-export const stepsExample = `import { Steps } from "@hobiui/react";
-
-<Steps
-  currentStep={1}
-  onStepSelect={(index) => setStep(index)}
-  steps={[
-    { title: "Applicant details", description: "Name and mobile" },
-    { title: "Document upload", description: "PDF or JPG proof" },
-    { title: "Confirmation", description: "Review and submit" },
-  ]}
-/>`;
 
 # Steps
 
@@ -20,7 +7,3 @@ export const stepsExample = `import { Steps } from "@hobiui/react";
 <h2 id="playground">Playground</h2>
 
 <StepsPlayground />
-
-<h2 id="usage">Usage</h2>
-
-<CodeBlock code={stepsExample} />

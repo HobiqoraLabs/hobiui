@@ -1,15 +1,4 @@
-import CodeBlock from "../../components/code-block/CodeBlock";
 import { FormFieldPlayground } from "../../components/component-playground/PortalPlaygrounds";
-
-export const fieldExample = `import { FormField, Input, Textarea } from "@hobiui/react";
-
-<FormField label="Mobile number" hint="10-digit Indian mobile" error={error} required>
-  <Input startAddon="+91" type="tel" placeholder="9876543210" />
-</FormField>
-
-<FormField label="Address" optional>
-  <Textarea placeholder="House number, street, city" />
-</FormField>`;
 
 # FormField & Textarea
 
@@ -18,7 +7,3 @@ export const fieldExample = `import { FormField, Input, Textarea } from "@hobiui
 <h2 id="playground">Playground</h2>
 
 <FormFieldPlayground />
-
-<h2 id="usage">Usage</h2>
-
-<CodeBlock code={fieldExample} />
