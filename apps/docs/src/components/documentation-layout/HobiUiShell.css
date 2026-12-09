@@ -31,7 +31,7 @@
 }
 
 .hobiui-brand { white-space: nowrap; }
-.hobiui-brand__mark { display: block; flex: 0 0 auto; width: clamp(24px, 2vw, 31px); height: clamp(24px, 2vw, 31px); fill: var(--hobiui-brand-blue); }
+.hobiui-brand__mark { display: block; flex: 0 0 auto; width: clamp(24px, 2vw, 31px); height: clamp(24px, 2vw, 31px); fill: var(--hobiui-color-brand); }
 .hobiui-brand__name { margin-left: clamp(6px, .8vw, 12px); color: var(--hobiui-color-text-strong); font-family: var(--hobiui-font-serif); font-size: clamp(1.125rem, 1.56vw, 1.5rem); font-weight: 700; line-height: 1; letter-spacing: -.035em; }
 
 .hobiui-version-menu {

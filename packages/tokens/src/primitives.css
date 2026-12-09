@@ -1,27 +1,78 @@
 :root {
-  --hobiui-blue-950: #061e4a;
-  --hobiui-blue-900: #0b285b;
-  --hobiui-blue-800: #132f5d;
-  --hobiui-blue-700: #173866;
-  --hobiui-blue-600: #254574;
-  --hobiui-blue-500: #3f5e8c;
-  --hobiui-blue-400: #536e9e;
-  --hobiui-blue-300: #8ca8d4;
-  --hobiui-blue-200: #dbe3ee;
-  --hobiui-blue-100: #e0e6ee;
-  --hobiui-blue-50: #f0f4fa;
-  --hobiui-white: #fff;
-  --hobiui-saffron-700: #c24900;
-  --hobiui-saffron-600: #d95700;
-  --hobiui-saffron-500: #ff7416;
-  --hobiui-saffron-400: #ff9248;
-  --hobiui-saffron-100: #fff1e6;
-  --hobiui-green-700: #0f6b33;
-  --hobiui-green-600: #159447;
-  --hobiui-green-400: #52c47d;
-  --hobiui-green-100: #eaf8ef;
-  --hobiui-brand-blue: #062fa8;
+  /* Tier 1 Primitives: Raw Scales Only (never consume directly in components) */
 
+  /* Warm Bone / Stone (Light Neutrals) */
+  --hobiui-white: #ffffff;
+  --hobiui-bone-25: #faf9f5;
+  --hobiui-bone-50: #f6f5f1;
+  --hobiui-bone-100: #eceae3;
+  --hobiui-bone-200: #dedbd2;
+  --hobiui-bone-300: #c5c1b6;
+  --hobiui-bone-400: #928e84;
+  --hobiui-bone-500: #8a8880;
+  --hobiui-bone-600: #6a6860;
+  --hobiui-bone-700: #5c5b56;
+  --hobiui-bone-900: #181816;
+  --hobiui-bone-950: #111110;
+
+  /* Deep Graphite (Dark Neutrals) */
+  --hobiui-graphite-50: #f4f3ee;
+  --hobiui-graphite-100: #e5e3dc;
+  --hobiui-graphite-200: #a1a098;
+  --hobiui-graphite-300: #8a8981;
+  --hobiui-graphite-400: #6c6b65;
+  --hobiui-graphite-500: #5e5d57;
+  --hobiui-graphite-600: #3b3b37;
+  --hobiui-graphite-700: #282825;
+  --hobiui-graphite-800: #1d1d1b;
+  --hobiui-graphite-850: #1c1c1a;
+  --hobiui-graphite-900: #151514;
+  --hobiui-graphite-950: #0e0e0d;
+
+  /* High-Signal International Vermilion */
+  --hobiui-vermilion-50: #fdf1ed;
+  --hobiui-vermilion-100: #fadcd3;
+  --hobiui-vermilion-200: #f4b7a5;
+  --hobiui-vermilion-400: #ee5b33;
+  --hobiui-vermilion-500: #e5481f;
+  --hobiui-vermilion-600: #c53a14;
+  --hobiui-vermilion-700: #9a2b0e;
+  --hobiui-vermilion-950: #2a120b;
+
+  /* Destructive Crimson */
+  --hobiui-crimson-50: #fdf2f2;
+  --hobiui-crimson-200: #f3c1c1;
+  --hobiui-crimson-400: #e03e3e;
+  --hobiui-crimson-600: #c92a2a;
+  --hobiui-crimson-700: #7e1717;
+  --hobiui-crimson-900: #5c2222;
+  --hobiui-crimson-950: #2b1111;
+
+  /* Emerald (Status LED & Verified States) */
+  --hobiui-emerald-50: #ecfdf5;
+  --hobiui-emerald-200: #a7f3d0;
+  --hobiui-emerald-500: #10b981;
+  --hobiui-emerald-700: #0d7a56;
+  --hobiui-emerald-900: #174936;
+  --hobiui-emerald-950: #0c241b;
+
+  /* Amber (Warnings) */
+  --hobiui-amber-50: #fef9ec;
+  --hobiui-amber-200: #f2dfb3;
+  --hobiui-amber-400: #e6a832;
+  --hobiui-amber-700: #8c5600;
+  --hobiui-amber-900: #543d14;
+  --hobiui-amber-950: #291e0b;
+
+  /* Muted Steel Blue (strictly for semantic info badges/alerts) */
+  --hobiui-slate-50: #f2f5f9;
+  --hobiui-slate-200: #ccd6e4;
+  --hobiui-slate-400: #7aa2ce;
+  --hobiui-slate-700: #2c5282;
+  --hobiui-slate-900: #2c3d52;
+  --hobiui-slate-950: #131c28;
+
+  /* Spacing & Layout */
   --hobiui-space-1: 4px;
   --hobiui-space-2: 8px;
   --hobiui-space-3: 12px;
@@ -44,12 +95,24 @@
   --hobiui-pixel-size: 4px;
   --hobiui-pixel-gap: 4px;
 
-  --hobiui-radius-sm: 6px;
-  --hobiui-radius-control: 8px;
-  --hobiui-radius-lg: 12px;
-  --hobiui-radius-xl: 16px;
+  /* Dual Geometry Radii: Precision (6px default) vs Architectural (2px) */
+  --hobiui-radius-precision-sm: 4px;
+  --hobiui-radius-precision-control: 6px;
+  --hobiui-radius-precision-lg: 8px;
+  --hobiui-radius-precision-xl: 10px;
+  --hobiui-radius-architectural-sm: 2px;
+  --hobiui-radius-architectural-control: 2px;
+  --hobiui-radius-architectural-lg: 4px;
+  --hobiui-radius-architectural-xl: 6px;
+
+  --hobiui-radius-xs: 2px;
+  --hobiui-radius-sm: var(--hobiui-radius-precision-sm);
+  --hobiui-radius-control: var(--hobiui-radius-precision-control);
+  --hobiui-radius-lg: var(--hobiui-radius-precision-lg);
+  --hobiui-radius-xl: var(--hobiui-radius-precision-xl);
   --hobiui-radius-pill: 999px;
 
+  /* Typography */
   --hobiui-font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Devanagari", "Kohinoor Devanagari", "Hind", "Nirmala UI", sans-serif;
   --hobiui-font-serif: Georgia, "Times New Roman", "Noto Serif Devanagari", "Kohinoor Devanagari", serif;
   --hobiui-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
@@ -71,13 +134,19 @@
   --hobiui-line-height-indic-ui: 1.45;
   --hobiui-line-height-indic-body: 1.7;
 
-  --hobiui-tracking-tight: -0.025em;
+  --hobiui-tracking-tight: -0.02em;
   --hobiui-tracking-normal: 0em;
   --hobiui-tracking-wide: 0.04em;
 
-  --hobiui-shadow-panel: 0 12px 32px rgb(11 32 67 / 12%);
-  --hobiui-shadow-control: 0 1px 2px rgb(13 38 76 / 3%);
-  --hobiui-shadow-control-hover: 0 4px 14px rgb(13 38 76 / 14%);
-  --hobiui-motion-fast: 140ms ease;
-  --hobiui-motion-panel: 220ms ease;
+  /* Tactile Hardware Bevels & Motion Primitives */
+  --hobiui-bevel-highlight-light: rgb(255 255 255 / 78%);
+  --hobiui-bevel-highlight-dark: rgb(255 255 255 / 8%);
+  --hobiui-bevel-edge-light: rgb(17 17 16 / 14%);
+  --hobiui-bevel-edge-dark: rgb(0 0 0 / 55%);
+  --hobiui-bevel-well-light: rgb(17 17 16 / 10%);
+  --hobiui-bevel-well-dark: rgb(0 0 0 / 60%);
+
+  --hobiui-motion-fast: 110ms cubic-bezier(0.2, 0, 0, 1);
+  --hobiui-motion-panel: 180ms cubic-bezier(0.2, 0, 0, 1);
+  --hobiui-motion-translate: 1px;
 }

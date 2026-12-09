@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="text-scale" content="scale" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#F6F5F1" />
     <title>Hobi UI — Hobiqora India-First Design System</title>
     <meta
       name="description"
@@ -69,11 +69,11 @@
           document.documentElement.dataset.theme = preference;
           document.documentElement.dataset.themePreference = preference;
           colorScheme.content = preference;
-          document.querySelector('meta[name="theme-color"]').content = preference === "dark" ? "#111827" : "#ffffff";
+          document.querySelector('meta[name="theme-color"]').content = preference === "dark" ? "#0E0E0D" : "#F6F5F1";
         } else {
           document.documentElement.dataset.themePreference = "system";
           const systemIsDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-          document.querySelector('meta[name="theme-color"]').content = systemIsDark ? "#111827" : "#ffffff";
+          document.querySelector('meta[name="theme-color"]').content = systemIsDark ? "#0E0E0D" : "#F6F5F1";
         }
       } catch {
         document.documentElement.dataset.themePreference = "system";

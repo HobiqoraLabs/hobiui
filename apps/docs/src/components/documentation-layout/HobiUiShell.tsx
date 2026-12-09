@@ -148,7 +148,7 @@ export default function HobiUiShell() {
       root.removeAttribute("data-theme");
       if (colorSchemeMeta) colorSchemeMeta.content = "light dark";
       if (themeColorMeta) {
-        themeColorMeta.content = getComputedStyle(root).getPropertyValue("--hobiui-color-surface-canvas").trim();
+        themeColorMeta.content = getComputedStyle(root).backgroundColor || (systemPrefersDark ? "#0E0E0D" : "#F6F5F1");
       }
       try {
         window.localStorage.removeItem("hobiui-color-scheme");
@@ -159,7 +159,7 @@ export default function HobiUiShell() {
       root.dataset.theme = themePreference;
       if (colorSchemeMeta) colorSchemeMeta.content = themePreference;
       if (themeColorMeta) {
-        themeColorMeta.content = getComputedStyle(root).getPropertyValue("--hobiui-color-surface-canvas").trim();
+        themeColorMeta.content = getComputedStyle(root).backgroundColor || (themePreference === "dark" ? "#0E0E0D" : "#F6F5F1");
       }
       try {
         window.localStorage.setItem("hobiui-color-scheme", themePreference);

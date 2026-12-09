@@ -1,57 +1,107 @@
 :where(:root) {
-  --hobiui-color-surface-canvas: var(--hobiui-white);
-  --hobiui-color-surface-subtle: var(--hobiui-blue-50);
-  --hobiui-color-surface-control: var(--hobiui-white);
-  --hobiui-color-surface-elevated: var(--hobiui-white);
-  --hobiui-color-surface-banner: var(--hobiui-blue-950);
-  --hobiui-color-on-banner: var(--hobiui-white);
-  --hobiui-color-text-primary: var(--hobiui-blue-900);
-  --hobiui-color-text-strong: var(--hobiui-blue-950);
-  --hobiui-color-text-secondary: var(--hobiui-blue-700);
-  --hobiui-color-text-muted: var(--hobiui-blue-600);
-  --hobiui-color-border-subtle: var(--hobiui-blue-100);
-  --hobiui-color-border-control: var(--hobiui-blue-200);
-  --hobiui-color-border-strong: var(--hobiui-blue-300);
-  --hobiui-color-focus: var(--hobiui-blue-300);
-  --hobiui-color-brand: var(--hobiui-brand-blue);
-  --hobiui-color-brand-hover: var(--hobiui-blue-900);
-  --hobiui-color-brand-active: var(--hobiui-blue-950);
-  --hobiui-color-on-brand: var(--hobiui-white);
-  --hobiui-color-surface-selected: color-mix(in srgb, var(--hobiui-blue-200) 78%, transparent);
-  --hobiui-color-accent: var(--hobiui-saffron-500);
-  --hobiui-color-accent-text: var(--hobiui-saffron-700);
-  --hobiui-color-accent-subtle: var(--hobiui-saffron-100);
-  --hobiui-color-accent-secondary: var(--hobiui-green-700);
-  --hobiui-color-accent-secondary-subtle: var(--hobiui-green-100);
-  --hobiui-color-pixel-dot: color-mix(in srgb, var(--hobiui-color-brand) 24%, transparent);
-  --hobiui-color-info: #1680ef;
-  --hobiui-color-info-subtle: #f0f7ff;
-  --hobiui-color-info-border: #cfe2fb;
-  --hobiui-color-warning: #9a5b00;
-  --hobiui-color-warning-subtle: #fffaf0;
-  --hobiui-color-warning-border: #f7e5c9;
-  --hobiui-color-success: #159447;
-  --hobiui-color-success-subtle: #f0fbf3;
-  --hobiui-color-success-border: #d0edda;
-  --hobiui-color-error: #b42318;
-  --hobiui-color-error-subtle: #fff4f2;
-  --hobiui-color-error-border: #f4c7c3;
+  /* Tier 2 Semantic Tokens: Role-Based Contracts (Light Warm Bone / Dark Deep Graphite) */
+
+  /* 4 Elevation Surface Roles */
+  --hobiui-color-surface-canvas: light-dark(var(--hobiui-bone-50), var(--hobiui-graphite-950));
+  --hobiui-color-surface-recessed: light-dark(var(--hobiui-bone-100), var(--hobiui-graphite-800));
+  --hobiui-color-surface-subtle: var(--hobiui-color-surface-recessed);
+  --hobiui-color-surface-control: light-dark(var(--hobiui-white), var(--hobiui-graphite-900));
+  --hobiui-color-surface-elevated: light-dark(var(--hobiui-white), var(--hobiui-graphite-850));
+  --hobiui-color-surface-banner: light-dark(var(--hobiui-bone-900), var(--hobiui-graphite-950));
+  --hobiui-color-on-banner: light-dark(var(--hobiui-bone-25), var(--hobiui-graphite-50));
+  --hobiui-color-surface-selected: light-dark(var(--hobiui-bone-100), var(--hobiui-graphite-800));
+
+  /* Structural Borders & Grid Hairlines */
+  --hobiui-color-border-hairline: light-dark(var(--hobiui-bone-200), var(--hobiui-graphite-700));
+  --hobiui-color-border-subtle: var(--hobiui-color-border-hairline);
+  --hobiui-color-border-control: light-dark(var(--hobiui-bone-300), var(--hobiui-graphite-600));
+  --hobiui-color-border-strong: light-dark(var(--hobiui-bone-400), var(--hobiui-graphite-500));
+
+  /* Ink & Metadata Hierarchy */
+  --hobiui-color-text-primary: light-dark(var(--hobiui-bone-950), var(--hobiui-graphite-50));
+  --hobiui-color-text-strong: light-dark(var(--hobiui-bone-950), var(--hobiui-white));
+  --hobiui-color-text-secondary: light-dark(var(--hobiui-bone-700), var(--hobiui-graphite-200));
+  --hobiui-color-text-muted: light-dark(var(--hobiui-bone-600), var(--hobiui-graphite-300));
+  --hobiui-color-text-subtle: light-dark(var(--hobiui-bone-500), var(--hobiui-graphite-400));
+
+  /* Primary Action (Obsidian Ink Monochrome Keycap) */
+  --hobiui-color-brand: light-dark(var(--hobiui-bone-900), var(--hobiui-graphite-50));
+  --hobiui-color-brand-hover: light-dark(#2a2a27, var(--hobiui-white));
+  --hobiui-color-brand-active: light-dark(var(--hobiui-bone-950), var(--hobiui-graphite-100));
+  --hobiui-color-on-brand: light-dark(var(--hobiui-bone-25), var(--hobiui-bone-950));
+  --hobiui-color-brand-edge: light-dark(#000000, var(--hobiui-graphite-500));
+
+  /* High-Signal Accent (International Vermilion) */
+  --hobiui-color-accent: var(--hobiui-vermilion-500);
+  --hobiui-color-accent-hover: light-dark(#d43e17, var(--hobiui-vermilion-400));
+  --hobiui-color-accent-edge: var(--hobiui-vermilion-700);
+  --hobiui-color-on-accent: var(--hobiui-bone-950);
+  --hobiui-color-accent-text: light-dark(var(--hobiui-vermilion-600), var(--hobiui-vermilion-500));
+  --hobiui-color-accent-subtle: light-dark(var(--hobiui-vermilion-50), var(--hobiui-vermilion-950));
+  --hobiui-color-accent-secondary: light-dark(var(--hobiui-emerald-700), var(--hobiui-emerald-500));
+  --hobiui-color-accent-secondary-subtle: light-dark(var(--hobiui-emerald-50), var(--hobiui-emerald-950));
+
+  /* Keyboard Focus Ring */
+  --hobiui-color-focus: light-dark(var(--hobiui-bone-950), var(--hobiui-vermilion-500));
+
+  /* Status & Hardware Micro-LEDs */
+  --hobiui-color-led-success: var(--hobiui-emerald-500);
+  --hobiui-color-led-signal: var(--hobiui-vermilion-500);
+  --hobiui-color-led-danger: light-dark(var(--hobiui-crimson-600), var(--hobiui-crimson-400));
+  --hobiui-color-pixel-dot: light-dark(rgb(17 17 16 / 16%), rgb(244 243 238 / 18%));
+
+  --hobiui-color-info: light-dark(var(--hobiui-slate-700), var(--hobiui-slate-400));
+  --hobiui-color-info-subtle: light-dark(var(--hobiui-slate-50), var(--hobiui-slate-950));
+  --hobiui-color-info-border: light-dark(var(--hobiui-slate-200), var(--hobiui-slate-900));
+  --hobiui-color-warning: light-dark(var(--hobiui-amber-700), var(--hobiui-amber-400));
+  --hobiui-color-warning-subtle: light-dark(var(--hobiui-amber-50), var(--hobiui-amber-950));
+  --hobiui-color-warning-border: light-dark(var(--hobiui-amber-200), var(--hobiui-amber-900));
+  --hobiui-color-success: light-dark(var(--hobiui-emerald-700), var(--hobiui-emerald-500));
+  --hobiui-color-success-subtle: light-dark(var(--hobiui-emerald-50), var(--hobiui-emerald-950));
+  --hobiui-color-success-border: light-dark(var(--hobiui-emerald-200), var(--hobiui-emerald-900));
+  --hobiui-color-error: light-dark(var(--hobiui-crimson-600), var(--hobiui-crimson-400));
+  --hobiui-color-error-edge: var(--hobiui-crimson-700);
+  --hobiui-color-error-subtle: light-dark(var(--hobiui-crimson-50), var(--hobiui-crimson-950));
+  --hobiui-color-error-border: light-dark(var(--hobiui-crimson-200), var(--hobiui-crimson-900));
+  --hobiui-color-on-error: var(--hobiui-bone-25);
+
+  /* Tactile Hardware Shadows */
+  --hobiui-shadow-bevel-highlight: light-dark(var(--hobiui-bevel-highlight-light), var(--hobiui-bevel-highlight-dark));
+  --hobiui-shadow-bevel-edge: light-dark(var(--hobiui-bevel-edge-light), var(--hobiui-bevel-edge-dark));
+  --hobiui-shadow-bevel-well: light-dark(var(--hobiui-bevel-well-light), var(--hobiui-bevel-well-dark));
+  --hobiui-shadow-control: 0 2px 0 var(--hobiui-shadow-bevel-edge), inset 0 1px 0 var(--hobiui-shadow-bevel-highlight);
+  --hobiui-shadow-control-hover: 0 2px 0 var(--hobiui-shadow-bevel-edge), inset 0 1px 0 var(--hobiui-shadow-bevel-highlight);
+  --hobiui-shadow-control-solid: 0 2px 0 var(--hobiui-color-brand-edge), inset 0 1px 0 var(--hobiui-shadow-bevel-highlight);
+  --hobiui-shadow-control-pressed: 0 1px 0 var(--hobiui-shadow-bevel-edge), inset 0 1px 2px var(--hobiui-shadow-bevel-well);
+  --hobiui-shadow-panel: 0 0 0 1px var(--hobiui-color-border-strong), 0 8px 20px -4px light-dark(rgb(17 17 16 / 10%), rgb(0 0 0 / 55%));
   --hobiui-shadow-surface: var(--hobiui-shadow-panel);
 
+  /* Typography & Density Defaults */
   --hobiui-font-body: var(--hobiui-font-sans);
   --hobiui-font-heading: var(--hobiui-font-serif);
   --hobiui-line-height-ui: var(--hobiui-line-height-snug);
   --hobiui-line-height-body: var(--hobiui-line-height-normal);
   --hobiui-line-height-heading: var(--hobiui-line-height-tight);
   --hobiui-letter-spacing-heading: var(--hobiui-tracking-tight);
+  --hobiui-indic-optical-scale: 1;
+
+  --hobiui-control-height-sm: 30px;
+  --hobiui-control-height-md: 38px;
+  --hobiui-control-height-lg: 44px;
+  --hobiui-density-pad-y: 6px;
+  --hobiui-density-pad-x: var(--hobiui-space-4);
+  --hobiui-density-gap: var(--hobiui-space-2);
+  --hobiui-cell-pad-y: 10px;
+  --hobiui-cell-pad-x: 14px;
 }
 
 /* Script-aware adjustments for Devanagari (Hindi, Marathi, Nepali, Sanskrit)
-   to preserve shirorekha continuity and prevent matra clipping. */
+   to preserve shirorekha continuity, balance optical scale, and prevent matra clipping. */
 :where(:lang(hi), :lang(mr), :lang(ne), :lang(sa)) {
   --hobiui-font-body: var(--hobiui-font-devanagari);
   --hobiui-line-height-ui: var(--hobiui-line-height-indic-ui);
   --hobiui-line-height-body: var(--hobiui-line-height-indic-body);
   --hobiui-line-height-heading: var(--hobiui-line-height-snug);
   --hobiui-letter-spacing-heading: var(--hobiui-tracking-normal);
+  --hobiui-indic-optical-scale: 1.06;
 }
