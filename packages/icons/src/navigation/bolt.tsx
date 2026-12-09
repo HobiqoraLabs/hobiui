@@ -1,3 +1,3 @@
 import { createIcon } from "../create-icon";
 
-export const BoltIcon = createIcon("BoltIcon", <path d="M13.2 2 5.5 13h5.8L10.8 22 18.5 11h-5.8z" />);
+export const BoltIcon = createIcon("BoltIcon", <path d="M13 3 6 13h6v8l6-10h-5V3Z" />);

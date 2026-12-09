@@ -391,7 +391,7 @@ export function ToastPlayground() {
       )}
     >
       <div style={{ display: "grid", gap: "8px", justifyItems: "center" }}>
-        <Button variant="outline" size="sm" onClick={pushToast}>
+        <Button variant="hairline" size="sm" onClick={pushToast}>
           {isHi ? "टोस्ट ट्रिगर करें" : "Trigger toast"}
         </Button>
         <ToastRegion toasts={toasts} onDismiss={(id) => setToasts((prev) => prev.filter((item) => item.id !== id))} />
