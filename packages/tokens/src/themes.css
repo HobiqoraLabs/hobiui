@@ -70,7 +70,7 @@
 
 /* Forced Colors / Windows High Contrast */
 @media (forced-colors: active) {
-  :where(:root) {
+  :where(:root, [data-theme="light"], [data-theme="dark"]) {
     --hobiui-color-surface-canvas: Canvas;
     --hobiui-color-surface-recessed: Canvas;
     --hobiui-color-surface-subtle: Canvas;

@@ -198,9 +198,6 @@ function ComponentPlayground({
           <h3>{title}</h3>
           <p>{description}</p>
         </div>
-        <span className="component-playground__badge">
-          {previewTheme} / {previewRadius} / {previewDensity}
-        </span>
       </div>
 
       <div
@@ -337,29 +334,6 @@ function ComponentPlayground({
             >
               Live Tokens
             </button>
-          </div>
-          <div className="component-playground__token-pills" aria-label="Active theme swatches">
-            <span className="component-playground__token-pill">
-              <span
-                className="component-playground__token-swatch"
-                style={{ background: previewTheme === "dark" ? "#0E0E0D" : "#F6F5F1" }}
-              />
-              canvas
-            </span>
-            <span className="component-playground__token-pill">
-              <span
-                className="component-playground__token-swatch"
-                style={{ background: previewTheme === "dark" ? "#F4F3EE" : "#181816" }}
-              />
-              brand
-            </span>
-            <span className="component-playground__token-pill">
-              <span
-                className="component-playground__token-swatch"
-                style={{ background: previewTheme === "dark" ? "#F05B32" : "#E5481F" }}
-              />
-              vermilion
-            </span>
           </div>
         </div>
         <CodeBlock

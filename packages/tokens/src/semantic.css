@@ -1,4 +1,4 @@
-:where(:root) {
+:where(:root, [data-theme="light"], [data-theme="dark"]) {
   /* Tier 2 Semantic Tokens: Role-Based Contracts (Light Warm Bone / Dark Deep Graphite) */
 
   /* 4 Elevation Surface Roles */
