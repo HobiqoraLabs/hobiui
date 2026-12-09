@@ -42,7 +42,7 @@ export type {
   SplitButtonProps,
 } from "./components/button/ButtonPatterns";
 export { Input } from "./components/input/Input";
-export type { InputProps, InputSize } from "./components/input/Input";
+export type { IndianInputFormat, InputProps, InputSize } from "./components/input/Input";
 export { Select } from "./components/select/Select";
 export type { SelectProps, SelectSize } from "./components/select/Select";
 export { Checkbox } from "./components/checkbox/Checkbox";

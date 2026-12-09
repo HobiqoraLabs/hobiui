@@ -207,7 +207,7 @@
       "name": "input",
       "title": "Input",
       "category": "forms",
-      "description": "Native text input styled with semantic tokens and accessible invalid state.",
+      "description": "Recessed-well text input with optional tabular monospace presets for Aadhaar, PAN, IFSC, PIN, and mobile numbers.",
       "dependencies": ["react", "@hobiui/tokens"],
       "files": [
         "packages/react/src/components/input/Input.tsx",
@@ -241,11 +241,13 @@
       "name": "select",
       "title": "Select",
       "category": "forms",
-      "description": "Native select dropdown styled with semantic tokens and invalid state.",
+      "description": "Recessed-well select dropdown with architectural chevron and optional localized Indian States/UTs preset.",
       "dependencies": ["react", "@hobiui/tokens"],
       "files": [
         "packages/react/src/components/select/Select.tsx",
-        "packages/react/src/components/form-controls.css"
+        "packages/react/src/components/form-controls.css",
+        "packages/react/src/utils/indian-states.ts",
+        "packages/react/src/components/provider/HobiProvider.tsx"
       ]
     },
     {
@@ -264,7 +266,7 @@
       "name": "switch",
       "title": "Switch",
       "category": "forms",
-      "description": "Native checkbox exposed as an accessible switch with RTL support.",
+      "description": "Physical rocker-style switch built on a native checkbox with role=switch and RTL support.",
       "dependencies": ["react", "@hobiui/tokens"],
       "files": [
         "packages/react/src/components/switch/Switch.tsx",

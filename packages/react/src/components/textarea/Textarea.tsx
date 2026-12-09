@@ -3,11 +3,26 @@ import "../form-controls.css";
 
 export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   invalid?: boolean;
+  /** Apply tabular monospace formatting for structured text or JSON/code blocks. */
+  tabularNums?: boolean;
 }
 
-/** A native multi-line textarea styled with shared semantic tokens. */
-export function Textarea({ className = "", invalid, rows = 4, ...props }: TextareaProps) {
-  const classes = ["hobiui-textarea", className].filter(Boolean).join(" ");
+/** Native multi-line textarea styled inside a recessed hardware well. */
+export function Textarea({
+  className = "",
+  invalid,
+  tabularNums = false,
+  rows = 4,
+  ...props
+}: TextareaProps) {
+  const isInvalid = Boolean(invalid || props["aria-invalid"] === true || props["aria-invalid"] === "true");
+  const classes = [
+    "hobiui-textarea",
+    tabularNums ? "hobiui-input--tabular" : "",
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <textarea
@@ -15,7 +30,7 @@ export function Textarea({ className = "", invalid, rows = 4, ...props }: Textar
       rows={rows}
       className={classes}
       aria-invalid={invalid ? true : props["aria-invalid"]}
-      data-invalid={invalid ? "true" : undefined}
+      data-invalid={isInvalid ? "true" : undefined}
     />
   );
 }

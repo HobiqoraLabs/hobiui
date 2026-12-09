@@ -230,6 +230,34 @@ describe("form controls", () => {
     await user.selectOptions(select, "components");
     expect(select).toHaveValue("components");
   });
+
+  it("applies tabular-nums Indian input formatting presets and checkbox indeterminate state", () => {
+    render(
+      <>
+        <label htmlFor="pan">PAN</label>
+        <Input id="pan" indianFormat="pan" defaultValue="ABCDE1234F" />
+        <label htmlFor="pin">PIN</label>
+        <Input id="pin" indianFormat="pin" defaultValue="110001" />
+        <Checkbox label="Select all" indeterminate />
+        <Switch label="Signal mode" tone="signal" />
+      </>,
+    );
+
+    const pan = screen.getByRole("textbox", { name: "PAN" });
+    expect(pan).toHaveClass("hobiui-input--tabular");
+    expect(pan).toHaveAttribute("maxlength", "10");
+
+    const pin = screen.getByRole("textbox", { name: "PIN" });
+    expect(pin).toHaveClass("hobiui-input--tabular");
+    expect(pin).toHaveAttribute("inputmode", "numeric");
+    expect(pin).toHaveAttribute("maxlength", "6");
+
+    const selectAll = screen.getByRole("checkbox", { name: "Select all" }) as HTMLInputElement;
+    expect(selectAll.indeterminate).toBe(true);
+
+    const signalSwitch = screen.getByRole("switch", { name: "Signal mode" });
+    expect(signalSwitch.closest(".hobiui-switch")).toHaveClass("hobiui-switch--signal");
+  });
 });
 
 describe("Tabs", () => {

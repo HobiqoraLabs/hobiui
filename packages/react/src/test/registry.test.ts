@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 import registryManifest from "../../../registry/registry.json";
 
-const componentModules = import.meta.glob("../components/**/*.{ts,tsx,css}");
+const componentModules = import.meta.glob([
+  "../components/**/*.{ts,tsx,css}",
+  "../utils/**/*.ts",
+]);
 
 describe("packages/registry manifest", () => {
   it("lists unique component entries whose file paths all exist in packages/react", () => {

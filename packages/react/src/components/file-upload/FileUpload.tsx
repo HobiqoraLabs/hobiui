@@ -1,9 +1,17 @@
-import { useId, useRef, useState, type ChangeEvent, type InputHTMLAttributes } from "react";
+import {
+  useId,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type DragEvent,
+  type InputHTMLAttributes,
+} from "react";
 import { Button } from "../button/Button";
 import { useHobiLocale } from "../provider/HobiProvider";
 import "../form-controls.css";
 
-export interface FileUploadProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "value" | "onChange"> {
+export interface FileUploadProps
+  extends Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "value" | "onChange"> {
   buttonLabel?: string;
   emptyLabel?: string;
   invalid?: boolean;
@@ -16,7 +24,7 @@ function formatFileSize(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-/** Accessible file upload control with file list and removal actions. */
+/** Accessible architectural file upload dropzone with tabular file-size telemetry and keyboard removal. */
 export function FileUpload({
   id,
   buttonLabel,
@@ -33,12 +41,38 @@ export function FileUpload({
   const inputId = id ?? generatedId;
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [files, setFiles] = useState<File[]>([]);
+  const [dragging, setDragging] = useState(false);
+
+  const commitFiles = (incoming: File[]) => {
+    const nextFiles = multiple ? [...files, ...incoming] : incoming.slice(0, 1);
+    setFiles(nextFiles);
+    onFilesChange?.(nextFiles);
+  };
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     const selected = Array.from(event.currentTarget.files ?? []);
-    const nextFiles = multiple ? [...files, ...selected] : selected;
-    setFiles(nextFiles);
-    onFilesChange?.(nextFiles);
+    if (selected.length === 0) return;
+    commitFiles(selected);
+  };
+
+  const handleDragOver = (event: DragEvent<HTMLDivElement>) => {
+    if (disabled) return;
+    event.preventDefault();
+    setDragging(true);
+  };
+
+  const handleDragLeave = () => {
+    setDragging(false);
+  };
+
+  const handleDrop = (event: DragEvent<HTMLDivElement>) => {
+    if (disabled) return;
+    event.preventDefault();
+    setDragging(false);
+    const dropped = Array.from(event.dataTransfer.files ?? []);
+    if (dropped.length > 0) {
+      commitFiles(dropped);
+    }
   };
 
   const removeFile = (indexToRemove: number) => {
@@ -50,12 +84,20 @@ export function FileUpload({
     onFilesChange?.(nextFiles);
   };
 
+  const totalBytes = files.reduce((sum, file) => sum + file.size, 0);
+
   return (
     <div
       className={`hobiui-file-upload ${className}`.trim()}
       data-invalid={invalid ? "true" : undefined}
+      data-dragging={dragging ? "true" : undefined}
     >
-      <div className="hobiui-file-upload__dropzone">
+      <div
+        className="hobiui-file-upload__dropzone"
+        onDragOver={handleDragOver}
+        onDragLeave={handleDragLeave}
+        onDrop={handleDrop}
+      >
         <input
           {...props}
           ref={inputRef}
@@ -68,7 +110,7 @@ export function FileUpload({
           onChange={handleChange}
         />
         <Button
-          variant="outline"
+          variant="tactile"
           size="sm"
           disabled={disabled}
           onClick={() => inputRef.current?.click()}
@@ -76,7 +118,9 @@ export function FileUpload({
           {buttonLabel ?? messages.fileUpload.chooseFiles}
         </Button>
         <span className="hobiui-file-upload__meta">
-          {files.length === 0 ? (emptyLabel ?? messages.fileUpload.noFileSelected) : `${files.length}`}
+          {files.length === 0
+            ? (emptyLabel ?? messages.fileUpload.noFileSelected)
+            : `${files.length} · ${formatFileSize(totalBytes)}`}
         </span>
       </div>
 
