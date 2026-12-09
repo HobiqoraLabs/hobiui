@@ -1,9 +1,21 @@
-import { useEffect, useId, useRef, type DialogHTMLAttributes, type ReactNode } from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  type DialogHTMLAttributes,
+  type KeyboardEvent,
+  type PointerEvent,
+  type ReactNode,
+} from "react";
 import { Button } from "../button/Button";
 import { useHobiLocale } from "../provider/HobiProvider";
 import "./dialog.css";
 
-export interface DialogProps extends Omit<DialogHTMLAttributes<HTMLDialogElement>, "open" | "onClose" | "onCancel" | "onClick" | "title" | "children"> {
+export interface DialogProps
+  extends Omit<
+    DialogHTMLAttributes<HTMLDialogElement>,
+    "open" | "onClose" | "onCancel" | "onClick" | "title" | "children"
+  > {
   open: boolean;
   title: ReactNode;
   description?: ReactNode;
@@ -15,7 +27,7 @@ export interface DialogProps extends Omit<DialogHTMLAttributes<HTMLDialogElement
   children: ReactNode;
 }
 
-/** A controlled modal dialog built on the native dialog element. */
+/** Controlled architectural modal dialog built on native `<dialog>` with explicit ESC keycap close. */
 export function Dialog({
   open,
   title,
@@ -32,6 +44,7 @@ export function Dialog({
   const { messages } = useHobiLocale();
   const resolvedCloseLabel = closeLabel ?? messages.dialog.closeLabel;
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const pressedOutsideRef = useRef(false);
   const titleId = useId();
   const descriptionId = useId();
 
@@ -42,6 +55,46 @@ export function Dialog({
     if (open && !dialog.open) dialog.showModal();
     if (!open && dialog.open) dialog.close();
   }, [open]);
+
+  const isOutsideDialog = (event: PointerEvent<HTMLDialogElement>, dialog: HTMLDialogElement) => {
+    const rect = dialog.getBoundingClientRect();
+    return (
+      event.clientX < rect.left ||
+      event.clientX > rect.right ||
+      event.clientY < rect.top ||
+      event.clientY > rect.bottom
+    );
+  };
+
+  const handlePointerDown = (event: PointerEvent<HTMLDialogElement>) => {
+    if (!closeOnBackdrop || event.target !== event.currentTarget) {
+      pressedOutsideRef.current = false;
+      return;
+    }
+    pressedOutsideRef.current = isOutsideDialog(event, event.currentTarget);
+  };
+
+  const handlePointerUp = (event: PointerEvent<HTMLDialogElement>) => {
+    if (!closeOnBackdrop || !pressedOutsideRef.current) {
+      pressedOutsideRef.current = false;
+      return;
+    }
+    const outside = event.target === event.currentTarget && isOutsideDialog(event, event.currentTarget);
+    pressedOutsideRef.current = false;
+    if (outside) dialogRef.current?.close();
+  };
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLDialogElement>) => {
+    if (event.key !== "Escape") return;
+    if (!closeOnEscape) {
+      event.preventDefault();
+      return;
+    }
+    if (!event.defaultPrevented && dialogRef.current?.open) {
+      event.preventDefault();
+      dialogRef.current.close();
+    }
+  };
 
   return (
     <dialog
@@ -54,14 +107,9 @@ export function Dialog({
         if (!closeOnEscape) event.preventDefault();
       }}
       onClose={() => onOpenChange(false)}
-      onClick={(event) => {
-        if (closeOnBackdrop && event.target === event.currentTarget) {
-          const bounds = event.currentTarget.getBoundingClientRect();
-          const clickedOutside = event.clientX < bounds.left || event.clientX > bounds.right
-            || event.clientY < bounds.top || event.clientY > bounds.bottom;
-          if (clickedOutside) dialogRef.current?.close();
-        }
-      }}
+      onKeyDown={handleKeyDown}
+      onPointerDown={handlePointerDown}
+      onPointerUp={handlePointerUp}
     >
       <header className="hobiui-dialog__header">
         <div className="hobiui-dialog__heading">
@@ -70,12 +118,15 @@ export function Dialog({
         </div>
         <Button
           className="hobiui-dialog__close"
-          variant="ghost"
+          variant="tactile"
+          size="sm"
           type="button"
           aria-label={resolvedCloseLabel}
           onClick={() => dialogRef.current?.close()}
         >
-          <span aria-hidden="true">×</span>
+          <kbd className="hobiui-dialog__esc" aria-hidden="true">
+            ESC
+          </kbd>
         </Button>
       </header>
       <div className="hobiui-dialog__body">{children}</div>

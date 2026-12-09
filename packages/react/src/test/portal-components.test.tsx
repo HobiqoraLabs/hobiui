@@ -3,7 +3,10 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import {
   Accordion,
+  Alert,
+  Button,
   Card,
+  Dialog,
   FileUpload,
   FormField,
   HobiProvider,
@@ -193,5 +196,46 @@ describe("Content, navigation, and feedback components", () => {
 
     await user.click(screen.getByRole("button", { name: "सूचना बंद करें" }));
     expect(onDismiss).toHaveBeenCalledWith("t1");
+  });
+
+  it("dismisses Alert and Toast via keyboard and renders long Hindi Dialog footer actions", async () => {
+    const user = userEvent.setup();
+    const onAlertDismiss = vi.fn();
+    const onToastDismiss = vi.fn();
+
+    render(
+      <HobiProvider locale="hi-IN">
+        <Alert variant="warning" title="चेतावनी" dismissible onDismiss={onAlertDismiss}>
+          दस्तावेज़ सत्यापन लंबित है।
+        </Alert>
+        <ToastRegion
+          toasts={[{ id: "t2", title: "त्रुटि", description: "कनेक्शन विफल रहा।", variant: "error" }]}
+          onDismiss={onToastDismiss}
+        />
+        <Dialog
+          open
+          title="आवेदन जमा करें"
+          onOpenChange={vi.fn()}
+          footer={
+            <>
+              <Button variant="tactile">समीक्षा के लिए वापस जाएं</Button>
+              <Button variant="signal">स्थायी रूप से सुरक्षित करें</Button>
+            </>
+          }
+        >
+          <p>कृपया सभी विवरण जाँच लें।</p>
+        </Dialog>
+      </HobiProvider>,
+    );
+
+    await user.click(screen.getAllByRole("button", { name: "सूचना बंद करें" })[0]);
+    expect(onAlertDismiss).toHaveBeenCalledTimes(1);
+
+    const toastClose = screen.getAllByRole("button", { name: "सूचना बंद करें" })[1];
+    toastClose.focus();
+    await user.keyboard("{Escape}");
+    expect(onToastDismiss).toHaveBeenCalledWith("t2");
+
+    expect(screen.getByRole("button", { name: "स्थायी रूप से सुरक्षित करें" })).toBeInTheDocument();
   });
 });

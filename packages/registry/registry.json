@@ -111,7 +111,7 @@
       "name": "alert",
       "title": "Alert",
       "category": "feedback",
-      "description": "Semantic notice banner pairing border, icon, and localized dismiss button.",
+      "description": "Crisp left-rail status banner with square-stroke icon and localized dismiss button.",
       "dependencies": ["react", "@hobiui/tokens"],
       "files": [
         "packages/react/src/components/alert/Alert.tsx",
@@ -194,7 +194,7 @@
       "name": "dialog",
       "title": "Dialog",
       "category": "overlay",
-      "description": "Controlled modal dialog built on the native dialog element with localized close label.",
+      "description": "Architectural modal dialog built on native dialog with ESC keycap close button and localized labels.",
       "dependencies": ["react", "@hobiui/tokens"],
       "files": [
         "packages/react/src/components/dialog/Dialog.tsx",
@@ -289,7 +289,7 @@
       "name": "tooltip",
       "title": "Tooltip",
       "category": "overlay",
-      "description": "Hover and keyboard-focus tooltip connected via aria-describedby.",
+      "description": "Low-latency architectural tooltip with optional kbd shortcut chip and Escape dismissal.",
       "dependencies": ["react", "@hobiui/tokens"],
       "files": [
         "packages/react/src/components/tooltip/Tooltip.tsx",
@@ -381,7 +381,7 @@
       "name": "toast",
       "title": "ToastRegion",
       "category": "feedback",
-      "description": "Stackable live-region toast notifications with focus/hover pause.",
+      "description": "Stackable live-region toast notifications with hardware LED accents, swipe/Escape dismissal, and focus/hover pause.",
       "dependencies": ["react", "@hobiui/tokens"],
       "files": [
         "packages/react/src/components/toast/Toast.tsx",

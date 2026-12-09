@@ -360,19 +360,52 @@ describe("Dialog and Tooltip", () => {
 
     const dialog = screen.getByRole("dialog", { name: "Delete item" });
     expect(dialog).toHaveAccessibleDescription("This cannot be undone.");
+    expect(screen.getByRole("button", { name: "Close dialog" })).toHaveTextContent("ESC");
     await user.click(screen.getByRole("button", { name: "Close dialog" }));
     expect(onOpenChange).toHaveBeenCalledWith(false);
   });
 
-  it("associates tooltip help with its trigger", () => {
-    render(<Tooltip content="Search by name">
-      <button type="button">Search</button>
-    </Tooltip>);
+  it("closes Dialog on Escape when closeOnEscape is enabled and blocks when disabled", async () => {
+    const user = userEvent.setup();
+    const onOpenChange = vi.fn();
+    const { rerender } = render(
+      <Dialog open title="Confirm action" closeOnEscape={false} onOpenChange={onOpenChange}>
+        <Button>Stay</Button>
+      </Dialog>,
+    );
+
+    screen.getByRole("button", { name: "Stay" }).focus();
+    await user.keyboard("{Escape}");
+    expect(onOpenChange).not.toHaveBeenCalled();
+
+    rerender(
+      <Dialog open title="Confirm action" closeOnEscape onOpenChange={onOpenChange}>
+        <Button>Stay</Button>
+      </Dialog>,
+    );
+    screen.getByRole("button", { name: "Stay" }).focus();
+    await user.keyboard("{Escape}");
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
+
+  it("associates tooltip help, shortcut chip, and Escape dismissal with its trigger", async () => {
+    const user = userEvent.setup();
+    render(
+      <Tooltip content="Search by name" shortcut="⌘K">
+        <button type="button">Search</button>
+      </Tooltip>,
+    );
 
     const trigger = screen.getByRole("button", { name: "Search" });
     const tooltipId = trigger.getAttribute("aria-describedby");
     expect(tooltipId).toBeTruthy();
-    expect(document.getElementById(tooltipId!)).toHaveAttribute("role", "tooltip");
-    expect(document.getElementById(tooltipId!)).toHaveTextContent("Search by name");
+    const tooltip = document.getElementById(tooltipId!)!;
+    expect(tooltip).toHaveAttribute("role", "tooltip");
+    expect(tooltip).toHaveTextContent("Search by name");
+    expect(tooltip.querySelector(".hobiui-tooltip__kbd")).toHaveTextContent("⌘K");
+
+    trigger.focus();
+    await user.keyboard("{Escape}");
+    expect(trigger.closest(".hobiui-tooltip")).toHaveAttribute("data-dismissed", "true");
   });
 });

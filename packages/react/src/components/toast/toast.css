@@ -11,22 +11,40 @@
 
 .hobiui-toast {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: start;
-  gap: var(--hobiui-space-2);
+  gap: var(--hobiui-space-3);
   padding: var(--hobiui-space-3) var(--hobiui-space-4);
-  border: 1px solid var(--hobiui-color-border-control);
-  border-inline-start: 4px solid var(--hobiui-color-info);
+  border: 1px solid var(--hobiui-color-border-strong);
   border-radius: var(--hobiui-radius-control);
   background: var(--hobiui-color-surface-elevated);
   color: var(--hobiui-color-text-primary);
-  box-shadow: var(--hobiui-shadow-surface);
+  box-shadow: var(--hobiui-shadow-panel);
   pointer-events: auto;
+  touch-action: pan-y;
+  transition: transform var(--hobiui-motion-fast), opacity var(--hobiui-motion-fast);
+  --_toast-led: var(--hobiui-color-info);
 }
 
-.hobiui-toast--success { border-inline-start-color: var(--hobiui-color-success); }
-.hobiui-toast--warning { border-inline-start-color: var(--hobiui-color-warning); }
-.hobiui-toast--error { border-inline-start-color: var(--hobiui-color-error); }
+.hobiui-toast--success {
+  --_toast-led: var(--hobiui-color-led-success);
+}
+
+.hobiui-toast--warning {
+  --_toast-led: var(--hobiui-color-warning);
+}
+
+.hobiui-toast--error {
+  --_toast-led: var(--hobiui-color-led-danger);
+}
+
+.hobiui-toast__led {
+  width: 6px;
+  height: 6px;
+  margin-block-start: 6px;
+  border-radius: var(--hobiui-radius-pill);
+  background: var(--_toast-led);
+}
 
 .hobiui-toast__content {
   display: grid;
@@ -37,14 +55,15 @@
 .hobiui-toast__title {
   margin: 0;
   color: var(--hobiui-color-text-strong);
-  font-size: var(--hobiui-font-size-sm);
-  font-weight: 700;
+  font-size: calc(var(--hobiui-font-size-sm) * var(--hobiui-indic-optical-scale, 1));
+  font-weight: 650;
   line-height: var(--hobiui-line-height-ui, 1.35);
 }
 
 .hobiui-toast__description {
   margin: 0;
-  font-size: var(--hobiui-font-size-sm);
+  color: var(--hobiui-color-text-secondary);
+  font-size: calc(var(--hobiui-font-size-sm) * var(--hobiui-indic-optical-scale, 1));
   line-height: var(--hobiui-line-height-body, 1.5);
 }
 
@@ -60,5 +79,14 @@
     inset-inline: var(--hobiui-space-3);
     inset-block-end: var(--hobiui-space-3);
     width: auto;
+  }
+}
+
+@media (forced-colors: active) {
+  .hobiui-toast {
+    border-color: ButtonBorder;
+  }
+  .hobiui-toast__led {
+    background: Highlight;
   }
 }
