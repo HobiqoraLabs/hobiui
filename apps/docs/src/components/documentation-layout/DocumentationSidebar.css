@@ -62,6 +62,7 @@
 }
 
 .hobiui-button.hobiui-sidebar__link:hover { background: color-mix(in srgb, var(--hobiui-color-border-control) 55%, transparent); }
+.hobiui-button.hobiui-sidebar__link[data-active="true"] { background: var(--hobiui-color-surface-recessed); color: var(--hobiui-color-text-strong); font-weight: 600; box-shadow: none; }
 .hobiui-button.hobiui-sidebar__link:focus-visible { outline: 2px solid var(--hobiui-color-focus); outline-offset: 1px; }
 .hobiui-nav-icon { display: block; width: 17px; height: 17px; }
 .hobiui-sidebar__link[data-active="true"] .hobiui-nav-icon { fill: currentColor; stroke-width: 1.2; }

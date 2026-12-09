@@ -239,8 +239,8 @@ export function Button({
           </span>
         )}
 
-        <span className="hobiui-button__content">
-          {isAsyncControlled ? (
+        {isAsyncControlled ? (
+          <span className="hobiui-button__content">
             <span className="hobiui-button__morph">
               <span
                 className="hobiui-button__layer"
@@ -278,10 +278,12 @@ export function Button({
                 <span>{resolvedSuccessLabel}</span>
               </span>
             </span>
-          ) : (
-            idleBody
-          )}
-        </span>
+          </span>
+        ) : holdToConfirm ? (
+          <span className="hobiui-button__content">{idleBody}</span>
+        ) : (
+          idleBody
+        )}
       </button>
       {holdToConfirm && (
         <span id={holdHintId} className="hobiui-spinner__visually-hidden">
