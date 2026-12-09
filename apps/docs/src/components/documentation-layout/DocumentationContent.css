@@ -40,6 +40,20 @@
 .hobiui-docs-page > p { max-width: var(--hobiui-measure, 68ch); margin: 0; font-size: 1rem; text-wrap: pretty; }
 .hobiui-docs-page ul { display: grid; gap: 8px; padding-left: 22px; }
 .hobiui-docs-page :not(pre) > code { color: var(--hobiui-color-brand); font-family: var(--hobiui-font-mono); font-size: .9em; }
+.hobiui-docs-page a:not(.hobiui-button) {
+  color: var(--hobiui-color-accent-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.hobiui-docs-page a:not(.hobiui-button):hover {
+  color: var(--hobiui-color-text-strong);
+}
+.hobiui-docs-page a:not(.hobiui-button):focus-visible {
+  outline: 2px solid var(--hobiui-color-focus);
+  outline-offset: 2px;
+  border-radius: var(--hobiui-radius-xs);
+}
 .hobiui-docs-page pre { max-width: 100%; overflow-x: auto; }
 .hobiui-docs-page .docs-code-block { margin-top: 12px; }
 .hobiui-docs-page table { width: 100%; border-collapse: collapse; font-size: .8125rem; text-align: left; }

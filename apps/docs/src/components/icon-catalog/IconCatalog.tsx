@@ -1,242 +1,384 @@
-import { useEffect, useMemo, useRef, useState, type ComponentType } from "react";
-import { Button, useHobiLocale } from "@hobiui/react";
-import type { IconProps } from "@hobiui/icons";
+import { useEffect, useMemo, useRef, useState, type ComponentType, type SVGProps } from "react";
+import { useHobiLocale } from "@hobiui/react";
+import * as HobiIcons from "@hobiui/icons";
 import { docsStrings } from "../../config/i18n";
-import {
-  AccessibilityIcon,
-  AgricultureIcon,
-  ArrowLeftIcon,
-  ArrowRightIcon,
-  AshokaChakraIcon,
-  BoltIcon,
-  BoxIcon,
-  ButtonIcon,
-  CheckIcon,
-  CheckboxIcon,
-  ChevronDownIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  ChevronUpIcon,
-  CitizenServicesIcon,
-  CloseIcon,
-  CopyIcon,
-  DialogIcon,
-  DigitalPaymentIcon,
-  DocumentVerifiedIcon,
-  ErrorIcon,
-  FolderIcon,
-  GithubIcon,
-  GlobeIcon,
-  GridIcon,
-  HeritageIcon,
-  HomeIcon,
-  ImageIcon,
-  IndiaGateIcon,
-  InfoIcon,
-  InputIcon,
-  InstitutionIcon,
-  LanguageIndicIcon,
-  LayersIcon,
-  LoadingIcon,
-  LotusIcon,
-  MenuIcon,
-  MoonIcon,
-  NamasteIcon,
-  PackageIcon,
-  PaletteIcon,
-  RadioIcon,
-  RefreshIcon,
-  RupeeIcon,
-  SearchIcon,
-  SelectIcon,
-  SuccessIcon,
-  SunIcon,
-  SwitchIcon,
-  TableIcon,
-  TabsIcon,
-  TagsIcon,
-  TooltipIcon,
-  TypeIcon,
-  WarningIcon,
-} from "@hobiui/icons";
 import "./IconCatalog.css";
 
 type IconCategory = "Core UI" | "Navigation" | "Forms" | "Feedback" | "Institutional";
+type IconComponent = ComponentType<SVGProps<SVGSVGElement> & { size?: number | string }>;
 
-interface IconCatalogItem {
-  name: string;
+interface IconEntry {
+  exportName: string;
+  label: string;
   category: IconCategory;
-  description: string;
   keywords: string;
-  snippet: string;
-  Icon: ComponentType<IconProps>;
+  Component: IconComponent;
 }
 
-function iconItem(
-  name: string,
-  category: IconCategory,
-  description: string,
-  keywords: string,
-  Icon: ComponentType<IconProps>,
-): IconCatalogItem {
-  return {
-    name,
-    category,
-    description,
-    keywords,
-    snippet: `import { ${name} } from "@hobiui/icons";\n\n<${name} size={20} aria-hidden="true" />`,
-    Icon,
-  };
-}
+const CATEGORY_MAP: Record<string, IconCategory> = {
+  ArrowLeftIcon: "Navigation",
+  ArrowRightIcon: "Navigation",
+  BoltIcon: "Navigation",
+  ChevronDownIcon: "Navigation",
+  ChevronLeftIcon: "Navigation",
+  ChevronRightIcon: "Navigation",
+  ChevronUpIcon: "Navigation",
+  CloseIcon: "Navigation",
+  FolderIcon: "Navigation",
+  GridIcon: "Navigation",
+  HomeIcon: "Navigation",
+  MenuIcon: "Navigation",
+  PackageIcon: "Navigation",
+  RefreshIcon: "Navigation",
+  ButtonIcon: "Forms",
+  CheckboxIcon: "Forms",
+  InputIcon: "Forms",
+  RadioIcon: "Forms",
+  SelectIcon: "Forms",
+  SwitchIcon: "Forms",
+  ErrorIcon: "Feedback",
+  InfoIcon: "Feedback",
+  LoadingIcon: "Feedback",
+  SuccessIcon: "Feedback",
+  WarningIcon: "Feedback",
+  AgricultureIcon: "Institutional",
+  AshokaChakraIcon: "Institutional",
+  CitizenServicesIcon: "Institutional",
+  DigitalPaymentIcon: "Institutional",
+  DocumentVerifiedIcon: "Institutional",
+  HeritageIcon: "Institutional",
+  IndiaGateIcon: "Institutional",
+  InstitutionIcon: "Institutional",
+  LanguageIndicIcon: "Institutional",
+  LotusIcon: "Institutional",
+  NamasteIcon: "Institutional",
+  RupeeIcon: "Institutional",
+};
 
-const iconItems: IconCatalogItem[] = [
-  iconItem("SearchIcon", "Core UI", "Search", "find query", SearchIcon),
-  iconItem("CopyIcon", "Core UI", "Copy", "duplicate clipboard", CopyIcon),
-  iconItem("CheckIcon", "Core UI", "Check mark", "done selected", CheckIcon),
-  iconItem("BoxIcon", "Core UI", "Box", "package cube", BoxIcon),
-  iconItem("LayersIcon", "Core UI", "Layers", "stack tokens", LayersIcon),
-  iconItem("TagsIcon", "Core UI", "Tag", "label token", TagsIcon),
-  iconItem("SunIcon", "Core UI", "Sun", "light theme", SunIcon),
-  iconItem("MoonIcon", "Core UI", "Moon", "dark theme", MoonIcon),
-  iconItem("GithubIcon", "Core UI", "GitHub mark", "source repository", GithubIcon),
-  iconItem("DialogIcon", "Core UI", "Dialog", "message overlay", DialogIcon),
-  iconItem("TabsIcon", "Core UI", "Tabs", "sections panels", TabsIcon),
-  iconItem("TooltipIcon", "Core UI", "Tooltip", "help hint", TooltipIcon),
-  iconItem("TableIcon", "Core UI", "Table", "grid data", TableIcon),
-  iconItem("PaletteIcon", "Core UI", "Palette", "color theme", PaletteIcon),
-  iconItem("TypeIcon", "Core UI", "Type", "text typography", TypeIcon),
-  iconItem("ImageIcon", "Core UI", "Image", "media picture", ImageIcon),
-  iconItem("AccessibilityIcon", "Core UI", "Accessibility", "inclusive access", AccessibilityIcon),
-  iconItem("GlobeIcon", "Core UI", "Globe", "locale language", GlobeIcon),
-  iconItem("HomeIcon", "Navigation", "Home", "start landing", HomeIcon),
-  iconItem("PackageIcon", "Navigation", "Package", "install library", PackageIcon),
-  iconItem("BoltIcon", "Navigation", "Bolt", "quick start", BoltIcon),
-  iconItem("FolderIcon", "Navigation", "Folder", "project files", FolderIcon),
-  iconItem("RefreshIcon", "Navigation", "Refresh", "reload retry", RefreshIcon),
-  iconItem("GridIcon", "Navigation", "Grid", "layout overview", GridIcon),
-  iconItem("ArrowLeftIcon", "Navigation", "Arrow left", "back previous", ArrowLeftIcon),
-  iconItem("ArrowRightIcon", "Navigation", "Arrow right", "forward next", ArrowRightIcon),
-  iconItem("ChevronLeftIcon", "Navigation", "Chevron left", "collapse previous", ChevronLeftIcon),
-  iconItem("ChevronRightIcon", "Navigation", "Chevron right", "expand next", ChevronRightIcon),
-  iconItem("ChevronUpIcon", "Navigation", "Chevron up", "collapse upward", ChevronUpIcon),
-  iconItem("ChevronDownIcon", "Navigation", "Chevron down", "expand downward", ChevronDownIcon),
-  iconItem("MenuIcon", "Navigation", "Menu", "navigation panel", MenuIcon),
-  iconItem("CloseIcon", "Navigation", "Close", "dismiss exit", CloseIcon),
-  iconItem("ButtonIcon", "Forms", "Button", "action control", ButtonIcon),
-  iconItem("InputIcon", "Forms", "Input", "text field", InputIcon),
-  iconItem("SelectIcon", "Forms", "Select", "dropdown option", SelectIcon),
-  iconItem("CheckboxIcon", "Forms", "Checkbox", "checked choice", CheckboxIcon),
-  iconItem("RadioIcon", "Forms", "Radio", "single choice", RadioIcon),
-  iconItem("SwitchIcon", "Forms", "Switch", "toggle setting", SwitchIcon),
-  iconItem("SuccessIcon", "Feedback", "Success", "complete positive", SuccessIcon),
-  iconItem("WarningIcon", "Feedback", "Warning", "caution attention", WarningIcon),
-  iconItem("ErrorIcon", "Feedback", "Error", "failure invalid", ErrorIcon),
-  iconItem("InfoIcon", "Feedback", "Information", "details help", InfoIcon),
-  iconItem("LoadingIcon", "Feedback", "Loading", "progress refresh", LoadingIcon),
-  iconItem("RupeeIcon", "Institutional", "Indian Rupee", "currency inr money payment रुपया", RupeeIcon),
-  iconItem("LanguageIndicIcon", "Institutional", "Indic language", "hindi devanagari translate भाषा हिन्दी", LanguageIndicIcon),
-  iconItem("DigitalPaymentIcon", "Institutional", "Digital payment", "upi qr rupee scan भुगतान", DigitalPaymentIcon),
-  iconItem("AshokaChakraIcon", "Institutional", "Ashoka Chakra", "wheel civic india प्रतीक चक्र", AshokaChakraIcon),
-  iconItem("LotusIcon", "Institutional", "Lotus", "heritage culture flower कमल", LotusIcon),
-  iconItem("IndiaGateIcon", "Institutional", "India Gate", "monument delhi landmark इंडिया गेट", IndiaGateIcon),
-  iconItem("InstitutionIcon", "Institutional", "Institution", "civic governance building कार्यालय", InstitutionIcon),
-  iconItem("HeritageIcon", "Institutional", "Heritage pavilion", "tourism monument culture विरासत", HeritageIcon),
-  iconItem("CitizenServicesIcon", "Institutional", "Citizen services", "public portal help नागरिक सेवा", CitizenServicesIcon),
-  iconItem("AgricultureIcon", "Institutional", "Agriculture", "farming crop rural कृषि", AgricultureIcon),
-  iconItem("DocumentVerifiedIcon", "Institutional", "Verified document", "certificate record प्रमाणपत्र", DocumentVerifiedIcon),
-  iconItem("NamasteIcon", "Institutional", "Namaste", "greeting welcome respect नमस्ते", NamasteIcon),
+const KEYWORDS_MAP: Record<string, string> = {
+  RupeeIcon: "currency inr money payment रुपया",
+  LanguageIndicIcon: "hindi devanagari translate भाषा हिन्दी",
+  DigitalPaymentIcon: "upi qr rupee scan भुगतान",
+  AshokaChakraIcon: "wheel civic india प्रतीक चक्र",
+  LotusIcon: "heritage culture flower कमल",
+  IndiaGateIcon: "monument delhi landmark इंडिया गेट",
+  InstitutionIcon: "civic governance building कार्यालय",
+  HeritageIcon: "tourism monument culture विरासत",
+  CitizenServicesIcon: "public portal help नागरिक सेवा",
+  AgricultureIcon: "farming crop rural कृषि",
+  DocumentVerifiedIcon: "certificate record प्रमाणपत्र",
+  NamasteIcon: "greeting welcome respect नमस्ते",
+};
+
+const CATEGORIES: Array<"All" | IconCategory> = [
+  "All",
+  "Core UI",
+  "Navigation",
+  "Forms",
+  "Feedback",
+  "Institutional",
 ];
 
-const categories: IconCategory[] = ["Core UI", "Navigation", "Forms", "Feedback", "Institutional"];
+function toHumanLabel(exportName: string): string {
+  return exportName
+    .replace(/Icon$/, "")
+    .replace(/([a-z])([A-Z])/g, "$1 $2");
+}
 
-export default function IconCatalog() {
-  const { locale } = useHobiLocale();
-  const lang = locale.toLowerCase().startsWith("hi") ? "hi" : "en";
-  const t = docsStrings[lang].iconCatalog;
+export function IconCatalog({ locale }: { locale?: "en" | "hi" }) {
+  const { locale: contextLocale } = useHobiLocale();
+  const activeLang: "en" | "hi" = locale ?? (contextLocale.toLowerCase().startsWith("hi") ? "hi" : "en");
+  const isHi = activeLang === "hi";
+  const categoryLabels = docsStrings[activeLang].iconCatalog.categories;
+
   const [query, setQuery] = useState("");
-  const [copiedIcon, setCopiedIcon] = useState("");
-  const [copyFailed, setCopyFailed] = useState(false);
-  const copyTimeoutRef = useRef<number | undefined>(undefined);
+  const [activeCategory, setActiveCategory] = useState<"All" | IconCategory>("All");
+  const [previewSize, setPreviewSize] = useState<16 | 20 | 24>(20);
+  const [strokeWidth, setStrokeWidth] = useState<1.5 | 1.75 | 2>(1.75);
+  const [selectedName, setSelectedName] = useState<string>("SearchIcon");
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [liveStatus, setLiveStatus] = useState("");
+  const searchRef = useRef<HTMLInputElement>(null);
+  const inspectorGlyphRef = useRef<HTMLDivElement>(null);
+  const copyTimerRef = useRef<number | undefined>(undefined);
 
-  useEffect(() => () => window.clearTimeout(copyTimeoutRef.current), []);
+  const allIcons = useMemo<IconEntry[]>(() => {
+    return Object.entries(HobiIcons)
+      .filter(([name, value]) => name.endsWith("Icon") && typeof value === "function")
+      .map(([exportName, Component]) => ({
+        exportName,
+        label: toHumanLabel(exportName),
+        category: CATEGORY_MAP[exportName] ?? "Core UI",
+        keywords: KEYWORDS_MAP[exportName] ?? "",
+        Component: Component as IconComponent,
+      }));
+  }, []);
 
-  const groups = useMemo(() => {
-    const normalizedQuery = query.trim().toLocaleLowerCase();
-    const filtered = iconItems.filter((item) =>
-      `${item.name} ${item.category} ${item.description} ${item.keywords}`
-        .toLocaleLowerCase()
-        .includes(normalizedQuery),
-    );
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "/" && document.activeElement?.tagName !== "INPUT") {
+        e.preventDefault();
+        searchRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
-    return categories
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return allIcons.filter((icon) => {
+      const matchesCat = activeCategory === "All" || icon.category === activeCategory;
+      const matchesQuery =
+        !q ||
+        icon.exportName.toLowerCase().includes(q) ||
+        icon.label.toLowerCase().includes(q) ||
+        icon.category.toLowerCase().includes(q) ||
+        icon.keywords.toLowerCase().includes(q);
+      return matchesCat && matchesQuery;
+    });
+  }, [allIcons, activeCategory, query]);
+
+  const grouped = useMemo(() => {
+    const order: IconCategory[] = ["Core UI", "Navigation", "Forms", "Feedback", "Institutional"];
+    return order
       .map((category) => ({
         category,
-        icons: filtered.filter((item) => item.category === category),
+        items: filtered.filter((item) => item.category === category),
       }))
-      .filter((group) => group.icons.length > 0);
-  }, [query]);
+      .filter((group) => group.items.length > 0);
+  }, [filtered]);
 
-  const copySnippet = async (item: IconCatalogItem) => {
+  const selectedIcon =
+    allIcons.find((item) => item.exportName === selectedName) ?? filtered[0] ?? allIcons[0];
+
+  const triggerCopy = async (key: string, text: string, announcement: string) => {
+    window.clearTimeout(copyTimerRef.current);
     try {
-      await navigator.clipboard.writeText(item.snippet);
-      window.clearTimeout(copyTimeoutRef.current);
-      setCopiedIcon(item.name);
-      setCopyFailed(false);
-      copyTimeoutRef.current = window.setTimeout(() => {
-        setCopiedIcon((current) => current === item.name ? "" : current);
-        copyTimeoutRef.current = undefined;
-      }, 1800);
+      await navigator.clipboard.writeText(text);
+      setCopiedKey(key);
+      setLiveStatus(announcement);
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopiedKey((prev) => (prev === key ? null : prev));
+        setLiveStatus("");
+        copyTimerRef.current = undefined;
+      }, 1400);
     } catch {
-      setCopiedIcon("");
-      setCopyFailed(true);
+      setLiveStatus(docsStrings[activeLang].iconCatalog.copyFailed);
+    }
+  };
+
+  const handleCellClick = (icon: IconEntry) => {
+    setSelectedName(icon.exportName);
+    void triggerCopy(
+      `cell:${icon.exportName}`,
+      `<${icon.exportName} />`,
+      docsStrings[activeLang].iconCatalog.copiedStatus(icon.exportName),
+    );
+  };
+
+  const copySvgMarkup = () => {
+    const svg = inspectorGlyphRef.current?.querySelector("svg")?.outerHTML;
+    if (svg) {
+      void triggerCopy(
+        "inspector:svg",
+        svg,
+        isHi ? `${selectedIcon.exportName} SVG कॉपी हो गया।` : `Copied ${selectedIcon.exportName} SVG markup.`,
+      );
     }
   };
 
   return (
-    <div className="hobiui-icon-catalog">
-      <label className="hobiui-icon-catalog__search">
-        <SearchIcon aria-hidden="true" />
-        <input
-          type="search"
-          value={query}
-          onChange={(event) => setQuery(event.currentTarget.value)}
-          placeholder={t.searchPlaceholder}
-          aria-label={t.searchAriaLabel}
-        />
-        <span>{t.countLabel(groups.reduce((total, group) => total + group.icons.length, 0))}</span>
-      </label>
-
-      {groups.length > 0 ? groups.map(({ category, icons }) => (
-        <section className="hobiui-icon-catalog__group" key={category}>
-          <h3>{t.categories[category]}</h3>
-          <div className="hobiui-icon-catalog__grid">
-            {icons.map((item) => (
-              <div className="hobiui-icon-catalog__item" key={item.name}>
-                <span className="hobiui-icon-catalog__preview"><item.Icon aria-hidden="true" /></span>
-                <code>{item.name}</code>
-                <span className="hobiui-icon-catalog__description">{item.description}</span>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="hobiui-icon-catalog__copy"
+    <div className="hobi-icon-catalog">
+      {/* Sticky Filter & Optical Controls */}
+      <div className="hobi-icon-deck">
+        <div className="hobi-icon-deck__top">
+          <div className="hobi-icon-search">
+            <HobiIcons.SearchIcon size={16} className="hobi-icon-search__icon" />
+            <input
+              ref={searchRef}
+              type="search"
+              className="hobi-icon-search__input"
+              value={query}
+              onChange={(e) => setQuery(e.currentTarget.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Escape" && query) {
+                  e.preventDefault();
+                  setQuery("");
+                }
+              }}
+              placeholder={isHi ? "आइकन या श्रेणी खोजें..." : "Search icons by name or category..."}
+              aria-label={isHi ? "आइकन खोजें" : "Search icons"}
+            />
+            <span className="hobi-icon-search__meta">
+              <span>
+                {filtered.length}/{allIcons.length}
+              </span>
+              {query && (
+                <button
                   type="button"
-                  aria-label={t.copyAriaLabel(item.name, copiedIcon === item.name)}
-                  title={t.copyTitle}
-                  onClick={() => void copySnippet(item)}
+                  className="hobi-icon-search__clear"
+                  onClick={() => setQuery("")}
+                  aria-label={isHi ? "खोज साफ़ करें" : "Clear search"}
                 >
-                  {copiedIcon === item.name ? <CheckIcon /> : <CopyIcon />}
-                </Button>
-              </div>
+                  ESC
+                </button>
+              )}
+            </span>
+          </div>
+        </div>
+
+        <div className="hobi-icon-deck__bottom">
+          <div className="hobi-icon-tabs" role="group" aria-label={isHi ? "आइकन श्रेणियां" : "Icon categories"}>
+            {CATEGORIES.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                className="hobi-icon-tab"
+                aria-pressed={activeCategory === cat}
+                onClick={() => setActiveCategory(cat)}
+              >
+                {cat === "All" ? (isHi ? "सभी" : "All") : categoryLabels[cat]}
+              </button>
             ))}
           </div>
-        </section>
-      )) : (
-        <p className="hobiui-icon-catalog__empty">{t.emptyMessage(query)}</p>
+
+          <div className="hobi-icon-controls">
+            <div className="hobi-icon-segmented" role="group" aria-label={isHi ? "आइकन आकार" : "Preview size"}>
+              {([16, 20, 24] as const).map((sz) => (
+                <button
+                  key={sz}
+                  type="button"
+                  aria-pressed={previewSize === sz}
+                  onClick={() => setPreviewSize(sz)}
+                >
+                  {sz}px
+                </button>
+              ))}
+            </div>
+
+            <div className="hobi-icon-segmented" role="group" aria-label={isHi ? "स्ट्रोक मोटाई" : "Stroke width"}>
+              {([1.5, 1.75, 2] as const).map((sw) => (
+                <button
+                  key={sw}
+                  type="button"
+                  aria-pressed={strokeWidth === sw}
+                  onClick={() => setStrokeWidth(sw)}
+                >
+                  {sw}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Active Specimen Bar */}
+      {selectedIcon && (
+        <div className="hobi-icon-inspector">
+          <div className="hobi-icon-inspector__preview">
+            <div className="hobi-icon-inspector__box" ref={inspectorGlyphRef}>
+              <selectedIcon.Component size={24} strokeWidth={strokeWidth} />
+            </div>
+            <div>
+              <div className="hobi-icon-inspector__title">{selectedIcon.exportName}</div>
+              <div className="hobi-icon-inspector__sub">
+                {categoryLabels[selectedIcon.category]} · 24×24 viewBox · stroke {strokeWidth}
+              </div>
+            </div>
+          </div>
+
+          <div className="hobi-icon-inspector__actions">
+            <button
+              type="button"
+              className="hobi-icon-copy-btn"
+              data-copied={copiedKey === "inspector:jsx" ? "true" : undefined}
+              onClick={() =>
+                void triggerCopy(
+                  "inspector:jsx",
+                  `<${selectedIcon.exportName} />`,
+                  isHi ? `${selectedIcon.exportName} JSX कॉपी हो गया।` : `Copied <${selectedIcon.exportName} />.`,
+                )
+              }
+            >
+              {copiedKey === "inspector:jsx" ? (isHi ? "JSX कॉपी हुआ" : "Copied JSX") : `<${selectedIcon.exportName} />`}
+            </button>
+            <button
+              type="button"
+              className="hobi-icon-copy-btn"
+              data-copied={copiedKey === "inspector:import" ? "true" : undefined}
+              onClick={() =>
+                void triggerCopy(
+                  "inspector:import",
+                  `import { ${selectedIcon.exportName} } from "@hobiui/icons";`,
+                  isHi ? `${selectedIcon.exportName} इम्पोर्ट कॉपी हो गया।` : `Copied ${selectedIcon.exportName} import.`,
+                )
+              }
+            >
+              {copiedKey === "inspector:import" ? (isHi ? "इम्पोर्ट कॉपी हुआ" : "Copied Import") : (isHi ? "इम्पोर्ट कॉपी" : "Copy Import")}
+            </button>
+            <button
+              type="button"
+              className="hobi-icon-copy-btn"
+              data-copied={copiedKey === "inspector:svg" ? "true" : undefined}
+              onClick={copySvgMarkup}
+            >
+              {copiedKey === "inspector:svg" ? (isHi ? "SVG कॉपी हुआ" : "Copied SVG") : (isHi ? "SVG कॉपी" : "Copy SVG")}
+            </button>
+          </div>
+        </div>
       )}
 
-      <span className="hobiui-icon-catalog__status" role="status" aria-live="polite">
-        {copyFailed ? t.copyFailed : copiedIcon ? t.copiedStatus(copiedIcon) : ""}
+      {/* Shared-Hairline Grids */}
+      {grouped.length === 0 ? (
+        <div className="hobi-icon-empty">
+          {docsStrings[activeLang].iconCatalog.emptyMessage(query)}
+        </div>
+      ) : (
+        grouped.map(({ category, items }) => (
+          <section key={category} className="hobi-icon-group">
+            <header className="hobi-icon-group__header">
+              <h3 className="hobi-icon-group__title">{categoryLabels[category]}</h3>
+              <span className="hobi-icon-group__count">{items.length}</span>
+            </header>
+
+            <div className="hobi-icon-grid">
+              {items.map((icon) => {
+                const isCopied = copiedKey === `cell:${icon.exportName}`;
+                const isSelected = selectedIcon?.exportName === icon.exportName;
+                return (
+                  <button
+                    key={icon.exportName}
+                    type="button"
+                    className="hobi-icon-cell"
+                    data-selected={isSelected ? "true" : undefined}
+                    data-copied={isCopied ? "true" : undefined}
+                    onClick={() => handleCellClick(icon)}
+                    title={`${icon.exportName} — Click to copy JSX`}
+                  >
+                    <span className="hobi-icon-cell__badge" aria-hidden="true">
+                      {isCopied ? (isHi ? "कॉपी हुआ" : "Copied") : (isHi ? "कॉपी" : "Copy")}
+                    </span>
+                    <span className="hobi-icon-cell__glyph">
+                      <icon.Component size={previewSize} strokeWidth={strokeWidth} aria-hidden="true" />
+                    </span>
+                    <span className="hobi-icon-cell__label">{icon.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+        ))
+      )}
+
+      <span className="hobi-icon-catalog__live" role="status" aria-live="polite">
+        {liveStatus}
       </span>
     </div>
   );
 }
+
+export default IconCatalog;
