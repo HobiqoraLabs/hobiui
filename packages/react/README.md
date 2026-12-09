@@ -23,7 +23,7 @@ The token stylesheet provides the semantic CSS variables used by the component s
 
 ```css
 :root {
-  --hobiui-color-brand: #3157c8;
+  --hobiui-color-accent: #e5481f;
 }
 ```
 

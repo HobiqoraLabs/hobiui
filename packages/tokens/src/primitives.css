@@ -3,6 +3,7 @@
 
   /* Warm Bone / Stone (Light Neutrals) */
   --hobiui-white: #ffffff;
+  --hobiui-black: #000000;
   --hobiui-bone-25: #faf9f5;
   --hobiui-bone-50: #f6f5f1;
   --hobiui-bone-100: #eceae3;
@@ -12,6 +13,7 @@
   --hobiui-bone-500: #8a8880;
   --hobiui-bone-600: #6a6860;
   --hobiui-bone-700: #5c5b56;
+  --hobiui-bone-850: #2a2a27;
   --hobiui-bone-900: #181816;
   --hobiui-bone-950: #111110;
 
@@ -35,6 +37,7 @@
   --hobiui-vermilion-200: #f4b7a5;
   --hobiui-vermilion-400: #ee5b33;
   --hobiui-vermilion-500: #e5481f;
+  --hobiui-vermilion-550: #d43e17;
   --hobiui-vermilion-600: #c53a14;
   --hobiui-vermilion-700: #9a2b0e;
   --hobiui-vermilion-950: #2a120b;
@@ -145,6 +148,9 @@
   --hobiui-bevel-edge-dark: rgb(0 0 0 / 55%);
   --hobiui-bevel-well-light: rgb(17 17 16 / 10%);
   --hobiui-bevel-well-dark: rgb(0 0 0 / 60%);
+  --hobiui-pixel-dot-light: rgb(17 17 16 / 16%);
+  --hobiui-pixel-dot-dark: rgb(244 243 238 / 18%);
+  --hobiui-panel-drop-dark: rgb(0 0 0 / 55%);
 
   --hobiui-motion-fast: 110ms cubic-bezier(0.2, 0, 0, 1);
   --hobiui-motion-panel: 180ms cubic-bezier(0.2, 0, 0, 1);

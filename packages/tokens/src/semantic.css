@@ -26,14 +26,14 @@
 
   /* Primary Action (Obsidian Ink Monochrome Keycap) */
   --hobiui-color-brand: light-dark(var(--hobiui-bone-900), var(--hobiui-graphite-50));
-  --hobiui-color-brand-hover: light-dark(#2a2a27, var(--hobiui-white));
+  --hobiui-color-brand-hover: light-dark(var(--hobiui-bone-850), var(--hobiui-white));
   --hobiui-color-brand-active: light-dark(var(--hobiui-bone-950), var(--hobiui-graphite-100));
   --hobiui-color-on-brand: light-dark(var(--hobiui-bone-25), var(--hobiui-bone-950));
-  --hobiui-color-brand-edge: light-dark(#000000, var(--hobiui-graphite-500));
+  --hobiui-color-brand-edge: light-dark(var(--hobiui-black), var(--hobiui-graphite-500));
 
   /* High-Signal Accent (International Vermilion) */
   --hobiui-color-accent: var(--hobiui-vermilion-500);
-  --hobiui-color-accent-hover: light-dark(#d43e17, var(--hobiui-vermilion-400));
+  --hobiui-color-accent-hover: light-dark(var(--hobiui-vermilion-550), var(--hobiui-vermilion-400));
   --hobiui-color-accent-edge: var(--hobiui-vermilion-700);
   --hobiui-color-on-accent: var(--hobiui-bone-950);
   --hobiui-color-accent-text: light-dark(var(--hobiui-vermilion-600), var(--hobiui-vermilion-500));
@@ -48,7 +48,7 @@
   --hobiui-color-led-success: var(--hobiui-emerald-500);
   --hobiui-color-led-signal: var(--hobiui-vermilion-500);
   --hobiui-color-led-danger: light-dark(var(--hobiui-crimson-600), var(--hobiui-crimson-400));
-  --hobiui-color-pixel-dot: light-dark(rgb(17 17 16 / 16%), rgb(244 243 238 / 18%));
+  --hobiui-color-pixel-dot: light-dark(var(--hobiui-pixel-dot-light), var(--hobiui-pixel-dot-dark));
 
   --hobiui-color-info: light-dark(var(--hobiui-slate-700), var(--hobiui-slate-400));
   --hobiui-color-info-subtle: light-dark(var(--hobiui-slate-50), var(--hobiui-slate-950));
@@ -73,7 +73,7 @@
   --hobiui-shadow-control-hover: 0 2px 0 var(--hobiui-shadow-bevel-edge), inset 0 1px 0 var(--hobiui-shadow-bevel-highlight);
   --hobiui-shadow-control-solid: 0 2px 0 var(--hobiui-color-brand-edge), inset 0 1px 0 var(--hobiui-shadow-bevel-highlight);
   --hobiui-shadow-control-pressed: 0 1px 0 var(--hobiui-shadow-bevel-edge), inset 0 1px 2px var(--hobiui-shadow-bevel-well);
-  --hobiui-shadow-panel: 0 0 0 1px var(--hobiui-color-border-strong), 0 8px 20px -4px light-dark(rgb(17 17 16 / 10%), rgb(0 0 0 / 55%));
+  --hobiui-shadow-panel: 0 0 0 1px var(--hobiui-color-border-strong), 0 8px 20px -4px light-dark(var(--hobiui-bevel-well-light), var(--hobiui-panel-drop-dark));
   --hobiui-shadow-surface: var(--hobiui-shadow-panel);
 
   /* Typography & Density Defaults */

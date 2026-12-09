@@ -376,6 +376,7 @@
 .hobiui-workspace { min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain; scroll-behavior: smooth; background: var(--hobiui-color-surface-canvas); }
 .hobiui-page-outline { border-left: 1px solid var(--hobiui-color-border-subtle); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--hobiui-color-border-control) transparent; }
 .hobiui-page-outline__heading { position: relative; z-index: 1; margin: 26px var(--hobiui-space-4); color: var(--hobiui-color-text-secondary); font-size: var(--hobiui-font-size-xs); font-weight: 700; line-height: 1.25; letter-spacing: .09em; text-transform: uppercase; }
+:where(:lang(hi), :lang(mr), :lang(ne), :lang(sa)) .hobiui-page-outline__heading { letter-spacing: 0em; text-transform: none; }
 :lang(hi) .hobiui-page-outline__heading { letter-spacing: 0em; text-transform: none; }
 .hobiui-page-outline .docs-outline { position: relative; z-index: 1; display: grid; margin: 0 16px 24px 32px; padding-left: 12px; border-left: 1px solid var(--hobiui-color-border-subtle); }
 .docs-outline a { position: relative; display: block; padding: 6px 0; color: var(--hobiui-color-text-muted); font-size: .8125rem; line-height: 1.35; text-decoration: none; }
@@ -427,7 +428,7 @@
     color: var(--hobiui-color-text-primary);
     box-shadow: var(--hobiui-shadow-panel);
   }
-  .hobiui-mobile-drawer::backdrop { background: rgb(9 26 54 / 28%); }
+  .hobiui-mobile-drawer::backdrop { background: rgb(14 14 13 / 58%); }
   .hobiui-mobile-outline { inset-inline-start: auto; inset-inline-end: 0; }
   .hobiui-mobile-outline .hobiui-page-outline__heading { margin: 26px 54px 20px var(--hobiui-space-4); }
   .hobiui-mobile-outline .docs-outline { position: relative; z-index: 1; display: grid; margin: 0 16px 24px 32px; padding-left: 12px; border-left: 1px solid var(--hobiui-color-border-subtle); }
@@ -511,7 +512,7 @@
     color: var(--hobiui-color-text-primary);
     box-shadow: var(--hobiui-shadow-panel);
   }
-  .hobiui-mobile-drawer::backdrop { background: rgb(9 26 54 / 28%); }
+  .hobiui-mobile-drawer::backdrop { background: rgb(14 14 13 / 58%); }
   .hobiui-mobile-navigation { inset-inline-start: 0; }
   .hobiui-mobile-outline { inset-inline-start: auto; inset-inline-end: 0; width: min(82dvw, 300px); }
   .hobiui-mobile-navigation__art { position: absolute; inset: 0; pointer-events: none; }
