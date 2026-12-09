@@ -12,30 +12,47 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 36px;
-  min-height: 36px;
-  padding: var(--hobiui-space-1) var(--hobiui-space-3);
+  min-width: var(--hobiui-control-height-sm, 30px);
+  min-height: var(--hobiui-control-height-sm, 30px);
+  padding: 4px var(--hobiui-space-3);
   border: 1px solid var(--hobiui-color-border-control);
   border-radius: var(--hobiui-radius-control);
-  background: var(--hobiui-color-surface-canvas);
+  background: var(--hobiui-color-surface-control);
   color: var(--hobiui-color-text-primary);
-  font: inherit;
-  font-size: var(--hobiui-font-size-sm);
-  font-weight: 600;
+  box-shadow: var(--hobiui-shadow-control);
+  font-family: var(--hobiui-font-body);
+  font-size: calc(var(--hobiui-font-size-sm) * var(--hobiui-indic-optical-scale, 1));
+  font-weight: 550;
   line-height: var(--hobiui-line-height-ui, 1.35);
   cursor: pointer;
-  transition: background-color var(--hobiui-motion-fast), border-color var(--hobiui-motion-fast), color var(--hobiui-motion-fast);
+  transition:
+    transform var(--hobiui-motion-fast),
+    background-color var(--hobiui-motion-fast),
+    border-color var(--hobiui-motion-fast),
+    color var(--hobiui-motion-fast);
+}
+
+.hobiui-pagination__button--page {
+  padding-inline: var(--hobiui-space-2);
+  font-family: var(--hobiui-font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .hobiui-pagination__button:hover:not(:disabled) {
-  background: var(--hobiui-color-surface-subtle);
-  border-color: var(--hobiui-color-border-strong, var(--hobiui-color-border-control));
+  background: var(--hobiui-color-surface-recessed);
+  border-color: var(--hobiui-color-border-strong);
+}
+
+.hobiui-pagination__button:active:not(:disabled) {
+  transform: translateY(var(--hobiui-motion-translate, 1px));
+  box-shadow: var(--hobiui-shadow-control-pressed);
 }
 
 .hobiui-pagination__button[aria-current="page"] {
-  border-color: var(--hobiui-color-brand);
+  border-color: var(--hobiui-color-brand-edge);
   background: var(--hobiui-color-brand);
   color: var(--hobiui-color-on-brand);
+  box-shadow: var(--hobiui-shadow-control-solid);
 }
 
 .hobiui-pagination__button:focus-visible {
@@ -45,15 +62,17 @@
 
 .hobiui-pagination__button:disabled {
   cursor: not-allowed;
-  opacity: 0.52;
+  opacity: 0.48;
+  box-shadow: none;
 }
 
 .hobiui-pagination__ellipsis {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 28px;
-  min-height: 36px;
+  min-width: 24px;
+  min-height: var(--hobiui-control-height-sm, 30px);
   color: var(--hobiui-color-text-muted);
+  font-family: var(--hobiui-font-mono);
   font-size: var(--hobiui-font-size-sm);
 }

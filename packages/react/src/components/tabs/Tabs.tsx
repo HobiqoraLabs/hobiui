@@ -19,7 +19,7 @@ export interface TabsProps {
   className?: string;
 }
 
-/** Accessible tabs with automatic arrow-key activation and controlled or uncontrolled state. */
+/** Accessible architectural tabs with sharp hardware indicator, arrow navigation, and scrollable overflow. */
 export function Tabs({
   items,
   value,
@@ -37,38 +37,57 @@ export function Tabs({
   const firstEnabled = enabledItems[0]?.value ?? "";
   const [internalValue, setInternalValue] = useState(defaultValue ?? firstEnabled);
   const selectedValue = value ?? internalValue;
-  const selectedItem = items.find((item) => item.value === selectedValue && !item.disabled)
-    ?? enabledItems[0];
+  const selectedItem =
+    items.find((item) => item.value === selectedValue && !item.disabled) ?? enabledItems[0];
 
-  const selectValue = (nextValue: string) => {
+  const selectValue = (nextValue: string, index?: number) => {
     if (value === undefined) setInternalValue(nextValue);
     onValueChange?.(nextValue);
+    if (index !== undefined) {
+      tabRefs.current[index]?.scrollIntoView?.({
+        block: "nearest",
+        inline: "nearest",
+      });
+    }
   };
 
   const onTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, item: TabItem) => {
     const currentIndex = enabledItems.findIndex((candidate) => candidate.value === item.value);
     let nextIndex = currentIndex;
 
-    if (orientation === "horizontal" && event.key === "ArrowRight") nextIndex = (currentIndex + 1) % enabledItems.length;
-    else if (orientation === "horizontal" && event.key === "ArrowLeft") nextIndex = (currentIndex - 1 + enabledItems.length) % enabledItems.length;
-    else if (orientation === "vertical" && event.key === "ArrowDown") nextIndex = (currentIndex + 1) % enabledItems.length;
-    else if (orientation === "vertical" && event.key === "ArrowUp") nextIndex = (currentIndex - 1 + enabledItems.length) % enabledItems.length;
-    else if (event.key === "Home") nextIndex = 0;
-    else if (event.key === "End") nextIndex = enabledItems.length - 1;
-    else return;
+    if (orientation === "horizontal" && event.key === "ArrowRight") {
+      nextIndex = (currentIndex + 1) % enabledItems.length;
+    } else if (orientation === "horizontal" && event.key === "ArrowLeft") {
+      nextIndex = (currentIndex - 1 + enabledItems.length) % enabledItems.length;
+    } else if (orientation === "vertical" && event.key === "ArrowDown") {
+      nextIndex = (currentIndex + 1) % enabledItems.length;
+    } else if (orientation === "vertical" && event.key === "ArrowUp") {
+      nextIndex = (currentIndex - 1 + enabledItems.length) % enabledItems.length;
+    } else if (event.key === "Home") {
+      nextIndex = 0;
+    } else if (event.key === "End") {
+      nextIndex = enabledItems.length - 1;
+    } else {
+      return;
+    }
 
     event.preventDefault();
     const nextItem = enabledItems[nextIndex];
     const nextItemIndex = items.findIndex((candidate) => candidate.value === nextItem.value);
     tabRefs.current[nextItemIndex]?.focus();
-    selectValue(nextItem.value);
+    selectValue(nextItem.value, nextItemIndex);
   };
 
   if (!selectedItem) return null;
 
   return (
     <div className={`hobiui-tabs hobiui-tabs--${orientation} ${className}`.trim()}>
-      <div className="hobiui-tabs__list" role="tablist" aria-label={resolvedAriaLabel} aria-orientation={orientation}>
+      <div
+        className="hobiui-tabs__list"
+        role="tablist"
+        aria-label={resolvedAriaLabel}
+        aria-orientation={orientation}
+      >
         {items.map((item, index) => {
           const isSelected = item.value === selectedItem.value;
           const tabId = `${baseId}-tab-${index}`;
@@ -76,7 +95,9 @@ export function Tabs({
 
           return (
             <button
-              ref={(node) => { tabRefs.current[index] = node; }}
+              ref={(node) => {
+                tabRefs.current[index] = node;
+              }}
               className="hobiui-tabs__tab"
               id={tabId}
               key={item.value}
@@ -86,7 +107,7 @@ export function Tabs({
               aria-controls={panelId}
               tabIndex={isSelected ? 0 : -1}
               disabled={item.disabled}
-              onClick={() => selectValue(item.value)}
+              onClick={() => selectValue(item.value, index)}
               onKeyDown={(event) => onTabKeyDown(event, item)}
             >
               {item.label}
@@ -101,7 +122,7 @@ export function Tabs({
           key={item.value}
           role="tabpanel"
           aria-labelledby={`${baseId}-tab-${index}`}
-          tabIndex={0}
+          tabIndex={item.value === selectedItem.value ? 0 : undefined}
           hidden={item.value !== selectedItem.value}
         >
           {item.content}

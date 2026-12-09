@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import {
   Accordion,
+  Card,
   FileUpload,
   FormField,
   HobiProvider,
@@ -11,6 +12,7 @@ import {
   SideNav,
   Skeleton,
   Spinner,
+  Steps,
   SummaryList,
   Textarea,
   ToastRegion,
@@ -114,6 +116,31 @@ describe("Content, navigation, and feedback components", () => {
 
     await user.click(screen.getByRole("button", { name: "बदलें" }));
     expect(onAction).toHaveBeenCalledTimes(1);
+  });
+
+  it("renders Card hairline variant and Steps numeric counters under compact density", () => {
+    render(
+      <HobiProvider locale="hi-IN" density="compact" radius="architectural">
+        <Card variant="hairline" title="आवेदन सारांश" description="समीक्षा करें">
+          <SummaryList
+            rows={[{ label: "राशि", value: "₹1,45,000.00", mono: true }]}
+          />
+        </Card>
+        <Steps
+          currentStep={1}
+          steps={[
+            { title: "विवरण" },
+            { title: "दस्तावेज़" },
+            { title: "पुष्टि" },
+          ]}
+        />
+      </HobiProvider>,
+    );
+
+    expect(screen.getByText("आवेदन सारांश").closest("section")).toHaveClass("hobiui-card--hairline");
+    expect(screen.getByText("₹1,45,000.00")).toHaveClass("hobiui-summary-list__value--mono");
+    expect(screen.getByText("02")).toBeInTheDocument();
+    expect(screen.getByText("03")).toBeInTheDocument();
   });
 
   it("renders SideNav and Link with active and external attributes", () => {

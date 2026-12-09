@@ -160,7 +160,7 @@
       "name": "card",
       "title": "Card",
       "category": "display",
-      "description": "Institutional content container with optional media, header, and footer bands.",
+      "description": "Editorial structural container with hairline, subtle, and elevated variants.",
       "dependencies": ["react", "@hobiui/tokens"],
       "files": [
         "packages/react/src/components/card/Card.tsx",
@@ -182,7 +182,7 @@
       "name": "data-table",
       "title": "DataTable",
       "category": "data",
-      "description": "Semantic data table with locale-aware sorting and localized empty state.",
+      "description": "High-density architectural data table with sticky headers, tabular numerals, filter toolbar, keyboard row focus, and locale-aware sorting.",
       "dependencies": ["react", "@hobiui/tokens"],
       "files": [
         "packages/react/src/components/data-table/DataTable.tsx",

@@ -10,13 +10,13 @@ export interface AccordionItem {
 
 export interface AccordionProps {
   items: AccordionItem[];
-  /** Allow only one item open at a time using native <details name>. */
+  /** Allow only one item open at a time using native `<details name>`. */
   exclusive?: boolean;
   "aria-label"?: string;
   className?: string;
 }
 
-/** Disclosure accordion built on native <details> and <summary> elements. */
+/** De-carded hairline disclosure accordion built on native `<details>` and `<summary>`. */
 export function Accordion({
   items,
   exclusive = false,
@@ -42,9 +42,9 @@ export function Accordion({
               height={16}
               fill="none"
               stroke="currentColor"
-              strokeWidth={2}
-              strokeLinecap="round"
-              strokeLinejoin="round"
+              strokeWidth={1.75}
+              strokeLinecap="square"
+              strokeLinejoin="miter"
               className="hobiui-accordion__chevron"
               aria-hidden="true"
             >

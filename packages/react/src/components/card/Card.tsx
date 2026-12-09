@@ -1,7 +1,7 @@
 import type { HTMLAttributes, ReactNode } from "react";
 import "./card.css";
 
-export type CardVariant = "default" | "subtle" | "elevated";
+export type CardVariant = "default" | "subtle" | "elevated" | "hairline";
 
 export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
   variant?: CardVariant;
@@ -14,7 +14,7 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
   children?: ReactNode;
 }
 
-/** Institutional content container with optional media, header, and footer bands. */
+/** Editorial structural container with hairline borders and optional media/header/footer bands. */
 export function Card({
   variant = "default",
   interactive = false,
@@ -32,7 +32,9 @@ export function Card({
     variant !== "default" ? `hobiui-card--${variant}` : "",
     interactive ? "hobiui-card--interactive" : "",
     className,
-  ].filter(Boolean).join(" ");
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <section {...props} className={classes}>

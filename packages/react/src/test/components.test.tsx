@@ -308,6 +308,46 @@ describe("DataTable", () => {
     render(<DataTable caption="Empty list" columns={[]} data={[]} emptyMessage="Nothing here yet" />);
     expect(screen.getByRole("table", { name: "Empty list" })).toHaveTextContent("Nothing here yet");
   });
+
+  it("supports searchable filtering, numeric columns, loading state, and keyboard row activation", async () => {
+    const user = userEvent.setup();
+    const onRowClick = vi.fn();
+    type GrantRow = { id: string; district: string; amount: string };
+    const columns = [
+      { id: "id", header: "ID", numeric: true, cell: (r: GrantRow) => r.id },
+      { id: "district", header: "District", rowHeader: true, sortValue: (r: GrantRow) => r.district, cell: (r: GrantRow) => r.district },
+      { id: "amount", header: "Grant", numeric: true, cell: (r: GrantRow) => r.amount },
+    ];
+    const data: GrantRow[] = [
+      { id: "01", district: "Varanasi", amount: "₹1,45,000.00" },
+      { id: "02", district: "Lucknow", amount: "₹2,10,000.00" },
+    ];
+
+    const { rerender } = render(
+      <DataTable<GrantRow>
+        caption="District Grants"
+        columns={columns}
+        data={data}
+        searchable
+        onRowClick={onRowClick}
+      />,
+    );
+
+    const search = screen.getByRole("searchbox", { name: "Filter rows..." });
+    await user.type(search, "Varanasi");
+    expect(screen.getByText("1/2")).toBeInTheDocument();
+    expect(screen.queryByText("Lucknow")).not.toBeInTheDocument();
+
+    const row = screen.getByRole("rowheader", { name: "Varanasi" }).closest("tr")!;
+    expect(row).toHaveAttribute("tabindex", "0");
+    row.focus();
+    await user.keyboard("{Enter}");
+    expect(onRowClick).toHaveBeenCalledWith(data[0], 0);
+
+    rerender(<DataTable<GrantRow> caption="District Grants" columns={columns} data={data} loading />);
+    expect(screen.getByRole("table", { name: "District Grants" })).toHaveAttribute("aria-busy", "true");
+    expect(screen.getByText("Loading table data...")).toBeInTheDocument();
+  });
 });
 
 describe("Dialog and Tooltip", () => {
