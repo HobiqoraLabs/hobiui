@@ -1,6 +1,6 @@
 import { ArrowLeftIcon, ArrowRightIcon } from "@hobiui/icons";
-import footerArtwork from "../../assets/chapter-footer.png";
-import darkFooterArtwork from "../../assets/chapter-footer.dark.png";
+import footerArtwork from "../../assets/chapter-footer.svg";
+import darkFooterArtwork from "../../assets/chapter-footer.dark.svg";
 import { docsStrings, type DocsLang } from "../../config/i18n";
 import "./ChapterNavigation.css";
 

@@ -18,7 +18,7 @@
       "name": "dot-grid-mark",
       "title": "DotGridMark",
       "category": "brand",
-      "description": "Signature 8x8 Hobiqora dot-matrix emblem with monochrome and civic accent tones.",
+      "description": "Signature 8x8 Hobiqora dot-matrix emblem with Obsidian Ink, Vermilion, and Emerald tones.",
       "dependencies": ["react", "@hobiui/tokens"],
       "files": [
         "packages/react/src/components/brand/DotGridMark.tsx",
@@ -359,7 +359,7 @@
       "name": "side-nav",
       "title": "SideNav",
       "category": "navigation",
-      "description": "Reusable vertical portal navigation with nested sub-links.",
+      "description": "Reusable vertical portal navigation with 1px hairline nesting and Vermilion active indicator.",
       "dependencies": ["react", "@hobiui/tokens"],
       "files": [
         "packages/react/src/components/side-nav/SideNav.tsx",

@@ -10,10 +10,10 @@ import {
   SunIcon,
 } from "@hobiui/icons";
 import { DotGridMark, HobiProvider, InteractivePixels } from "@hobiui/react";
-import leftRailArtwork from "../../assets/hobiui-left-rail.png";
-import leftRailArtworkDark from "../../assets/hobiui-left-rail.dark.png";
-import rightRailArtwork from "../../assets/hobiui-right-rail.png";
-import rightRailArtworkDark from "../../assets/hobiui-right-rail.dark.png";
+import leftRailArtwork from "../../assets/hobiui-left-rail.svg";
+import leftRailArtworkDark from "../../assets/hobiui-left-rail.dark.svg";
+import rightRailArtwork from "../../assets/hobiui-right-rail.svg";
+import rightRailArtworkDark from "../../assets/hobiui-right-rail.dark.svg";
 import { docsStrings, getInitialDocsLang, type DocsLang } from "../../config/i18n";
 import { getNavigationLabel, navigationSections } from "../../config/navigation";
 import ChapterNavigation from "./ChapterNavigation";

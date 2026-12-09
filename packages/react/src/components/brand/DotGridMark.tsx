@@ -6,8 +6,8 @@ export interface DotGridMarkProps extends Omit<SVGProps<SVGSVGElement>, "childre
   size?: number | string;
   /** Optional accessible label when the mark stands alone without adjacent text. */
   title?: string;
-  /** "mono" uses currentColor/brand; "civic" adds subtle saffron and green corner dots. */
-  tone?: "mono" | "civic";
+  /** "mono" uses currentColor/Obsidian Ink; "civic" / "signal" highlights corner LED dots with Vermilion and Emerald. */
+  tone?: "mono" | "civic" | "signal";
 }
 
 const GRID_CELLS = Array.from({ length: 64 }, (_, index) => {
@@ -36,7 +36,7 @@ export function DotGridMark({
       fill="currentColor"
       role={props.role ?? (isInformative ? "img" : undefined)}
       aria-label={accessibleName}
-      aria-hidden={props["aria-hidden"] ?? !isInformative}
+      aria-hidden={props["aria-hidden"] ?? (isInformative ? undefined : true)}
       focusable="false"
       className={`hobiui-dot-grid ${className}`.trim()}
       {...props}
@@ -44,9 +44,9 @@ export function DotGridMark({
       {title && <title>{title}</title>}
       {GRID_CELLS.map(({ index, column, row, isEdge }) => {
         let dotClass: string | undefined;
-        if (tone === "civic") {
-          if (row === 0 && column === 7) dotClass = "hobiui-dot-grid__dot--saffron";
-          else if (row === 7 && column === 7) dotClass = "hobiui-dot-grid__dot--green";
+        if (tone === "civic" || tone === "signal") {
+          if (row === 0 && column === 7) dotClass = "hobiui-dot-grid__dot--signal";
+          else if (row === 7 && column === 7 && tone === "civic") dotClass = "hobiui-dot-grid__dot--emerald";
         }
 
         return (
@@ -55,7 +55,7 @@ export function DotGridMark({
             cx={3 + column * 3.8}
             cy={3 + row * 3.8}
             r={isEdge ? 1.1 : 1.35}
-            opacity={dotClass ? 1 : (isEdge ? 0.72 : 1)}
+            opacity={dotClass ? 1 : isEdge ? 0.68 : 1}
             className={dotClass}
           />
         );
