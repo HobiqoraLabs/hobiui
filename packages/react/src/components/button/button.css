@@ -1,15 +1,27 @@
 .hobiui-button {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--hobiui-space-2);
+  gap: var(--hobiui-density-gap, var(--hobiui-space-2));
+  padding-block: var(--hobiui-density-pad-y, 6px);
   border: 1px solid transparent;
   border-radius: var(--hobiui-radius-control);
-  font: inherit;
-  font-weight: 600;
+  font-family: var(--hobiui-font-body);
+  font-size: calc(var(--hobiui-font-size-md) * var(--hobiui-indic-optical-scale, 1));
+  font-weight: 550;
   line-height: var(--hobiui-line-height-ui, 1.35);
+  text-decoration: none;
   cursor: pointer;
-  transition: background-color var(--hobiui-motion-fast), border-color var(--hobiui-motion-fast), color var(--hobiui-motion-fast), box-shadow var(--hobiui-motion-fast);
+  user-select: none;
+  /* Keep overflow visible so Devanagari shirorekha and upper/lower matras never clip. */
+  overflow: visible;
+  transition:
+    transform var(--hobiui-motion-fast),
+    background-color var(--hobiui-motion-fast),
+    border-color var(--hobiui-motion-fast),
+    color var(--hobiui-motion-fast),
+    box-shadow var(--hobiui-motion-fast);
 }
 
 .hobiui-button:focus-visible {
@@ -19,31 +31,411 @@
 
 .hobiui-button:disabled {
   cursor: not-allowed;
-  opacity: 0.56;
+  opacity: 0.48;
+  box-shadow: none;
 }
 
-.hobiui-button--sm { min-height: 32px; padding-inline: var(--hobiui-space-3); font-size: var(--hobiui-font-size-sm); }
-.hobiui-button--md { min-height: 40px; padding-inline: var(--hobiui-space-4); font-size: var(--hobiui-font-size-md); }
-.hobiui-button--lg { min-height: 48px; padding-inline: var(--hobiui-space-5); font-size: var(--hobiui-font-size-md); }
+.hobiui-button[data-status="loading"] {
+  cursor: wait;
+}
 
+.hobiui-button:active:not(:disabled):not([data-status="loading"]),
+.hobiui-button[data-holding="true"]:not(:disabled) {
+  transform: translateY(var(--hobiui-motion-translate, 1px));
+  box-shadow: var(--hobiui-shadow-control-pressed);
+}
+
+/* Sizes: flexible min-height only so multi-line or Devanagari labels expand safely */
+.hobiui-button--sm {
+  min-height: var(--hobiui-control-height-sm, 30px);
+  padding-inline: var(--hobiui-space-3);
+  font-size: calc(var(--hobiui-font-size-sm) * var(--hobiui-indic-optical-scale, 1));
+}
+
+.hobiui-button--md {
+  min-height: var(--hobiui-control-height-md, 38px);
+  padding-inline: var(--hobiui-density-pad-x, var(--hobiui-space-4));
+  font-size: calc(var(--hobiui-font-size-md) * var(--hobiui-indic-optical-scale, 1));
+}
+
+.hobiui-button--lg {
+  min-height: var(--hobiui-control-height-lg, 44px);
+  padding-inline: var(--hobiui-space-5);
+  font-size: calc(var(--hobiui-font-size-md) * var(--hobiui-indic-optical-scale, 1));
+}
+
+/* 5 Core Variants + Destructive + Outline alias */
 .hobiui-button--solid {
+  border-color: var(--hobiui-color-brand-edge);
   background: var(--hobiui-color-brand);
   color: var(--hobiui-color-on-brand);
+  box-shadow: var(--hobiui-shadow-control-solid);
 }
-.hobiui-button--solid:hover:not(:disabled) { background: var(--hobiui-color-brand-hover); }
-.hobiui-button--solid[data-active="true"] { background: var(--hobiui-color-brand-active); }
+.hobiui-button--solid:hover:not(:disabled) {
+  background: var(--hobiui-color-brand-hover);
+}
+.hobiui-button--solid[data-active="true"] {
+  background: var(--hobiui-color-brand-active);
+  box-shadow: var(--hobiui-shadow-control-pressed);
+}
 
-.hobiui-button--outline {
+.hobiui-button--signal {
+  border-color: var(--hobiui-color-accent-edge);
+  background: var(--hobiui-color-accent);
+  color: var(--hobiui-color-on-accent);
+  box-shadow: 0 2px 0 var(--hobiui-color-accent-edge), inset 0 1px 0 rgb(255 255 255 / 24%);
+}
+.hobiui-button--signal:hover:not(:disabled) {
+  background: var(--hobiui-color-accent-hover);
+}
+.hobiui-button--signal[data-active="true"] {
+  box-shadow: 0 1px 0 var(--hobiui-color-accent-edge), inset 0 1px 2px rgb(0 0 0 / 28%);
+}
+
+.hobiui-button--tactile {
   border-color: var(--hobiui-color-border-control);
-  background: var(--hobiui-color-surface-canvas);
+  background: var(--hobiui-color-surface-control);
+  color: var(--hobiui-color-text-primary);
+  box-shadow: var(--hobiui-shadow-control);
+}
+.hobiui-button--tactile:hover:not(:disabled) {
+  border-color: var(--hobiui-color-border-strong);
+  box-shadow: var(--hobiui-shadow-control-hover);
+}
+.hobiui-button--tactile[data-active="true"] {
+  border-color: var(--hobiui-color-border-strong);
+  background: var(--hobiui-color-surface-recessed);
+  box-shadow: var(--hobiui-shadow-control-pressed);
+}
+
+.hobiui-button--hairline,
+.hobiui-button--outline {
+  border-color: var(--hobiui-color-border-strong);
+  background: transparent;
   color: var(--hobiui-color-text-primary);
 }
-.hobiui-button--outline:hover:not(:disabled) { background: var(--hobiui-color-surface-subtle); }
-.hobiui-button--outline[data-active="true"] { border-color: var(--hobiui-color-brand); background: var(--hobiui-color-surface-subtle); color: var(--hobiui-color-brand); }
+.hobiui-button--hairline:hover:not(:disabled),
+.hobiui-button--outline:hover:not(:disabled) {
+  background: var(--hobiui-color-surface-recessed);
+}
+.hobiui-button--hairline[data-active="true"],
+.hobiui-button--outline[data-active="true"] {
+  border-color: var(--hobiui-color-text-primary);
+  background: var(--hobiui-color-surface-recessed);
+  box-shadow: inset 0 1px 2px var(--hobiui-shadow-bevel-well);
+}
 
 .hobiui-button--ghost {
   background: transparent;
   color: var(--hobiui-color-text-primary);
 }
-.hobiui-button--ghost:hover:not(:disabled) { background: var(--hobiui-color-surface-subtle); }
-.hobiui-button--ghost[data-active="true"] { background: var(--hobiui-color-surface-selected); color: var(--hobiui-color-brand); font-weight: 600; }
+.hobiui-button--ghost:hover:not(:disabled) {
+  background: var(--hobiui-color-surface-recessed);
+}
+.hobiui-button--ghost[data-active="true"] {
+  background: var(--hobiui-color-surface-recessed);
+  box-shadow: inset 0 1px 2px var(--hobiui-shadow-bevel-well);
+}
+
+.hobiui-button--destructive {
+  border-color: var(--hobiui-color-error-edge);
+  background: var(--hobiui-color-error);
+  color: var(--hobiui-color-on-error);
+  box-shadow: 0 2px 0 var(--hobiui-color-error-edge), inset 0 1px 0 rgb(255 255 255 / 20%);
+}
+.hobiui-button--destructive:hover:not(:disabled) {
+  filter: brightness(0.95);
+}
+.hobiui-button--destructive[data-active="true"] {
+  box-shadow: 0 1px 0 var(--hobiui-color-error-edge), inset 0 1px 2px rgb(0 0 0 / 30%);
+}
+
+/* Inner content layer (sits above hold-to-confirm track) */
+.hobiui-button__content {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--hobiui-density-gap, var(--hobiui-space-2));
+}
+
+/* Zero-layout-shift async morphing stack */
+.hobiui-button__morph {
+  display: grid;
+  grid-template-areas: "slot";
+  place-items: center;
+}
+
+.hobiui-button__layer {
+  grid-area: slot;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--hobiui-density-gap, var(--hobiui-space-2));
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--hobiui-motion-fast);
+}
+
+.hobiui-button__layer[data-layer-active="true"] {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.hobiui-button__spinner {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--hobiui-radius-pill);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hobiui-button__spinner {
+    animation: hobiui-button-spin 650ms linear infinite;
+  }
+}
+
+@keyframes hobiui-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Hold-to-confirm progress track (isolated overflow: hidden child preserves outer matras) */
+.hobiui-button__track {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.hobiui-button__fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: rgb(0 0 0 / 26%);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.hobiui-button[data-holding="true"] .hobiui-button__fill {
+  transform: scaleX(1);
+  transition: transform var(--hobiui-hold-duration, 1200ms) linear;
+}
+
+/* Hardware micro-LED (6px status dot for latching toggles) */
+.hobiui-button__led {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: var(--hobiui-radius-pill);
+  border: 1px solid currentColor;
+  opacity: 0.38;
+  background: transparent;
+  transition: background-color var(--hobiui-motion-fast), opacity var(--hobiui-motion-fast), border-color var(--hobiui-motion-fast);
+}
+
+.hobiui-button[data-active="true"] .hobiui-button__led--emerald {
+  border-color: var(--hobiui-color-led-success);
+  background: var(--hobiui-color-led-success);
+  opacity: 1;
+}
+
+.hobiui-button[data-active="true"] .hobiui-button__led--vermilion {
+  border-color: var(--hobiui-color-led-signal);
+  background: var(--hobiui-color-led-signal);
+  opacity: 1;
+}
+
+/* Monospace keycap shortcut chip */
+.hobiui-button__kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 5px;
+  border: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+  border-radius: var(--hobiui-radius-xs);
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  font-family: var(--hobiui-font-mono);
+  font-size: 0.72em;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+/* Optical square 1:1 icon button */
+.hobiui-icon-button {
+  padding-inline: 0;
+  aspect-ratio: 1 / 1;
+}
+.hobiui-icon-button.hobiui-button--sm {
+  min-width: var(--hobiui-control-height-sm, 30px);
+}
+.hobiui-icon-button.hobiui-button--md {
+  min-width: var(--hobiui-control-height-md, 38px);
+}
+.hobiui-icon-button.hobiui-button--lg {
+  min-width: var(--hobiui-control-height-lg, 44px);
+}
+
+.hobiui-icon-button__wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.hobiui-icon-button__hint {
+  position: absolute;
+  inset-block-end: calc(100% + 6px);
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  z-index: var(--hobiui-z-overlay, 20);
+  padding: 4px 8px;
+  border: 1px solid var(--hobiui-color-border-strong);
+  border-radius: var(--hobiui-radius-sm);
+  background: var(--hobiui-color-surface-banner);
+  color: var(--hobiui-color-on-banner);
+  font-size: var(--hobiui-font-size-xs);
+  line-height: var(--hobiui-line-height-ui);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--hobiui-motion-fast);
+}
+
+.hobiui-icon-button__wrap:hover .hobiui-icon-button__hint,
+.hobiui-icon-button__wrap:focus-within .hobiui-icon-button__hint {
+  opacity: 1;
+}
+
+/* Connected Segmented Button Group */
+.hobiui-button-group {
+  display: inline-flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+
+.hobiui-button-group--attached {
+  flex-wrap: nowrap;
+}
+
+.hobiui-button-group--attached > .hobiui-button {
+  border-radius: 0;
+}
+
+.hobiui-button-group--attached > .hobiui-button:not(:first-child) {
+  margin-inline-start: -1px;
+}
+
+.hobiui-button-group--attached > .hobiui-button:first-child {
+  border-start-start-radius: var(--hobiui-radius-control);
+  border-end-start-radius: var(--hobiui-radius-control);
+}
+
+.hobiui-button-group--attached > .hobiui-button:last-child {
+  border-start-end-radius: var(--hobiui-radius-control);
+  border-end-end-radius: var(--hobiui-radius-control);
+}
+
+.hobiui-button-group--attached > .hobiui-button:hover,
+.hobiui-button-group--attached > .hobiui-button:focus-visible,
+.hobiui-button-group--attached > .hobiui-button[data-active="true"] {
+  z-index: 1;
+}
+
+/* Split Action Button & Dropdown Menu */
+.hobiui-split-button {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+}
+
+.hobiui-split-button__primary {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.hobiui-split-button__trigger {
+  margin-inline-start: -1px;
+  padding-inline: var(--hobiui-space-2);
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+.hobiui-split-button__primary:focus-visible,
+.hobiui-split-button__trigger:focus-visible,
+.hobiui-split-button__primary:hover,
+.hobiui-split-button__trigger:hover {
+  z-index: 1;
+}
+
+.hobiui-split-button__menu {
+  position: absolute;
+  inset-block-start: calc(100% + 4px);
+  inset-inline-end: 0;
+  z-index: var(--hobiui-z-overlay, 20);
+  min-width: 196px;
+  padding: var(--hobiui-space-1);
+  border: 1px solid var(--hobiui-color-border-strong);
+  border-radius: var(--hobiui-radius-control);
+  background: var(--hobiui-color-surface-elevated);
+  box-shadow: var(--hobiui-shadow-panel);
+  display: grid;
+  gap: 2px;
+}
+
+.hobiui-split-button__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hobiui-space-3);
+  width: 100%;
+  min-height: 32px;
+  padding: 5px var(--hobiui-space-3);
+  border: 0;
+  border-radius: var(--hobiui-radius-sm);
+  background: transparent;
+  color: var(--hobiui-color-text-primary);
+  font-family: var(--hobiui-font-body);
+  font-size: calc(var(--hobiui-font-size-sm) * var(--hobiui-indic-optical-scale, 1));
+  font-weight: 500;
+  line-height: var(--hobiui-line-height-ui);
+  text-align: start;
+  cursor: pointer;
+}
+
+.hobiui-split-button__item:hover:not(:disabled),
+.hobiui-split-button__item:focus-visible {
+  background: var(--hobiui-color-surface-recessed);
+  outline: none;
+}
+
+.hobiui-split-button__item:focus-visible {
+  outline: 2px solid var(--hobiui-color-focus);
+  outline-offset: -2px;
+}
+
+.hobiui-split-button__item--destructive {
+  color: var(--hobiui-color-error);
+}
+
+.hobiui-split-button__item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (forced-colors: active) {
+  .hobiui-button {
+    border-color: ButtonBorder;
+  }
+  .hobiui-button[data-active="true"] .hobiui-button__led {
+    background: Highlight;
+    border-color: Highlight;
+  }
+}

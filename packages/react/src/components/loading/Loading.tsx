@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { useHobiLocale } from "../provider/HobiProvider";
 import "./loading.css";
 
@@ -15,7 +16,7 @@ const SPINNER_PX: Record<SpinnerSize, number> = {
   lg: 32,
 };
 
-/** Accessible loading spinner with localized status text and reduced-motion support. */
+/** Accessible hardware loading spinner with localized status text and reduced-motion support. */
 export function Spinner({ size = "md", label, className = "" }: SpinnerProps) {
   const { messages } = useHobiLocale();
   const px = SPINNER_PX[size];
@@ -30,11 +31,74 @@ export function Spinner({ size = "md", label, className = "" }: SpinnerProps) {
         className="hobiui-spinner__svg"
         aria-hidden="true"
       >
-        <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth={2.5} opacity={0.22} />
-        <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" />
+        <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth={2} opacity={0.2} />
+        <path
+          d="M21 12a9 9 0 0 0-9-9"
+          stroke="currentColor"
+          strokeWidth={2}
+          strokeLinecap="square"
+        />
       </svg>
       <span className="hobiui-spinner__visually-hidden">{label ?? messages.loading.label}</span>
     </span>
+  );
+}
+
+export interface ProgressBarProps {
+  /** Current progress value (omit for indeterminate progress). */
+  value?: number;
+  /** Maximum value (defaults to `100`). */
+  max?: number;
+  /** Optional visible or accessible label for the progress track. */
+  label?: string;
+  /** Display tabular numeric percentage / ratio telemetry alongside the label. */
+  showValue?: boolean;
+  /** Tone for the fill bar. */
+  tone?: "brand" | "signal" | "success";
+  className?: string;
+}
+
+/** Architectural progress bar with native `<progress>` semantics and tabular numeric telemetry. */
+export function ProgressBar({
+  value,
+  max = 100,
+  label,
+  showValue = true,
+  tone = "brand",
+  className = "",
+}: ProgressBarProps) {
+  const { messages } = useHobiLocale();
+  const labelId = useId();
+  const resolvedLabel = label ?? messages.loading.progressLabel;
+  const clampedValue =
+    value === undefined ? undefined : Math.min(Math.max(value, 0), max);
+  const percent =
+    clampedValue === undefined || max <= 0
+      ? null
+      : Math.round((clampedValue / max) * 100);
+
+  return (
+    <div className={`hobiui-progress hobiui-progress--${tone} ${className}`.trim()}>
+      {(label || (showValue && percent !== null)) && (
+        <div className="hobiui-progress__header">
+          <span id={labelId} className="hobiui-progress__label">
+            {resolvedLabel}
+          </span>
+          {showValue && percent !== null && (
+            <span className="hobiui-progress__value" aria-hidden="true">
+              {percent}%
+            </span>
+          )}
+        </div>
+      )}
+      <progress
+        className="hobiui-progress__bar"
+        value={clampedValue}
+        max={max}
+        aria-labelledby={label ? labelId : undefined}
+        aria-label={label ? undefined : resolvedLabel}
+      />
+    </div>
   );
 }
 

@@ -2,10 +2,13 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import {
+  Button,
   DataTable,
   Dialog,
   HobiProvider,
   INDIAN_STATES_AND_UTS,
+  ProgressBar,
+  SplitButton,
   Tabs,
   formatINR,
   formatIndianDate,
@@ -118,6 +121,43 @@ describe("HobiProvider and component localization", () => {
     unmount();
     expect(document.documentElement).toHaveAttribute("lang", "en");
     expect(document.documentElement).not.toHaveAttribute("dir");
+  });
+
+  it("exposes theme, radius, and density modes and localizes Wave 1 button & progress labels in Hindi", () => {
+    const { unmount } = render(
+      <HobiProvider
+        locale="hi-IN"
+        theme="dark"
+        radius="architectural"
+        density="compact"
+        syncDocument
+      >
+        <Button status="loading">सहेजें</Button>
+        <Button variant="destructive" holdToConfirm>हटाएं</Button>
+        <SplitButton
+          label="प्रस्तुत करें"
+          onClick={vi.fn()}
+          items={[{ id: "draft", label: "ड्राफ़्ट सहेजें", onSelect: vi.fn() }]}
+        />
+        <ProgressBar value={65} />
+      </HobiProvider>,
+    );
+
+    expect(document.documentElement).toHaveAttribute("data-theme", "dark");
+    expect(document.documentElement).toHaveAttribute("data-radius", "architectural");
+    expect(document.documentElement).toHaveAttribute("data-density", "compact");
+
+    expect(screen.getByRole("button", { name: "लोड हो रहा है..." })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "हटाएं" })).toHaveAccessibleDescription(
+      "पुष्टि के लिए दबाए रखें",
+    );
+    expect(screen.getByRole("button", { name: "अन्य विकल्प" })).toBeInTheDocument();
+    expect(screen.getByRole("progressbar", { name: "प्रगति" })).toBeInTheDocument();
+
+    unmount();
+    expect(document.documentElement).not.toHaveAttribute("data-theme");
+    expect(document.documentElement).not.toHaveAttribute("data-radius");
+    expect(document.documentElement).not.toHaveAttribute("data-density");
   });
 });
 

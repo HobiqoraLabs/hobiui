@@ -1,7 +1,13 @@
 export { default as InteractivePixels } from "./components/interactive-pixels/InteractivePixels";
 export type { InteractivePixelsProps } from "./components/interactive-pixels/InteractivePixels";
-export { HobiProvider } from "./components/provider/HobiProvider";
-export type { HobiProviderProps } from "./components/provider/HobiProvider";
+export { HobiProvider, useHobiLocale } from "./components/provider/HobiProvider";
+export type {
+  HobiDensityMode,
+  HobiLocaleContextValue,
+  HobiProviderProps,
+  HobiRadiusMode,
+  HobiThemeMode,
+} from "./components/provider/HobiProvider";
 export {
   DEFAULT_MESSAGES_EN,
   DEFAULT_MESSAGES_HI,
@@ -17,7 +23,24 @@ export type {
   HobiMessagesPatch,
 } from "./components/provider/messages";
 export { Button } from "./components/button/Button";
-export type { ButtonProps, ButtonSize, ButtonVariant } from "./components/button/Button";
+export type {
+  ButtonLedColor,
+  ButtonProps,
+  ButtonSize,
+  ButtonStatus,
+  ButtonVariant,
+} from "./components/button/Button";
+export {
+  ButtonGroup,
+  IconButton,
+  SplitButton,
+} from "./components/button/ButtonPatterns";
+export type {
+  ButtonGroupProps,
+  IconButtonProps,
+  SplitButtonItem,
+  SplitButtonProps,
+} from "./components/button/ButtonPatterns";
 export { Input } from "./components/input/Input";
 export type { InputProps, InputSize } from "./components/input/Input";
 export { Select } from "./components/select/Select";
@@ -57,7 +80,7 @@ export type { BreadcrumbProps, BreadcrumbItem } from "./components/breadcrumb/Br
 export { Card } from "./components/card/Card";
 export type { CardProps, CardVariant } from "./components/card/Card";
 export { Badge } from "./components/badge/Badge";
-export type { BadgeProps, BadgeVariant } from "./components/badge/Badge";
+export type { BadgeProps, BadgeShape, BadgeVariant } from "./components/badge/Badge";
 export { Pagination } from "./components/pagination/Pagination";
 export type { PaginationProps } from "./components/pagination/Pagination";
 export { Steps } from "./components/steps/Steps";
@@ -78,7 +101,7 @@ export { Link } from "./components/link/Link";
 export type { LinkProps } from "./components/link/Link";
 export { ToastRegion } from "./components/toast/Toast";
 export type { ToastRegionProps, ToastItem, ToastVariant } from "./components/toast/Toast";
-export { Spinner, Skeleton } from "./components/loading/Loading";
-export type { SpinnerProps, SpinnerSize, SkeletonProps } from "./components/loading/Loading";
+export { ProgressBar, Spinner, Skeleton } from "./components/loading/Loading";
+export type { ProgressBarProps, SpinnerProps, SpinnerSize, SkeletonProps } from "./components/loading/Loading";
 export * from "./hooks";
 export * from "./utils";

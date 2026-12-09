@@ -1,41 +1,69 @@
 .hobiui-badge {
   display: inline-flex;
   align-items: center;
-  gap: var(--hobiui-space-1);
+  gap: 6px;
   min-height: 22px;
   padding: 2px var(--hobiui-space-2);
   border: 1px solid var(--hobiui-color-border-control);
-  border-radius: var(--hobiui-radius-pill);
-  background: var(--hobiui-color-surface-subtle);
+  border-radius: var(--hobiui-radius-sm);
+  background: var(--hobiui-color-surface-recessed);
   color: var(--hobiui-color-text-primary);
-  font-size: var(--hobiui-font-size-xs);
-  font-weight: 650;
+  font-family: var(--hobiui-font-body);
+  font-size: calc(var(--hobiui-font-size-xs) * var(--hobiui-indic-optical-scale, 1));
+  font-weight: 600;
   line-height: var(--hobiui-line-height-ui, 1.35);
   white-space: nowrap;
 }
 
+.hobiui-badge--pill {
+  border-radius: var(--hobiui-radius-pill);
+}
+
+.hobiui-badge--mono {
+  font-family: var(--hobiui-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.hobiui-badge__led {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: var(--hobiui-radius-pill);
+  background: currentColor;
+}
+
 .hobiui-badge--brand {
-  border-color: color-mix(in srgb, var(--hobiui-color-brand) 28%, transparent);
-  background: color-mix(in srgb, var(--hobiui-color-brand) 12%, var(--hobiui-color-surface-canvas));
-  color: var(--hobiui-color-brand);
+  border-color: var(--hobiui-color-brand-edge);
+  background: var(--hobiui-color-brand);
+  color: var(--hobiui-color-on-brand);
 }
 
 .hobiui-badge--accent {
-  border-color: color-mix(in srgb, var(--hobiui-color-accent-text) 28%, transparent);
+  border-color: color-mix(in srgb, var(--hobiui-color-accent-text) 35%, var(--hobiui-color-border-control));
   background: var(--hobiui-color-accent-subtle);
   color: var(--hobiui-color-accent-text);
 }
 
-.hobiui-badge--civic {
-  border-color: color-mix(in srgb, var(--hobiui-color-accent-secondary) 28%, transparent);
-  background: var(--hobiui-color-accent-secondary-subtle);
-  color: var(--hobiui-color-accent-secondary);
+.hobiui-badge--accent .hobiui-badge__led {
+  background: var(--hobiui-color-led-signal);
 }
 
+.hobiui-badge--civic,
 .hobiui-badge--success {
   border-color: var(--hobiui-color-success-border);
   background: var(--hobiui-color-success-subtle);
   color: var(--hobiui-color-success);
+}
+
+.hobiui-badge--civic .hobiui-badge__led,
+.hobiui-badge--success .hobiui-badge__led {
+  background: var(--hobiui-color-led-success);
+}
+
+.hobiui-badge--info {
+  border-color: var(--hobiui-color-info-border);
+  background: var(--hobiui-color-info-subtle);
+  color: var(--hobiui-color-info);
 }
 
 .hobiui-badge--warning {
@@ -48,4 +76,19 @@
   border-color: var(--hobiui-color-error-border);
   background: var(--hobiui-color-error-subtle);
   color: var(--hobiui-color-error);
+}
+
+.hobiui-badge--error .hobiui-badge__led {
+  background: var(--hobiui-color-led-danger);
+}
+
+@media (forced-colors: active) {
+  .hobiui-badge {
+    border-color: ButtonBorder;
+    color: CanvasText;
+    background: Canvas;
+  }
+  .hobiui-badge__led {
+    background: Highlight;
+  }
 }

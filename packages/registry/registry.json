@@ -7,7 +7,7 @@
       "name": "hobi-provider",
       "title": "HobiProvider",
       "category": "foundation",
-      "description": "Locale, text direction, and English/Hindi message context for Hobi UI components.",
+      "description": "Theme, geometry radius, density, locale, text direction, and English/Hindi message context for Hobi UI components.",
       "dependencies": ["react"],
       "files": [
         "packages/react/src/components/provider/HobiProvider.tsx",
@@ -123,7 +123,7 @@
       "name": "badge",
       "title": "Badge",
       "category": "display",
-      "description": "Compact status or category pill with neutral, brand, saffron accent, and civic green tones.",
+      "description": "Hardware status tag or category badge with optional LED indicator dot and monospace telemetry mode.",
       "dependencies": ["react", "@hobiui/tokens"],
       "files": [
         "packages/react/src/components/badge/Badge.tsx",
@@ -146,11 +146,14 @@
       "name": "button",
       "title": "Button",
       "category": "forms",
-      "description": "Native button with solid, outline, and ghost variants and Devanagari-safe line height.",
+      "description": "Tactile hardware button with solid, signal, tactile, hairline, ghost, and destructive variants, async morphing, 1.2s hold-to-confirm, LED toggles, and compound patterns.",
       "dependencies": ["react", "@hobiui/tokens"],
       "files": [
         "packages/react/src/components/button/Button.tsx",
-        "packages/react/src/components/button/button.css"
+        "packages/react/src/components/button/ButtonPatterns.tsx",
+        "packages/react/src/components/button/button.css",
+        "packages/react/src/components/provider/HobiProvider.tsx",
+        "packages/react/src/components/tooltip/Tooltip.tsx"
       ]
     },
     {
@@ -387,9 +390,9 @@
     },
     {
       "name": "loading",
-      "title": "Spinner & Skeleton",
+      "title": "Spinner, ProgressBar & Skeleton",
       "category": "feedback",
-      "description": "Accessible loading spinner and reduced-motion content skeleton placeholders.",
+      "description": "Accessible loading spinner, architectural progress bar with tabular telemetry, and reduced-motion content skeleton placeholders.",
       "dependencies": ["react", "@hobiui/tokens"],
       "files": [
         "packages/react/src/components/loading/Loading.tsx",

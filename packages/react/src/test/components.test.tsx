@@ -1,11 +1,15 @@
-import { render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { CheckIcon, SearchIcon } from "../../../icons/src";
+import { Badge } from "../components/badge/Badge";
 import { Button } from "../components/button/Button";
+import { ButtonGroup, IconButton, SplitButton } from "../components/button/ButtonPatterns";
 import { Checkbox } from "../components/checkbox/Checkbox";
 import { DataTable } from "../components/data-table/DataTable";
 import { Dialog } from "../components/dialog/Dialog";
 import { Input } from "../components/input/Input";
+import { ProgressBar } from "../components/loading/Loading";
 import { Radio } from "../components/radio/Radio";
 import { Select } from "../components/select/Select";
 import { Switch } from "../components/switch/Switch";
@@ -34,6 +38,134 @@ describe("Button", () => {
 
     await user.click(screen.getByRole("button", { name: "Save" }));
     expect(onClick).not.toHaveBeenCalled();
+  });
+
+  it("supports tactile variants, latching LED toggles, and command shortcuts", async () => {
+    const user = userEvent.setup();
+    const onClick = vi.fn();
+    render(
+      <>
+        <Button variant="signal" shortcut="⌘S" onClick={onClick}>Deploy</Button>
+        <Button variant="tactile" pressed led="emerald">Sync</Button>
+      </>,
+    );
+
+    const deploy = screen.getByRole("button", { name: "Deploy" });
+    expect(deploy).toHaveClass("hobiui-button--signal");
+    expect(deploy.querySelector(".hobiui-button__kbd")).toHaveTextContent("⌘S");
+    await user.click(deploy);
+    expect(onClick).toHaveBeenCalledTimes(1);
+
+    const sync = screen.getByRole("button", { name: "Sync" });
+    expect(sync).toHaveAttribute("aria-pressed", "true");
+    expect(sync).toHaveAttribute("data-active", "true");
+    expect(sync.querySelector(".hobiui-button__led--emerald")).toBeInTheDocument();
+  });
+
+  it("morphs across idle, loading, and success states without duplicate active labels", () => {
+    const { rerender } = render(<Button status="idle">Submit</Button>);
+    const btn = screen.getByRole("button", { name: "Submit" });
+    expect(btn).toHaveAttribute("data-status", "idle");
+    expect(btn).not.toBeDisabled();
+
+    rerender(<Button status="loading">Submit</Button>);
+    expect(btn).toHaveAttribute("data-status", "loading");
+    expect(btn).toHaveAttribute("aria-busy", "true");
+    expect(btn).toBeDisabled();
+    expect(btn).toHaveAccessibleName("Loading...");
+
+    rerender(<Button status="success">Submit</Button>);
+    expect(btn).toHaveAttribute("data-status", "success");
+    expect(btn).not.toBeDisabled();
+    expect(btn).toHaveAccessibleName("Done");
+  });
+
+  it("requires full 1.2s hold-to-confirm and cancels cleanly on early release", () => {
+    vi.useFakeTimers();
+    try {
+      const onConfirm = vi.fn();
+
+      render(
+        <Button variant="destructive" holdToConfirm onConfirm={onConfirm}>
+          Delete record
+        </Button>,
+      );
+
+      const button = screen.getByRole("button", { name: "Delete record" });
+
+      // Early pointer release cancels without firing onConfirm
+      fireEvent.pointerDown(button, { button: 0 });
+      expect(button).toHaveAttribute("data-holding", "true");
+      act(() => {
+        vi.advanceTimersByTime(600);
+      });
+      fireEvent.pointerUp(button);
+      act(() => {
+        vi.advanceTimersByTime(1000);
+      });
+      expect(onConfirm).not.toHaveBeenCalled();
+
+      // Full 1200ms hold fires onConfirm
+      fireEvent.pointerDown(button, { button: 0 });
+      act(() => {
+        vi.advanceTimersByTime(1200);
+      });
+      expect(onConfirm).toHaveBeenCalledTimes(1);
+      expect(button).not.toHaveAttribute("data-holding");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("renders IconButton, ButtonGroup, SplitButton, Badge, and ProgressBar", async () => {
+    const user = userEvent.setup();
+    const onPrimary = vi.fn();
+    const onExportCsv = vi.fn();
+
+    render(
+      <>
+        <IconButton label="Search" icon={<SearchIcon size={16} />} />
+        <IconButton label="Verify" tooltip="Check signature status" icon={<CheckIcon size={16} />} />
+        <ButtonGroup aria-label="View density">
+          <Button variant="tactile" active>Table</Button>
+          <Button variant="tactile">Grid</Button>
+        </ButtonGroup>
+        <SplitButton
+          label="Publish"
+          onClick={onPrimary}
+          items={[
+            { id: "csv", label: "Export CSV", shortcut: "⌘E", onSelect: onExportCsv },
+            { id: "archive", label: "Archive", destructive: true, onSelect: vi.fn() },
+          ]}
+        />
+        <Badge variant="success" dot mono>v1.0.0</Badge>
+        <ProgressBar label="Upload" value={42} max={100} />
+      </>,
+    );
+
+    const searchBtn = screen.getByRole("button", { name: "Search" });
+    expect(searchBtn).toHaveClass("hobiui-icon-button");
+    expect(searchBtn).not.toHaveAttribute("aria-describedby");
+
+    const verifyBtn = screen.getByRole("button", { name: "Verify" });
+    expect(verifyBtn).toHaveAttribute("aria-describedby");
+
+    expect(screen.getByRole("group", { name: "View density" })).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Publish" }));
+    expect(onPrimary).toHaveBeenCalledTimes(1);
+
+    const trigger = screen.getByRole("button", { name: "More actions" });
+    trigger.focus();
+    await user.keyboard("{ArrowDown}");
+    const csvItem = await screen.findByRole("menuitem", { name: /Export CSV/ });
+    expect(csvItem).toHaveFocus();
+    await user.click(csvItem);
+    expect(onExportCsv).toHaveBeenCalledTimes(1);
+
+    expect(screen.getByText("v1.0.0")).toBeInTheDocument();
+    expect(screen.getByRole("progressbar", { name: "Upload" })).toHaveAttribute("value", "42");
+    expect(screen.getByText("42%")).toBeInTheDocument();
   });
 });
 
