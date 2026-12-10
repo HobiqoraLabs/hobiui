@@ -263,6 +263,15 @@ export default function HobiUiShell() {
     }
   };
 
+  const openBuyMeACoffee = () => {
+    const widgetTrigger = document.getElementById("bmc-wbtn");
+    if (widgetTrigger instanceof HTMLElement) {
+      widgetTrigger.click();
+      return;
+    }
+    window.open("https://www.buymeacoffee.com/amansinghnishad", "_blank", "noopener,noreferrer");
+  };
+
   return (
     <HobiProvider locale={lang === "hi" ? "hi-IN" : "en-IN"} syncDocument wrap={false}>
       <div className="hobiui-app">
@@ -446,6 +455,27 @@ export default function HobiUiShell() {
             >
               <GithubIcon aria-hidden="true" />
             </a>
+            <button
+              className="hobiui-navbar__sponsor"
+              type="button"
+              aria-label={lang === "hi" ? "Buy Me a Coffee पर सहयोग करें" : "Support me on Buy me a coffee!"}
+              title={lang === "hi" ? "Buy Me a Coffee पर सहयोग करें" : "Support me on Buy me a coffee!"}
+              onClick={openBuyMeACoffee}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={1.75}
+                strokeLinecap="square"
+                strokeLinejoin="miter"
+                aria-hidden="true"
+              >
+                <path d="M5 9h11v7a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9Z" />
+                <path d="M16 10h2a2 2 0 0 1 0 4h-2" />
+                <path d="M8 5v2M11 4v3M14 5v2" />
+              </svg>
+            </button>
           </div>
         </header>
 
