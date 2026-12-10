@@ -294,8 +294,7 @@
   outline-offset: 2px;
 }
 .hobiui-theme-toggle,
-.hobiui-navbar__github,
-.hobiui-navbar__sponsor {
+.hobiui-navbar__github {
   display: grid;
   flex: 0 0 auto;
   min-width: 44px;
@@ -306,27 +305,15 @@
   border-radius: var(--hobiui-radius-control);
   background: transparent;
   color: var(--hobiui-color-text-strong);
-  cursor: pointer;
 }
-.hobiui-theme-toggle { color: var(--hobiui-color-accent); }
+.hobiui-theme-toggle { color: var(--hobiui-color-accent); cursor: pointer; }
 .hobiui-theme-toggle:hover,
-.hobiui-navbar__github:hover,
-.hobiui-navbar__sponsor:hover { background: var(--hobiui-color-surface-subtle); }
-.hobiui-navbar__sponsor:hover { color: var(--hobiui-color-accent-text); }
+.hobiui-navbar__github:hover { background: var(--hobiui-color-surface-subtle); }
 .hobiui-theme-toggle:focus-visible,
-.hobiui-navbar__github:focus-visible,
-.hobiui-navbar__sponsor:focus-visible { outline: 2px solid var(--hobiui-color-focus); outline-offset: 2px; }
+.hobiui-navbar__github:focus-visible { outline: 2px solid var(--hobiui-color-focus); outline-offset: 2px; }
 .hobiui-theme-toggle svg,
-.hobiui-navbar__github svg,
-.hobiui-navbar__sponsor svg { display: block; width: 20px; height: 20px; }
+.hobiui-navbar__github svg { display: block; width: 20px; height: 20px; }
 .hobiui-navbar__github svg { fill: currentColor; stroke: none; }
-
-/* Suppress BMC's floating corner trigger since it is hosted in the navbar */
-#bmc-wbtn {
-  opacity: 0 !important;
-  pointer-events: none !important;
-  transform: scale(0.01) !important;
-}
 
 .hobiui-skip-link {
   position: fixed;
@@ -504,8 +491,7 @@
   .hobiui-navbar__icons { margin-left: auto; gap: 6px; }
   .hobiui-lang-switch__icon { display: none; }
   .hobiui-theme-toggle,
-  .hobiui-navbar__github,
-  .hobiui-navbar__sponsor { min-width: 38px; min-height: 38px; padding: 8px; }
+  .hobiui-navbar__github { min-width: 38px; min-height: 38px; padding: 8px; }
   .hobiui-search { display: none; position: absolute; top: calc(100% + 8px); inset-inline: 12px; z-index: 12; width: auto; }
   .hobiui-navbar.is-search-open .hobiui-search { display: grid; }
   .hobiui-layout { grid-template-columns: minmax(0, 1fr); }
@@ -553,8 +539,7 @@
   .hobiui-navbar__icons { gap: 4px; }
   .hobiui-lang-switch__btn { min-width: 26px; min-height: 26px; padding: 2px 5px; }
   .hobiui-theme-toggle,
-  .hobiui-navbar__github,
-  .hobiui-navbar__sponsor { min-width: 34px; min-height: 34px; padding: 6px; }
+  .hobiui-navbar__github { min-width: 34px; min-height: 34px; padding: 6px; }
 }
 
 @media (max-width: 23em) {
@@ -563,8 +548,7 @@
   .hobiui-version-menu { margin-left: 4px; }
   .hobiui-version { padding-inline: 5px; font-size: 0.625rem; }
   .hobiui-theme-toggle,
-  .hobiui-navbar__github,
-  .hobiui-navbar__sponsor { min-width: 30px; min-height: 30px; padding: 5px; }
+  .hobiui-navbar__github { min-width: 30px; min-height: 30px; padding: 5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
