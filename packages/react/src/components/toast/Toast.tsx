@@ -21,13 +21,17 @@ export interface ToastRegionProps {
   className?: string;
 }
 
+const EXIT_DURATION_MS = 180;
+
 function ToastCard({
   toast,
   dismissLabel,
+  exiting = false,
   onDismiss,
 }: {
   toast: ToastItem;
   dismissLabel: string;
+  exiting?: boolean;
   onDismiss: (id: string) => void;
 }) {
   const [paused, setPaused] = useState(false);
@@ -35,12 +39,13 @@ function ToastCard({
   const startXRef = useRef<number | null>(null);
 
   useEffect(() => {
-    if (!toast.duration || paused) return;
+    if (exiting || !toast.duration || paused) return;
     const timer = window.setTimeout(() => onDismiss(toast.id), toast.duration);
     return () => window.clearTimeout(timer);
-  }, [onDismiss, paused, toast.duration, toast.id]);
+  }, [exiting, onDismiss, paused, toast.duration, toast.id]);
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (exiting) return;
     if (event.key === "Escape") {
       event.stopPropagation();
       onDismiss(toast.id);
@@ -48,7 +53,7 @@ function ToastCard({
   };
 
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    if ((event.target as HTMLElement).closest("button")) return;
+    if (exiting || (event.target as HTMLElement).closest("button")) return;
     startXRef.current = event.clientX;
     setPaused(true);
   };
@@ -72,8 +77,11 @@ function ToastCard({
 
   return (
     <div
-      role="status"
-      aria-live={toast.variant === "error" ? "assertive" : "polite"}
+      role={exiting ? undefined : "status"}
+      aria-live={exiting ? undefined : toast.variant === "error" ? "assertive" : "polite"}
+      aria-hidden={exiting ? "true" : undefined}
+      inert={exiting ? true : undefined}
+      data-exiting={exiting ? "true" : undefined}
       className={`hobiui-toast hobiui-toast--${toast.variant ?? "info"}`}
       style={dragOffset > 0 ? { transform: `translateX(${dragOffset}px)`, opacity: Math.max(0.25, 1 - dragOffset / 160) } : undefined}
       onMouseEnter={() => setPaused(true)}
@@ -115,7 +123,7 @@ function ToastCard({
   );
 }
 
-/** Accessible stackable toast notification region with hardware LED accents, swipe/Escape dismiss, and hover/focus pause. */
+/** Accessible top-stacked toast notification region with hardware LED accents and upward exit fade-out. */
 export function ToastRegion({
   toasts,
   onDismiss,
@@ -123,6 +131,51 @@ export function ToastRegion({
   className = "",
 }: ToastRegionProps) {
   const { messages } = useHobiLocale();
+  const [exitingToasts, setExitingToasts] = useState<ToastItem[]>([]);
+  const prevToastsRef = useRef<ToastItem[]>(toasts);
+  const exitTimersRef = useRef<Map<string, number>>(new Map());
+
+  useEffect(() => {
+    const previous = prevToastsRef.current;
+    prevToastsRef.current = toasts;
+
+    const currentIds = new Set(toasts.map((item) => item.id));
+    const removed = previous.filter((item) => !currentIds.has(item.id));
+    if (removed.length === 0) return;
+
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReducedMotion) return;
+
+    setExitingToasts((prev) => {
+      const existingIds = new Set(prev.map((item) => item.id));
+      return [...prev, ...removed.filter((item) => !existingIds.has(item.id))];
+    });
+
+    for (const item of removed) {
+      window.clearTimeout(exitTimersRef.current.get(item.id));
+      const timer = window.setTimeout(() => {
+        exitTimersRef.current.delete(item.id);
+        setExitingToasts((prev) => prev.filter((exiting) => exiting.id !== item.id));
+      }, EXIT_DURATION_MS);
+      exitTimersRef.current.set(item.id, timer);
+    }
+  }, [toasts]);
+
+  useEffect(() => {
+    const timers = exitTimersRef.current;
+    return () => {
+      timers.forEach((timer) => window.clearTimeout(timer));
+      timers.clear();
+    };
+  }, []);
+
+  const visibleExiting = exitingToasts.filter(
+    (exiting) => !toasts.some((active) => active.id === exiting.id),
+  );
 
   return (
     <div
@@ -130,6 +183,15 @@ export function ToastRegion({
       aria-label={ariaLabel ?? messages.toast.regionLabel}
       className={`hobiui-toast-region ${className}`.trim()}
     >
+      {visibleExiting.map((toast) => (
+        <ToastCard
+          key={`exit-${toast.id}`}
+          toast={toast}
+          dismissLabel={messages.toast.dismissLabel}
+          exiting
+          onDismiss={onDismiss}
+        />
+      ))}
       {toasts.map((toast) => (
         <ToastCard
           key={toast.id}

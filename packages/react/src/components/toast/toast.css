@@ -1,12 +1,35 @@
 .hobiui-toast-region {
   position: fixed;
   z-index: var(--hobiui-z-toast, 40);
-  inset-block-end: var(--hobiui-space-4);
+  inset-block-start: var(--hobiui-space-4);
   inset-inline-end: var(--hobiui-space-4);
   display: grid;
+  align-content: start;
   gap: var(--hobiui-space-2);
   width: min(380px, calc(100dvw - 2 * var(--hobiui-space-4)));
   pointer-events: none;
+}
+
+@keyframes hobiui-toast-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hobiui-toast-exit-up {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
 }
 
 .hobiui-toast {
@@ -22,8 +45,14 @@
   box-shadow: var(--hobiui-shadow-panel);
   pointer-events: auto;
   touch-action: pan-y;
+  animation: hobiui-toast-enter var(--hobiui-motion-panel) both;
   transition: transform var(--hobiui-motion-fast), opacity var(--hobiui-motion-fast);
   --_toast-led: var(--hobiui-color-info);
+}
+
+.hobiui-toast[data-exiting="true"] {
+  pointer-events: none;
+  animation: hobiui-toast-exit-up var(--hobiui-motion-panel) forwards;
 }
 
 .hobiui-toast--success {
@@ -77,8 +106,16 @@
 @media (max-width: 30em) {
   .hobiui-toast-region {
     inset-inline: var(--hobiui-space-3);
-    inset-block-end: var(--hobiui-space-3);
+    inset-block-start: var(--hobiui-space-3);
     width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hobiui-toast,
+  .hobiui-toast[data-exiting="true"] {
+    animation: none;
+    transition: none;
   }
 }
 
