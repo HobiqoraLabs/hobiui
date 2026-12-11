@@ -56,21 +56,21 @@ function formatTokenSnippet(
   const palette = theme === "dark"
     ? {
         canvas: "#0E0E0D (Deep Graphite)",
-        control: "#161614",
+        control: "#151514",
         ink: "#F4F3EE (Warm Bone)",
-        accent: "#F05B32 (Vermilion)",
-        hairline: "rgba(255, 255, 255, 0.14)",
+        accent: "#E5481F (International Vermilion)",
+        hairline: "#282825",
       }
     : {
         canvas: "#F6F5F1 (Warm Bone)",
         control: "#FFFFFF",
         ink: "#181816 (Obsidian Ink)",
         accent: "#E5481F (International Vermilion)",
-        hairline: "rgba(24, 24, 22, 0.14)",
+        hairline: "#DEDBD2",
       };
 
   const radiusVal = radius === "architectural" ? "2px" : "6px";
-  const scale = density === "compact" ? "0.875" : "1";
+  const controlHeightMd = density === "compact" ? "32px" : "38px";
 
   return [
     `<HobiProvider`,
@@ -82,14 +82,14 @@ function formatTokenSnippet(
     ``,
     `/* Active attribute selector */`,
     `[data-theme="${theme}"][data-radius="${radius}"][data-density="${density}"] {`,
-    `  color-scheme: only ${theme};`,
+    `  color-scheme: ${theme};`,
     `  --hobiui-color-surface-canvas: ${palette.canvas};`,
     `  --hobiui-color-surface-control: ${palette.control};`,
     `  --hobiui-color-brand: ${palette.ink};`,
     `  --hobiui-color-accent: ${palette.accent};`,
     `  --hobiui-color-border-hairline: ${palette.hairline};`,
     `  --hobiui-radius-control: ${radiusVal};`,
-    `  --hobiui-density-scale: ${scale};`,
+    `  --hobiui-control-height-md: ${controlHeightMd};`,
     ...(extraTokens && extraTokens.length > 0
       ? ["", "  /* Component tokens */", ...extraTokens.map((t) => `  ${t}`)]
       : []),
@@ -613,7 +613,17 @@ export function DialogPlayground() {
   );
 }
 
-function SelectPreviewInner({ preset, disabled }: { preset: "custom" | "indian-states"; disabled: boolean }) {
+function SelectPreviewInner({
+  preset,
+  size,
+  invalid,
+  disabled,
+}: {
+  preset: "custom" | "indian-states";
+  size: "sm" | "md" | "lg";
+  invalid: boolean;
+  disabled: boolean;
+}) {
   const { locale } = useHobiLocale();
   const isHi = locale.startsWith("hi");
   const [value, setValue] = useState(preset === "indian-states" ? "DL" : "docs");
@@ -631,6 +641,8 @@ function SelectPreviewInner({ preset, disabled }: { preset: "custom" | "indian-s
         <Select
           id="playground-select"
           preset="indian-states"
+          size={size}
+          invalid={invalid}
           value={value}
           disabled={disabled}
           onChange={(event) => setValue(event.currentTarget.value)}
@@ -638,6 +650,8 @@ function SelectPreviewInner({ preset, disabled }: { preset: "custom" | "indian-s
       ) : (
         <Select
           id="playground-select"
+          size={size}
+          invalid={invalid}
           value={value}
           disabled={disabled}
           onChange={(event) => setValue(event.currentTarget.value)}
@@ -653,16 +667,19 @@ function SelectPreviewInner({ preset, disabled }: { preset: "custom" | "indian-s
 
 export function SelectPlayground() {
   const [preset, setPreset] = useState<"custom" | "indian-states">("indian-states");
+  const [size, setSize] = useState<"sm" | "md" | "lg">("md");
+  const [invalid, setInvalid] = useState(false);
   const [disabled, setDisabled] = useState(false);
 
+  const sharedProps = `${size !== "md" ? ` size="${size}"` : ""}${invalid ? " invalid" : ""}${disabled ? " disabled" : ""}`;
   const code = preset === "indian-states"
-    ? `import { Select } from "@hobiui/react";\n\n<Select id="state-select" preset="indian-states" defaultValue="DL"${disabled ? " disabled" : ""} />`
-    : `import { Select } from "@hobiui/react";\n\n<Select id="team-select" defaultValue="docs"${disabled ? " disabled" : ""}>\n  <option value="docs">Documentation</option>\n  <option value="design">Design systems</option>\n</Select>`;
+    ? `import { Select } from "@hobiui/react";\n\n<Select id="state-select" preset="indian-states" defaultValue="DL"${sharedProps} />`
+    : `import { Select } from "@hobiui/react";\n\n<Select id="team-select" defaultValue="docs"${sharedProps}>\n  <option value="docs">Documentation</option>\n  <option value="design">Design systems</option>\n  <option value="platform">Platform</option>\n</Select>`;
 
   return (
     <ComponentPlayground
       title="Select"
-      description="Native select control with localized 36 Indian States & Union Territories preset."
+      description="Native select control with branded top-layer picker and localized 36 Indian States & Union Territories preset."
       code={code}
       controls={(
         <>
@@ -672,11 +689,18 @@ export function SelectPlayground() {
             options={["indian-states", "custom"]}
             onChange={(v) => setPreset(v as "custom" | "indian-states")}
           />
+          <SelectControl
+            label="Size"
+            value={size}
+            options={["sm", "md", "lg"]}
+            onChange={(v) => setSize(v as "sm" | "md" | "lg")}
+          />
+          <ToggleControl label="Invalid" checked={invalid} onChange={setInvalid} />
           <ToggleControl label="Disabled" checked={disabled} onChange={setDisabled} />
         </>
       )}
     >
-      <SelectPreviewInner preset={preset} disabled={disabled} />
+      <SelectPreviewInner preset={preset} size={size} invalid={invalid} disabled={disabled} />
     </ComponentPlayground>
   );
 }
