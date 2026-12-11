@@ -38,16 +38,19 @@
   align-items: start;
   gap: var(--hobiui-space-3);
   padding: var(--hobiui-space-3) var(--hobiui-space-4);
-  border: 1px solid var(--hobiui-color-border-strong);
+  --_toast-led: var(--hobiui-color-info);
+  --_toast-border: var(--hobiui-color-info);
+  border: 1.5px solid var(--_toast-border);
   border-radius: var(--hobiui-radius-control);
   background: var(--hobiui-color-surface-elevated);
   color: var(--hobiui-color-text-primary);
-  box-shadow: var(--hobiui-shadow-panel);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--_toast-border) 20%, transparent),
+    0 8px 20px -4px var(--hobiui-shadow-bevel-edge);
   pointer-events: auto;
   touch-action: pan-y;
   animation: hobiui-toast-enter var(--hobiui-motion-panel) both;
   transition: transform var(--hobiui-motion-fast), opacity var(--hobiui-motion-fast);
-  --_toast-led: var(--hobiui-color-info);
 }
 
 .hobiui-toast[data-exiting="true"] {
@@ -57,14 +60,17 @@
 
 .hobiui-toast--success {
   --_toast-led: var(--hobiui-color-led-success);
+  --_toast-border: var(--hobiui-color-success);
 }
 
 .hobiui-toast--warning {
   --_toast-led: var(--hobiui-color-warning);
+  --_toast-border: var(--hobiui-color-warning);
 }
 
 .hobiui-toast--error {
   --_toast-led: var(--hobiui-color-led-danger);
+  --_toast-border: var(--hobiui-color-error);
 }
 
 .hobiui-toast__led {
