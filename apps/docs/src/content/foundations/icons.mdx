@@ -1,41 +1,19 @@
 import CodeBlock from "../../components/code-block/CodeBlock";
 import IconCatalog from "../../components/icon-catalog/IconCatalog";
 
-export const installSnippet = `npm install @hobiui/icons`;
-
-export const iconExample = `import { SearchIcon, RupeeIcon } from "@hobiui/icons";
-
-export function Example() {
-  return (
-    <button type="button">
-      <SearchIcon size={16} aria-hidden="true" />
-      <span>Search records</span>
-    </button>
-  );
-}`;
-
 # Icons
 
-Standardized 24×24 React icons in `@hobiui/icons` for Core UI, Navigation, Forms, Feedback, and Indian institutional interfaces. Click any icon to copy its JSX tag or inspect its import and raw SVG markup.
+55 tree-shakeable 24×24 React icons (`1.75px` square stroke, miter join, `currentColor`) across Core UI, Navigation, Forms, Feedback, and Indian institutional sets. Press `/` to search or click any cell to copy its JSX and inspect SVG/import snippets.
 
-<h2 id="install-icons">Install the icon package</h2>
+<h2 id="install-icons">Install</h2>
 
-Install `@hobiui/icons` from npm (or see [Installation](?page=installation) for full peer setup):
-
-<CodeBlock code={installSnippet} label="Copy install command" />
+<CodeBlock code="npm install @hobiui/icons" label="Copy install command" />
 
 <h2 id="catalog">Icon catalog</h2>
 
 <IconCatalog />
 
-<h2 id="usage">Use an icon</h2>
-
-Icons inherit `currentColor`, use a 24×24 grid (`1.75px` square stroke, miter join), and accept a numeric or CSS length `size`.
-
-<CodeBlock code={iconExample} />
-
 <h2 id="accessible-icons">Accessibility</h2>
 
-- Decorative icons inside labeled buttons or links include `aria-hidden="true"` automatically.
-- For standalone icon-only controls, pass an explicit `aria-label` on the parent button or a `title` prop on the icon.
-- Pair semantic icon colors with visible labels when conveying status or validation state.
+- Decorative icons include `aria-hidden="true"` by default when no `title` or `aria-label` is passed.
+- Pass `title` for informative standalone icons, or place an `aria-label` on icon-only `<button>` triggers.

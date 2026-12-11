@@ -1,52 +1,48 @@
 import CodeBlock from "../../components/code-block/CodeBlock";
 
 export const appExample = `import { useState } from "react";
-import { Button, Input } from "@hobiui/react";
+import { Button, FormField, HobiProvider, Input, isValidIndianPinCode } from "@hobiui/react";
 
-export function ProjectNameForm() {
-  const [name, setName] = useState("");
+export function PinCodeForm() {
+  const [pin, setPin] = useState("");
+  const isValid = isValidIndianPinCode(pin);
 
   return (
-    <form onSubmit={(event) => {
-      event.preventDefault();
-      alert(\`Saved \${name}\`);
-    }}>
-      <label htmlFor="project-name">Project name</label>
-      <Input
-        id="project-name"
-        value={name}
-        onChange={(event) => setName(event.target.value)}
-        placeholder="Website refresh"
-      />
-      <Button type="submit" disabled={!name.trim()}>
-        Save project
-      </Button>
-    </form>
+    <HobiProvider locale="en-IN" theme="light" radius="precision" syncDocument>
+      <form onSubmit={(e) => e.preventDefault()}>
+        <FormField
+          label="PIN Code"
+          required
+          error={pin.length > 0 && !isValid ? "Enter a valid 6-digit PIN code." : undefined}
+        >
+          <Input
+            id="pin-code"
+            indianFormat="pin"
+            tabularNums
+            value={pin}
+            onChange={(e) => setPin(e.currentTarget.value)}
+            placeholder="110001"
+          />
+        </FormField>
+        <Button type="submit" variant="signal" disabled={!isValid}>
+          Continue
+        </Button>
+      </form>
+    </HobiProvider>
   );
 }`;
 
 # Quick start
 
-This guide takes a React app from installed packages to a working form. If you have not installed Hobi UI yet, follow [Installation](?page=installation) first.
+Build an accessible form using `HobiProvider`, `FormField`, `Input`, `Button`, and India-first validation. Ensure styles are loaded per [Installation](?page=installation).
 
-<h2 id="load-css">1. Load the stylesheets</h2>
-
-Add the imports once to the app entry file, such as `src/main.tsx` or the global stylesheet entry:
-
-```tsx
-import "@hobiui/tokens/index.css";
-import "@hobiui/react/style.css";
-```
-
-<h2 id="render-component">2. Render a component</h2>
-
-Import components from the package root. The example below keeps input state in React and uses a native form submit handler.
+<h2 id="render-component">1. Form with PIN validation</h2>
 
 <CodeBlock code={appExample} />
 
-<h2 id="customize">3. Customize the brand</h2>
+<h2 id="customize">2. Override semantic tokens</h2>
 
-Override semantic variables in a stylesheet loaded after the package tokens. Prefer semantic roles such as brand and surface over primitive palette values:
+Customize tokens after importing `@hobiui/tokens/index.css`:
 
 ```css
 :root {
@@ -55,17 +51,4 @@ Override semantic variables in a stylesheet loaded after the package tokens. Pre
 }
 ```
 
-The default theme follows `prefers-color-scheme`. Set `data-theme="light"` or `data-theme="dark"` on the root element to select a theme explicitly. Read [Design tokens](?page=design-tokens) and [Theming](?page=theming) for the full token model.
-
-<h2 id="add-icons">4. Add an icon (optional)</h2>
-
-```tsx
-import { Button } from "@hobiui/react";
-import { SearchIcon } from "@hobiui/icons";
-
-<Button aria-label="Search">
-  <SearchIcon aria-hidden="true" size={18} />
-</Button>
-```
-
-When an icon is decorative, hide it from assistive technology and give an icon-only control an accessible name. Browse the [Icons](?page=icons) catalog for available exports.
+Toggle modes globally via `<HobiProvider theme="dark" radius="architectural" density="compact" syncDocument />`. See [Colors](?page=colors) and [Design tokens](?page=design-tokens).

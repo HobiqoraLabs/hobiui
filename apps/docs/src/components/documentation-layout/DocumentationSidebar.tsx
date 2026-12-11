@@ -58,7 +58,7 @@ export default function DocumentationSidebar({
                         aria-current={isActive ? "page" : undefined}
                         onClick={() => onPageChange(item.id)}
                       >
-                        <ItemIcon size={17} className="hobiui-nav-icon" />
+                        <ItemIcon size={17} active={isActive} className="hobiui-nav-icon" />
                         <span>{getNavigationLabel(item, lang)}</span>
                         {!isActive && (
                           <ChevronRightIcon className="hobiui-sidebar__chevron" />

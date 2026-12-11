@@ -1,11 +1,12 @@
-import { useEffect, useMemo, useRef, useState, type ComponentType, type SVGProps } from "react";
+import { useEffect, useMemo, useRef, useState, type ComponentType } from "react";
 import { useHobiLocale } from "@hobiui/react";
 import * as HobiIcons from "@hobiui/icons";
+import type { IconProps } from "@hobiui/icons";
 import { docsStrings } from "../../config/i18n";
 import "./IconCatalog.css";
 
 type IconCategory = "Core UI" | "Navigation" | "Forms" | "Feedback" | "Institutional";
-type IconComponent = ComponentType<SVGProps<SVGSVGElement> & { size?: number | string }>;
+type IconComponent = ComponentType<IconProps>;
 
 interface IconEntry {
   exportName: string;
@@ -95,6 +96,7 @@ export function IconCatalog({ locale }: { locale?: "en" | "hi" }) {
   const [activeCategory, setActiveCategory] = useState<"All" | IconCategory>("All");
   const [previewSize, setPreviewSize] = useState<16 | 20 | 24>(20);
   const [strokeWidth, setStrokeWidth] = useState<1.5 | 1.75 | 2>(1.75);
+  const [previewActive, setPreviewActive] = useState(false);
   const [selectedName, setSelectedName] = useState<string>("SearchIcon");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [liveStatus, setLiveStatus] = useState("");
@@ -173,9 +175,10 @@ export function IconCatalog({ locale }: { locale?: "en" | "hi" }) {
 
   const handleCellClick = (icon: IconEntry) => {
     setSelectedName(icon.exportName);
+    const jsxTag = previewActive ? `<${icon.exportName} active />` : `<${icon.exportName} />`;
     void triggerCopy(
       `cell:${icon.exportName}`,
-      `<${icon.exportName} />`,
+      jsxTag,
       docsStrings[activeLang].iconCatalog.copiedStatus(icon.exportName),
     );
   };
@@ -260,6 +263,23 @@ export function IconCatalog({ locale }: { locale?: "en" | "hi" }) {
               ))}
             </div>
 
+            <div className="hobi-icon-segmented" role="group" aria-label={isHi ? "आइकन स्थिति" : "Icon state"}>
+              <button
+                type="button"
+                aria-pressed={!previewActive}
+                onClick={() => setPreviewActive(false)}
+              >
+                {isHi ? "आउटलाइन" : "Outline"}
+              </button>
+              <button
+                type="button"
+                aria-pressed={previewActive}
+                onClick={() => setPreviewActive(true)}
+              >
+                {isHi ? "सक्रिय" : "Active"}
+              </button>
+            </div>
+
             <div className="hobi-icon-segmented" role="group" aria-label={isHi ? "स्ट्रोक मोटाई" : "Stroke width"}>
               {([1.5, 1.75, 2] as const).map((sw) => (
                 <button
@@ -281,12 +301,12 @@ export function IconCatalog({ locale }: { locale?: "en" | "hi" }) {
         <div className="hobi-icon-inspector">
           <div className="hobi-icon-inspector__preview">
             <div className="hobi-icon-inspector__box" ref={inspectorGlyphRef}>
-              <selectedIcon.Component size={24} strokeWidth={strokeWidth} />
+              <selectedIcon.Component size={24} strokeWidth={strokeWidth} active={previewActive} />
             </div>
             <div>
               <div className="hobi-icon-inspector__title">{selectedIcon.exportName}</div>
               <div className="hobi-icon-inspector__sub">
-                {categoryLabels[selectedIcon.category]} · 24×24 viewBox · stroke {strokeWidth}
+                {categoryLabels[selectedIcon.category]} · 24×24 viewBox · {previewActive ? (isHi ? "सक्रिय" : "active") : (isHi ? "आउटलाइन" : "outline")} · stroke {strokeWidth}
               </div>
             </div>
           </div>
@@ -299,12 +319,14 @@ export function IconCatalog({ locale }: { locale?: "en" | "hi" }) {
               onClick={() =>
                 void triggerCopy(
                   "inspector:jsx",
-                  `<${selectedIcon.exportName} />`,
-                  isHi ? `${selectedIcon.exportName} JSX कॉपी हो गया।` : `Copied <${selectedIcon.exportName} />.`,
+                  previewActive ? `<${selectedIcon.exportName} active />` : `<${selectedIcon.exportName} />`,
+                  isHi ? `${selectedIcon.exportName} JSX कॉपी हो गया।` : `Copied <${selectedIcon.exportName}${previewActive ? " active" : ""} />.`,
                 )
               }
             >
-              {copiedKey === "inspector:jsx" ? (isHi ? "JSX कॉपी हुआ" : "Copied JSX") : `<${selectedIcon.exportName} />`}
+              {copiedKey === "inspector:jsx"
+                ? (isHi ? "JSX कॉपी हुआ" : "Copied JSX")
+                : (previewActive ? `<${selectedIcon.exportName} active />` : `<${selectedIcon.exportName} />`)}
             </button>
             <button
               type="button"
@@ -363,7 +385,7 @@ export function IconCatalog({ locale }: { locale?: "en" | "hi" }) {
                       {isCopied ? (isHi ? "कॉपी हुआ" : "Copied") : (isHi ? "कॉपी" : "Copy")}
                     </span>
                     <span className="hobi-icon-cell__glyph">
-                      <icon.Component size={previewSize} strokeWidth={strokeWidth} aria-hidden="true" />
+                      <icon.Component size={previewSize} strokeWidth={strokeWidth} active={previewActive} aria-hidden="true" />
                     </span>
                     <span className="hobi-icon-cell__label">{icon.label}</span>
                   </button>

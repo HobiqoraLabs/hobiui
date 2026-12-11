@@ -65,7 +65,6 @@
 .hobiui-button.hobiui-sidebar__link[data-active="true"] { background: var(--hobiui-color-surface-recessed); color: var(--hobiui-color-text-strong); font-weight: 600; box-shadow: none; }
 .hobiui-button.hobiui-sidebar__link:focus-visible { outline: 2px solid var(--hobiui-color-focus); outline-offset: 1px; }
 .hobiui-nav-icon { display: block; width: 17px; height: 17px; }
-.hobiui-sidebar__link[data-active="true"] .hobiui-nav-icon { fill: currentColor; stroke-width: 1.2; }
 .hobiui-sidebar__link span { min-width: 0; overflow-wrap: anywhere; }
 .hobiui-sidebar__chevron { width: 13px; height: 13px; color: var(--hobiui-color-text-muted); }
 .hobiui-sidebar__empty { margin: var(--hobiui-space-2) 2px; color: var(--hobiui-color-text-muted); font-size: var(--hobiui-font-size-sm); line-height: 1.5; }
