@@ -499,15 +499,24 @@ type InputFormatOption = "none" | IndianInputFormat;
 
 function InputPreviewInner({
   indianFormat,
+  size,
+  invalid,
   required,
   disabled,
 }: {
   indianFormat: InputFormatOption;
+  size: "sm" | "md" | "lg";
+  invalid: boolean;
   required: boolean;
   disabled: boolean;
 }) {
   const { locale } = useHobiLocale();
   const isHi = locale.startsWith("hi");
+  const [value, setValue] = useState("");
+
+  useEffect(() => {
+    setValue("");
+  }, [indianFormat]);
 
   const meta: Record<InputFormatOption, { labelEn: string; labelHi: string; placeholder: string; type: string }> = {
     none: { labelEn: "Applicant name", labelHi: "आवेदक का नाम", placeholder: isHi ? "आदित्य शर्मा" : "Aditya Sharma", type: "text" },
@@ -527,9 +536,13 @@ function InputPreviewInner({
         id="playground-input"
         name={`demo-${indianFormat}`}
         type={active.type}
+        size={size}
+        invalid={invalid}
         indianFormat={indianFormat === "none" ? undefined : indianFormat}
         tabularNums={indianFormat !== "none"}
         startAddon={indianFormat === "mobile" ? "+91" : indianFormat === "none" ? undefined : "IN"}
+        value={value}
+        onChange={(event) => setValue(event.currentTarget.value)}
         required={required}
         disabled={disabled}
         placeholder={active.placeholder}
@@ -544,10 +557,12 @@ function InputPreviewInner({
 
 export function InputPlayground() {
   const [indianFormat, setIndianFormat] = useState<InputFormatOption>("aadhaar");
+  const [size, setSize] = useState<"sm" | "md" | "lg">("md");
+  const [invalid, setInvalid] = useState(false);
   const [required, setRequired] = useState(true);
   const [disabled, setDisabled] = useState(false);
 
-  const code = `import { Input } from "@hobiui/react";\n\n<Input\n  id="applicant-field"\n  ${indianFormat !== "none" ? `indianFormat="${indianFormat}"\n  tabularNums\n  startAddon="${indianFormat === "mobile" ? "+91" : "IN"}"` : 'type="text"'}${required ? "\n  required" : ""}${disabled ? "\n  disabled" : ""}\n/>`;
+  const code = `import { Input } from "@hobiui/react";\n\n<Input\n  id="applicant-field"\n  ${indianFormat !== "none" ? `indianFormat="${indianFormat}"\n  tabularNums\n  startAddon="${indianFormat === "mobile" ? "+91" : "IN"}"` : 'type="text"'}${size !== "md" ? `\n  size="${size}"` : ""}${invalid ? "\n  invalid" : ""}${required ? "\n  required" : ""}${disabled ? "\n  disabled" : ""}\n/>`;
 
   return (
     <ComponentPlayground
@@ -566,12 +581,25 @@ export function InputPlayground() {
             options={["none", "aadhaar", "pan", "ifsc", "pin", "mobile"]}
             onChange={(value) => setIndianFormat(value as InputFormatOption)}
           />
+          <SelectControl
+            label="Size"
+            value={size}
+            options={["sm", "md", "lg"]}
+            onChange={(value) => setSize(value as "sm" | "md" | "lg")}
+          />
+          <ToggleControl label="Invalid" checked={invalid} onChange={setInvalid} />
           <ToggleControl label="Required" checked={required} onChange={setRequired} />
           <ToggleControl label="Disabled" checked={disabled} onChange={setDisabled} />
         </>
       )}
     >
-      <InputPreviewInner indianFormat={indianFormat} required={required} disabled={disabled} />
+      <InputPreviewInner
+        indianFormat={indianFormat}
+        size={size}
+        invalid={invalid}
+        required={required}
+        disabled={disabled}
+      />
     </ComponentPlayground>
   );
 }

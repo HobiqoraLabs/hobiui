@@ -258,6 +258,33 @@ describe("form controls", () => {
     const signalSwitch = screen.getByRole("switch", { name: "Signal mode" });
     expect(signalSwitch.closest(".hobiui-switch")).toHaveClass("hobiui-switch--signal");
   });
+
+  it("normalizes Indian Aadhaar, PAN, PIN, and mobile inputs dynamically while typing", async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <label htmlFor="aadhaar-live">Aadhaar</label>
+        <Input id="aadhaar-live" indianFormat="aadhaar" startAddon="IN" />
+        <label htmlFor="pan-live">PAN live</label>
+        <Input id="pan-live" indianFormat="pan" />
+        <label htmlFor="mobile-live">Mobile live</label>
+        <Input id="mobile-live" indianFormat="mobile" startAddon="+91" />
+      </>,
+    );
+
+    const aadhaar = screen.getByRole("textbox", { name: "Aadhaar" });
+    await user.type(aadhaar, "12ab345678901299");
+    expect(aadhaar).toHaveValue("1234 5678 9012");
+
+    const pan = screen.getByRole("textbox", { name: "PAN live" });
+    await user.type(pan, "abc-de1234f");
+    expect(pan).toHaveValue("ABCDE1234F");
+
+    const mobile = screen.getByRole("textbox", { name: "Mobile live" });
+    await user.type(mobile, "98ab76543210");
+    expect(mobile).toHaveValue("98765 43210");
+    expect(mobile).toHaveAttribute("maxlength", "11");
+  });
 });
 
 describe("Tabs", () => {
