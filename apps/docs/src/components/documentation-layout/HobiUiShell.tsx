@@ -452,35 +452,37 @@ export default function HobiUiShell() {
         </header>
 
         <div className="hobiui-layout">
-          <button
-            ref={mobileMenuTriggerRef}
-            className="hobiui-mobile-menu-toggle"
-            type="button"
-            aria-label={t.openMenu}
-            aria-expanded={isMobileNavigationOpen}
-            aria-controls="hobiui-mobile-navigation"
-            onClick={() => openMobileDialog(mobileNavigationDialogRef.current)}
-          >
-            <MenuIcon aria-hidden="true" />
-          </button>
+          <div className="hobiui-mobile-bar">
+            <button
+              ref={mobileMenuTriggerRef}
+              className="hobiui-mobile-menu-toggle"
+              type="button"
+              aria-label={t.openMenu}
+              aria-expanded={isMobileNavigationOpen}
+              aria-controls="hobiui-mobile-navigation"
+              onClick={() => openMobileDialog(mobileNavigationDialogRef.current)}
+            >
+              <MenuIcon aria-hidden="true" />
+            </button>
 
-          <button
-            ref={mobileOutlineTriggerRef}
-            className="hobiui-mobile-outline-toggle"
-            type="button"
-            aria-label={t.openOutline}
-            aria-expanded={isMobileOutlineOpen}
-            aria-controls="hobiui-mobile-outline"
-            onClick={() => openMobileDialog(mobileOutlineDialogRef.current)}
-          >
-            <svg viewBox="0 0 20 20" aria-hidden="true">
-              <circle cx="4" cy="5" r="1" />
-              <circle cx="4" cy="10" r="1" />
-              <circle cx="4" cy="15" r="1" />
-              <path d="M8 5h9M8 10h9M8 15h9" />
-            </svg>
-            <span>{t.onThisPage}</span>
-          </button>
+            <button
+              ref={mobileOutlineTriggerRef}
+              className="hobiui-mobile-outline-toggle"
+              type="button"
+              aria-label={t.openOutline}
+              aria-expanded={isMobileOutlineOpen}
+              aria-controls="hobiui-mobile-outline"
+              onClick={() => openMobileDialog(mobileOutlineDialogRef.current)}
+            >
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <circle cx="4" cy="5" r="1" />
+                <circle cx="4" cy="10" r="1" />
+                <circle cx="4" cy="15" r="1" />
+                <path d="M8 5h9M8 10h9M8 15h9" />
+              </svg>
+              <span>{t.onThisPage}</span>
+            </button>
+          </div>
 
           <div className="hobiui-left-column">
             <div className="hobiui-left-column__art" aria-hidden="true">

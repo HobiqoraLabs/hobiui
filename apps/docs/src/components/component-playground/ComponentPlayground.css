@@ -101,12 +101,6 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .component-playground__toolbar-btn {
-    transition: color 120ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-}
-
 @supports (anchor-name: --a) and (position-anchor: --a) and (anchor-scope: all) {
   .component-playground__toolbar-group,
   .component-playground__inspector-tabs {
@@ -156,10 +150,6 @@
     .component-playground__toolbar-group::before,
     .component-playground__inspector-tabs::before {
       transition: inset 200ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .component-playground__inspector-tabs button {
-      transition: color 140ms ease;
     }
   }
 }
@@ -398,10 +388,21 @@
   .component-playground__controls legend { grid-column: 1 / -1; }
 }
 
+@container playground (max-width: 34rem) {
+  .component-playground__toolbar-sep { display: none; }
+}
+
+@media (max-width: 47.5em) {
+  .component-playground__toolbar-sep { display: none; }
+}
+
 @container playground (min-width: 39rem) {
   .component-playground__body { grid-template-columns: minmax(0, 1fr) minmax(200px, 250px); }
   .component-playground__controls { grid-template-columns: minmax(0, 1fr); }
   .component-playground__controls legend { grid-column: auto; }
+  .component-playground--stacked .component-playground__body { grid-template-columns: minmax(0, 1fr); }
+  .component-playground--stacked .component-playground__controls { grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); }
+  .component-playground--stacked .component-playground__controls legend { grid-column: 1 / -1; }
 }
 
 @container playground (max-width: 25.99rem) {

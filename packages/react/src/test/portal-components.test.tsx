@@ -9,6 +9,7 @@ import {
   Dialog,
   FileUpload,
   FormField,
+  HobiBanner,
   HobiProvider,
   Input,
   Link,
@@ -221,6 +222,34 @@ describe("Content, navigation, and feedback components", () => {
     const extLink = screen.getByRole("link", { name: "Hobi UI Docs" });
     expect(extLink).toHaveAttribute("target", "_blank");
     expect(extLink).toHaveAttribute("rel", "noopener noreferrer");
+    expect(extLink).toHaveAttribute("aria-description", "Opens in a new tab");
+  });
+
+  it("localizes SideNav default aria-label, Link external cue, and controlled HobiBanner activeLocale", () => {
+    render(
+      <HobiProvider locale="hi-IN">
+        <SideNav items={[{ label: "परिचय", href: "#overview", current: true }]} />
+        <Link href="https://ui.hobiqora.in" external>
+          दस्तावेज़
+        </Link>
+        <HobiBanner
+          activeLocale="en-IN"
+          locales={[
+            { code: "en-IN", label: "English" },
+            { code: "hi-IN", label: "हिन्दी" },
+          ]}
+          onLocaleChange={vi.fn()}
+        />
+      </HobiProvider>,
+    );
+
+    expect(screen.getByRole("navigation", { name: "अनुभाग" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "दस्तावेज़" })).toHaveAttribute(
+      "aria-description",
+      "नए टैब में खुलता है",
+    );
+    expect(screen.getByRole("button", { name: "English" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "हिन्दी" })).toHaveAttribute("aria-pressed", "false");
   });
 
   it("renders ToastRegion, Spinner, and Skeleton with localized accessible statuses", async () => {

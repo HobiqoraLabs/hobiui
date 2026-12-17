@@ -34,6 +34,7 @@ interface ComponentPlaygroundProps {
   controls: ReactNode;
   code: string | ((ctx: { lang: PreviewLang }) => string);
   tokenSummary?: string[];
+  stacked?: boolean;
   children: ReactNode;
 }
 
@@ -105,6 +106,7 @@ function ComponentPlayground({
   controls,
   code,
   tokenSummary,
+  stacked = false,
   children,
 }: ComponentPlaygroundProps) {
   const { locale } = useHobiLocale();
@@ -195,7 +197,10 @@ function ComponentPlayground({
   const resolvedCode = typeof code === "function" ? code({ lang: previewLang }) : code;
 
   return (
-    <section className="component-playground" aria-label={`${title} playground`}>
+    <section
+      className={`component-playground${stacked ? " component-playground--stacked" : ""}`}
+      aria-label={`${title} playground`}
+    >
       <div className="component-playground__heading">
         <div>
           <h3>{title}</h3>

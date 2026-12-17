@@ -1,4 +1,5 @@
 import type { AnchorHTMLAttributes, ReactNode } from "react";
+import { useHobiLocale } from "../provider/HobiProvider";
 import "./link.css";
 
 export interface LinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
@@ -19,6 +20,7 @@ export function Link({
   children,
   ...props
 }: LinkProps) {
+  const { messages } = useHobiLocale();
   const classes = [
     "hobiui-link",
     underline === "hover" ? "hobiui-link--hover" : "",
@@ -28,11 +30,14 @@ export function Link({
     .filter(Boolean)
     .join(" ");
 
+  const opensExternal = external || target === "_blank";
+
   return (
     <a
       {...props}
       target={external ? (target ?? "_blank") : target}
       rel={external ? (rel ?? "noopener noreferrer") : rel}
+      aria-description={props["aria-description"] ?? (opensExternal ? messages.link.opensNewTab : undefined)}
       className={classes}
     >
       <span>{children}</span>

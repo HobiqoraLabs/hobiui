@@ -2,8 +2,19 @@ import { ShellPreviewPlayground } from "../../../components/component-playground
 
 # SiteHeader, SiteFooter व पेज लेआउट
 
-`SiteHeader`, `PageContainer`, `PageHeader` और `SiteFooter` का उपयोग करके हर होबिकोरा वेबसाइट में एक जैसा हेडर, स्किप-लिंक, नेविगेशन और फ़ुटर संरचना रखें।
+`HobiBanner`, `SiteHeader`, `PageContainer`, `PageHeader`, `PixelDivider` और `SiteFooter` का एक साथ उपयोग करके हर होबिकोरा पोर्टल में समान लैंडमार्क, स्किप-लिंक, रिस्पॉन्सिव नेविगेशन और फ़ुटर कॉलम बनाए रखें।
 
-<h2 id="preview">पूर्वावलोकन</h2>
+<h2 id="playground">प्लेग्राउंड</h2>
+
+डेस्कटॉप इनलाइन नेविगेशन व मोबाइल मेनू ड्रॉअर, सक्रिय रूट सूचक, फ़ुटर लिंक कॉलम और डेंसिटी व थीम टोकन का लाइव परीक्षण करें।
 
 <ShellPreviewPlayground />
+
+<h2 id="props">प्रॉप्स</h2>
+
+`SiteHeader` में `siteName`, `subtitle`, `homeHref`, `onHomeClick`, `navItems`, `actions` और `skipToHref` (डिफ़ॉल्ट `"#main-content"`) मिलते हैं। `SiteFooter` में `siteName`, `description`, `columns`, `legal`, `meta` और `artwork` प्रॉप्स उपलब्ध हैं।
+
+<h2 id="accessibility">सुलभता (Accessibility)</h2>
+
+- `SiteHeader` में `skipToHref` की ओर जाने वाला स्किप-लिंक अंतर्निहित होता है और सक्रिय पृष्ठ पर `aria-current="page"` सेट होता है।
+- संकरी स्क्रीन पर नेविगेशन बटन `aria-expanded`, `aria-controls` और `Escape` कुंजी समर्थन के साथ खुलता है तथा बंद होने पर फ़ोकस वापस मेनू बटन पर लौटता है।

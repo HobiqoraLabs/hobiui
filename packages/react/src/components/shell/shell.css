@@ -1,6 +1,7 @@
 .hobiui-banner {
   background: var(--hobiui-color-surface-banner);
   color: var(--hobiui-color-on-banner);
+  border-block-start: 1px solid var(--hobiui-color-border-hairline);
   border-block-end: 2px solid var(--hobiui-color-accent);
   font-size: calc(var(--hobiui-font-size-sm) * var(--hobiui-indic-optical-scale, 1));
   line-height: var(--hobiui-line-height-ui, 1.35);
@@ -11,10 +12,10 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--hobiui-space-2) var(--hobiui-space-4);
+  gap: var(--hobiui-density-gap, var(--hobiui-space-2)) var(--hobiui-density-pad-x, var(--hobiui-space-4));
   max-width: var(--hobiui-container-lg, 80rem);
   margin-inline: auto;
-  padding: var(--hobiui-space-2) var(--hobiui-space-4);
+  padding: var(--hobiui-density-pad-y, 6px) var(--hobiui-density-pad-x, var(--hobiui-space-4));
 }
 
 .hobiui-banner__identity {
@@ -100,10 +101,6 @@
     .hobiui-banner__lang-group::before {
       transition: inset 200ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-
-    .hobiui-banner__lang-btn {
-      transition: color 120ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
   }
 
   @media (forced-colors: active) {
@@ -160,9 +157,9 @@
   justify-content: space-between;
   gap: var(--hobiui-space-4);
   max-width: var(--hobiui-container-lg, 80rem);
-  min-height: 60px;
+  min-height: calc(var(--hobiui-control-height-lg, 44px) + var(--hobiui-density-pad-y, 6px) * 2);
   margin-inline: auto;
-  padding: var(--hobiui-space-2) var(--hobiui-space-4);
+  padding: var(--hobiui-density-pad-y, 6px) var(--hobiui-density-pad-x, var(--hobiui-space-4));
 }
 
 .hobiui-site-header__brand {
@@ -195,7 +192,7 @@
 }
 
 .hobiui-site-header__subtitle {
-  color: var(--hobiui-color-text-muted);
+  color: var(--hobiui-color-text-secondary);
   font-size: var(--hobiui-font-size-xs);
   line-height: 1.25;
 }
@@ -226,7 +223,6 @@
   font-weight: 550;
   line-height: var(--hobiui-line-height-ui, 1.35);
   text-decoration: none;
-  transition: background-color var(--hobiui-motion-fast), color var(--hobiui-motion-fast);
 }
 
 .hobiui-site-header__link:hover {
@@ -307,7 +303,7 @@
   }
 }
 
-@container hobiui-header (max-width: 44rem) {
+@container hobiui-header (max-width: 39rem) {
   .hobiui-site-header__nav--desktop {
     display: none;
   }
@@ -325,10 +321,10 @@
 
 .hobiui-site-footer__inner {
   display: grid;
-  gap: var(--hobiui-space-6);
+  gap: calc(var(--hobiui-density-pad-y, 6px) * 3);
   max-width: var(--hobiui-container-lg, 80rem);
   margin-inline: auto;
-  padding: var(--hobiui-space-8) var(--hobiui-space-4);
+  padding: calc(var(--hobiui-density-pad-y, 6px) * 4) var(--hobiui-density-pad-x, var(--hobiui-space-4));
 }
 
 .hobiui-site-footer__top {
@@ -365,7 +361,7 @@
 .hobiui-site-footer__description {
   margin: 0;
   max-width: 38ch;
-  color: var(--hobiui-color-text-muted);
+  color: var(--hobiui-color-text-secondary);
   font-size: calc(var(--hobiui-font-size-sm) * var(--hobiui-indic-optical-scale, 1));
   line-height: var(--hobiui-line-height-body, 1.5);
 }
@@ -411,7 +407,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--hobiui-space-3);
-  color: var(--hobiui-color-text-muted);
+  color: var(--hobiui-color-text-secondary);
   font-size: var(--hobiui-font-size-xs);
   line-height: var(--hobiui-line-height-body, 1.5);
 }
@@ -419,7 +415,7 @@
 .hobiui-page-container {
   width: 100%;
   margin-inline: auto;
-  padding-inline: var(--hobiui-space-4);
+  padding-inline: var(--hobiui-density-pad-x, var(--hobiui-space-4));
 }
 
 .hobiui-page-container--sm { max-width: var(--hobiui-container-sm, 42rem); }
@@ -428,8 +424,8 @@
 
 .hobiui-page-header {
   display: grid;
-  gap: var(--hobiui-space-3);
-  padding-block: var(--hobiui-space-6) var(--hobiui-space-5);
+  gap: var(--hobiui-density-gap, var(--hobiui-space-3));
+  padding-block: calc(var(--hobiui-density-pad-y, 6px) * 3.5) calc(var(--hobiui-density-pad-y, 6px) * 3);
   border-block-end: 1px solid var(--hobiui-color-border-hairline);
 }
 
@@ -461,7 +457,7 @@
 .hobiui-page-header__description {
   margin: 0;
   max-width: var(--hobiui-measure, 68ch);
-  color: var(--hobiui-color-text-muted);
+  color: var(--hobiui-color-text-secondary);
   font-size: calc(var(--hobiui-font-size-lg, 1rem) * var(--hobiui-indic-optical-scale, 1));
   line-height: var(--hobiui-line-height-body, 1.5);
   text-wrap: pretty;

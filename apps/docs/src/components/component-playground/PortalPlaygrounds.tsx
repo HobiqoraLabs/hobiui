@@ -7,7 +7,6 @@ import {
   Breadcrumb,
   Button,
   Card,
-  DotGridMark,
   FileUpload,
   FormField,
   HobiBanner,
@@ -1195,19 +1194,65 @@ ${skeletonLine}`;
   );
 }
 
+function HobiBannerPreviewInner({ showSwitcher }: { showSwitcher: boolean }) {
+  const { locale } = useHobiLocale();
+  const [bannerLocale, setBannerLocale] = useState(locale);
+
+  if (bannerLocale !== locale && !showSwitcher) {
+    // Keep readout consistent when switcher is hidden.
+  }
+
+  const isBannerHi = (showSwitcher ? bannerLocale : locale).startsWith("hi");
+
+  return (
+    <div style={{ width: "100%", borderRadius: "var(--hobiui-radius-control)", overflow: "hidden" }}>
+      <HobiBanner
+        activeLocale={showSwitcher ? bannerLocale : locale}
+        statement={isBannerHi ? "होबिकोरा डिज़ाइन सिस्टम द्वारा निर्मित" : "Built with Hobiqora Design System"}
+        locales={
+          showSwitcher
+            ? [
+                { code: "en-IN", label: "English" },
+                { code: "hi-IN", label: "हिन्दी" },
+              ]
+            : undefined
+        }
+        onLocaleChange={(next) => setBannerLocale(next)}
+      />
+    </div>
+  );
+}
+
 export function HobiBannerPlayground() {
   const [showSwitcher, setShowSwitcher] = useState(true);
-  const [previewLocale, setPreviewLocale] = useState("en-IN");
   const { locale } = useHobiLocale();
   const isHi = locale.startsWith("hi");
-  const code = showSwitcher
-    ? `import { HobiBanner } from "@hobiui/react";\n\n<HobiBanner\n  locales={[\n    { code: "en-IN", label: "English" },\n    { code: "hi-IN", label: "हिन्दी" },\n  ]}\n  onLocaleChange={setLocale}\n/>`
-    : `import { HobiBanner } from "@hobiui/react";\n\n<HobiBanner />`;
+
+  const code = ({ lang }: { lang: "en" | "hi" }) => {
+    const hi = lang === "hi";
+    if (!showSwitcher) {
+      return `import { HobiBanner } from "@hobiui/react";
+
+<HobiBanner statement="${hi ? "होबिकोरा डिज़ाइन सिस्टम द्वारा निर्मित" : "Built with Hobiqora Design System"}" />`;
+    }
+    return `import { HobiBanner } from "@hobiui/react";
+
+<HobiBanner
+  statement="${hi ? "होबिकोरा डिज़ाइन सिस्टम द्वारा निर्मित" : "Built with Hobiqora Design System"}"
+  activeLocale="${hi ? "hi-IN" : "en-IN"}"
+  locales={[
+    { code: "en-IN", label: "English" },
+    { code: "hi-IN", label: "हिन्दी" },
+  ]}
+  onLocaleChange={setLocale}
+/>`;
+  };
 
   return (
     <ComponentPlayground
+      stacked
       title="HobiBanner"
-      description={isHi ? "पहचान पट्टी में भाषा स्विचर टॉगल करें।" : "Toggle the built-in bilingual language switcher."}
+      description={isHi ? "पहचान पट्टी में द्विभाषी स्विचर और सक्रिय भाषा नियंत्रण जांचें।" : "Test the institutional identity strip, active language pill, and optional switcher."}
       code={code}
       controls={(
         <label className="component-playground__toggle">
@@ -1216,41 +1261,171 @@ export function HobiBannerPlayground() {
         </label>
       )}
     >
-      <div style={{ width: "100%", borderRadius: "8px", overflow: "hidden" }}>
-        <HobiBanner
-          statement={previewLocale === "hi-IN" ? "होबिकोरा डिज़ाइन सिस्टम द्वारा निर्मित" : "Built with Hobiqora Design System"}
-          locales={showSwitcher ? [{ code: "en-IN", label: "English" }, { code: "hi-IN", label: "हिन्दी" }] : undefined}
-          onLocaleChange={setPreviewLocale}
-        />
-      </div>
+      <HobiBannerPreviewInner key={locale} showSwitcher={showSwitcher} />
     </ComponentPlayground>
+  );
+}
+
+function ShellPreviewInner({
+  showBanner,
+  navCount,
+  showFooterColumns,
+  dividerVariant,
+}: {
+  showBanner: boolean;
+  navCount: "2" | "3";
+  showFooterColumns: boolean;
+  dividerVariant: "accent" | "subtle";
+}) {
+  const { locale } = useHobiLocale();
+  const isHi = locale.startsWith("hi");
+  const [activeNav, setActiveNav] = useState("home");
+
+  const allNavItems = [
+    { id: "home", label: isHi ? "मुख्य पृष्ठ" : "Home", href: "#preview-home" },
+    { id: "services", label: isHi ? "सेवाएं" : "Services", href: "#preview-services" },
+    { id: "guide", label: isHi ? "मार्गदर्शिका" : "Guidelines", href: "#preview-guide" },
+  ];
+  const navItems = (navCount === "2" ? allNavItems.slice(0, 2) : allNavItems).map((item) => ({
+    label: item.label,
+    href: item.href,
+    current: activeNav === item.id,
+    onClick: () => setActiveNav(item.id),
+  }));
+
+  const footerColumns = showFooterColumns
+    ? [
+        {
+          heading: isHi ? "पोर्टल" : "Portal",
+          links: [
+            { label: isHi ? "नागरिक सेवाएं" : "Citizen services", href: "#services", onClick: () => setActiveNav("services") },
+            { label: isHi ? "दस्तावेज़ जांच" : "Verify records", href: "#verify", onClick: () => setActiveNav("guide") },
+          ],
+        },
+        {
+          heading: isHi ? "सहायता" : "Support",
+          links: [
+            { label: isHi ? "सुलभता" : "Accessibility", href: "#accessibility", onClick: () => {} },
+            { label: isHi ? "संपर्क" : "Contact", href: "#contact", onClick: () => {} },
+          ],
+        },
+      ]
+    : [];
+
+  return (
+    <div style={{ width: "100%", border: "1px solid var(--hobiui-color-border-subtle)", borderRadius: "var(--hobiui-radius-control)", overflow: "hidden" }}>
+      {showBanner && <HobiBanner />}
+      <SiteHeader
+        siteName={isHi ? "जन सेवा पोर्टल" : "Jan Seva Portal"}
+        subtitle={isHi ? "एकीकृत नागरिक केंद्र" : "Unified citizen portal"}
+        skipToHref="#preview-shell-main"
+        onHomeClick={() => setActiveNav("home")}
+        navItems={navItems}
+      />
+      <main id="preview-shell-main" tabIndex={-1}>
+        <PageContainer size="md">
+          <PageHeader
+            title={isHi ? "नागरिक डैशबोर्ड" : "Citizen Dashboard"}
+            description={
+              isHi
+                ? "लंबे और छोटे स्क्रीन पर सुसंगत लैंडमार्क, स्किप-लिंक व नेविगेशन।"
+                : "Consistent landmarks, skip navigation, and header framing across screen sizes."
+            }
+          />
+        </PageContainer>
+      </main>
+      <PixelDivider variant={dividerVariant} />
+      <SiteFooter
+        siteName="Hobiqora"
+        description={isHi ? "संस्थागत वेब सेवाओं के लिए द्विभाषी डिज़ाइन शेल।" : "Bilingual institutional portal shell powered by Hobi UI tokens."}
+        columns={footerColumns}
+        legal={isHi ? "© 2026 होबिकोरा लैब्स" : "© 2026 Hobiqora"}
+      />
+    </div>
   );
 }
 
 export function ShellPreviewPlayground() {
   const { locale } = useHobiLocale();
   const isHi = locale.startsWith("hi");
-  const code = `import { DotGridMark, HobiBanner, PageContainer, PageHeader, PixelDivider, SiteFooter, SiteHeader } from "@hobiui/react";\n\n<HobiBanner />\n<SiteHeader siteName="Jan Seva Portal" navItems={[{ label: "Home", href: "/", current: true }]} />\n<PageContainer>\n  <PageHeader title="Citizen Portal" />\n</PageContainer>\n<PixelDivider variant="accent" />\n<SiteFooter siteName="Hobiqora" legal="© 2026 Hobiqora" />`;
+  const [showBanner, setShowBanner] = useState(true);
+  const [navCount, setNavCount] = useState<"2" | "3">("3");
+  const [showFooterColumns, setShowFooterColumns] = useState(true);
+  const [dividerVariant, setDividerVariant] = useState<"accent" | "subtle">("accent");
+
+  const code = ({ lang }: { lang: "en" | "hi" }) => {
+    const hi = lang === "hi";
+    const navSnippet = navCount === "2"
+      ? `[\n    { label: "${hi ? "मुख्य पृष्ठ" : "Home"}", href: "/", current: true },\n    { label: "${hi ? "सेवाएं" : "Services"}", href: "/services" },\n  ]`
+      : `[\n    { label: "${hi ? "मुख्य पृष्ठ" : "Home"}", href: "/", current: true },\n    { label: "${hi ? "सेवाएं" : "Services"}", href: "/services" },\n    { label: "${hi ? "मार्गदर्शिका" : "Guidelines"}", href: "/guidelines" },\n  ]`;
+    const footerCols = showFooterColumns
+      ? `\n  columns={[{\n    heading: "${hi ? "पोर्टल" : "Portal"}",\n    links: [{ label: "${hi ? "नागरिक सेवाएं" : "Citizen services"}", href: "/services" }],\n  }]}`
+      : "";
+
+    return `import {
+  ${showBanner ? "HobiBanner,\n  " : ""}PageContainer,
+  PageHeader,
+  PixelDivider,
+  SiteFooter,
+  SiteHeader,
+} from "@hobiui/react";
+
+${showBanner ? "<HobiBanner />\n" : ""}<SiteHeader
+  siteName="${hi ? "जन सेवा पोर्टल" : "Jan Seva Portal"}"
+  subtitle="${hi ? "एकीकृत नागरिक केंद्र" : "Unified citizen portal"}"
+  navItems={${navSnippet}}
+/>
+<main id="main-content" tabIndex={-1}>
+  <PageContainer size="md">
+    <PageHeader title="${hi ? "नागरिक डैशबोर्ड" : "Citizen Dashboard"}" />
+  </PageContainer>
+</main>
+<PixelDivider variant="${dividerVariant}" />
+<SiteFooter
+  siteName="Hobiqora"${footerCols}
+  legal="${hi ? "© 2026 होबिकोरा लैब्स" : "© 2026 Hobiqora"}"
+/>`;
+  };
 
   return (
     <ComponentPlayground
+      stacked
       title={isHi ? "Hobiqora शेल पूर्वावलोकन" : "Hobiqora Shell Preview"}
-      description={isHi ? "एकसमान हेडर, पेज शीर्षक, पिक्सेल विभाजक और फ़ुटर।" : "Unified header, page header, pixel divider, and footer."}
+      description={isHi ? "बैनर, हेडर नेविगेशन, स्किप-लिंक, पेज शीर्षक, विभाजक और फ़ुटर संरचना।" : "Full-width banner, responsive SiteHeader, skip navigation, PageHeader, PixelDivider, and SiteFooter."}
       code={code}
-      controls={<DotGridMark size={28} tone="civic" title="Hobiqora" />}
+      controls={(
+        <>
+          <label className="component-playground__toggle">
+            <input type="checkbox" checked={showBanner} onChange={(e) => setShowBanner(e.currentTarget.checked)} />
+            <span>{isHi ? "HobiBanner दिखाएं" : "Show HobiBanner"}</span>
+          </label>
+          <label className="component-playground__field">
+            <span>{isHi ? "हेडर नेविगेशन लिंक" : "Header nav links"}</span>
+            <select value={navCount} onChange={(e) => setNavCount(e.currentTarget.value as "2" | "3")}>
+              <option value="2">2 links</option>
+              <option value="3">3 links</option>
+            </select>
+          </label>
+          <label className="component-playground__toggle">
+            <input type="checkbox" checked={showFooterColumns} onChange={(e) => setShowFooterColumns(e.currentTarget.checked)} />
+            <span>{isHi ? "फ़ुटर लिंक कॉलम" : "Footer link columns"}</span>
+          </label>
+          <label className="component-playground__field">
+            <span>{isHi ? "विभाजक टोन" : "Divider variant"}</span>
+            <select value={dividerVariant} onChange={(e) => setDividerVariant(e.currentTarget.value as "accent" | "subtle")}>
+              <option value="accent">accent</option>
+              <option value="subtle">subtle</option>
+            </select>
+          </label>
+        </>
+      )}
     >
-      <div style={{ width: "100%", border: "1px solid var(--hobiui-color-border-subtle)", borderRadius: "8px", overflow: "hidden" }}>
-        <SiteHeader
-          siteName={isHi ? "जन सेवा" : "Jan Seva"}
-          skipToHref=""
-          navItems={[{ label: isHi ? "मुख्य" : "Home", href: "#preview-home", current: true }]}
-        />
-        <PageContainer size="md">
-          <PageHeader title={isHi ? "नागरिक डैशबोर्ड" : "Citizen Dashboard"} />
-        </PageContainer>
-        <PixelDivider variant="accent" />
-        <SiteFooter siteName="Hobiqora" legal="© 2026 Hobiqora" />
-      </div>
+      <ShellPreviewInner
+        showBanner={showBanner}
+        navCount={navCount}
+        showFooterColumns={showFooterColumns}
+        dividerVariant={dividerVariant}
+      />
     </ComponentPlayground>
   );
 }
@@ -1355,31 +1530,156 @@ export function FileUploadPlayground() {
   );
 }
 
+function SideNavLinkPreviewInner({
+  showNested,
+  underline,
+  tone,
+  external,
+}: {
+  showNested: boolean;
+  underline: "always" | "hover";
+  tone: "default" | "signal";
+  external: boolean;
+}) {
+  const { locale } = useHobiLocale();
+  const isHi = locale.startsWith("hi");
+  const [activeId, setActiveId] = useState("overview");
+
+  const items = [
+    {
+      id: "overview",
+      label: isHi ? "परिचय" : "Overview",
+      href: "#overview",
+      current: activeId === "overview",
+      onClick: () => setActiveId("overview"),
+      items: showNested
+        ? [
+            {
+              id: "eligibility",
+              label: isHi ? "पात्रता" : "Eligibility",
+              href: "#eligibility",
+              current: activeId === "eligibility",
+              onClick: () => setActiveId("eligibility"),
+            },
+          ]
+        : undefined,
+    },
+    {
+      id: "documents",
+      label: isHi ? "दस्तावेज़" : "Documents",
+      href: "#documents",
+      current: activeId === "documents",
+      onClick: () => setActiveId("documents"),
+    },
+  ];
+
+  return (
+    <div style={{ display: "grid", gap: "16px", width: "100%" }}>
+      <SideNav items={items} />
+      <div style={{ fontSize: "0.875rem", lineHeight: 1.6 }}>
+        <span>{isHi ? "संदर्भ: " : "Reference: "}</span>
+        <Link
+          href={external ? "https://ui.hobiqora.in" : "#documents"}
+          underline={underline}
+          tone={tone}
+          external={external}
+          onClick={
+            external
+              ? undefined
+              : (event) => {
+                  event.preventDefault();
+                  setActiveId("documents");
+                }
+          }
+        >
+          {external ? (isHi ? "होबी यूआई दस्तावेज़" : "Hobi UI Docs") : isHi ? "दस्तावेज़ अनुभाग देखें" : "Jump to Documents section"}
+        </Link>
+      </div>
+    </div>
+  );
+}
+
 export function SideNavLinkPlayground() {
   const { locale } = useHobiLocale();
   const isHi = locale.startsWith("hi");
-  const code = `import { Link, SideNav } from "@hobiui/react";\n\n<SideNav\n  items={[\n    { label: "Overview", href: "#overview", current: true },\n    { label: "Eligibility", href: "#eligibility" },\n  ]}\n/>\n<Link href="https://ui.hobiqora.in" external>Hobi UI</Link>`;
+  const [showNested, setShowNested] = useState(true);
+  const [underline, setUnderline] = useState<"always" | "hover">("always");
+  const [tone, setTone] = useState<"default" | "signal">("default");
+  const [external, setExternal] = useState(true);
+
+  const code = ({ lang }: { lang: "en" | "hi" }) => {
+    const hi = lang === "hi";
+    const nestedLine = showNested
+      ? `\n      items: [{ label: "${hi ? "पात्रता" : "Eligibility"}", href: "#eligibility" }],`
+      : "";
+    const linkProps = [
+      `href="${external ? "https://ui.hobiqora.in" : "#documents"}"`,
+      underline !== "always" ? `underline="${underline}"` : "",
+      tone !== "default" ? `tone="${tone}"` : "",
+      external ? "external" : "",
+    ]
+      .filter(Boolean)
+      .join(" ");
+
+    return `import { Link, SideNav } from "@hobiui/react";
+
+<SideNav
+  items={[
+    {
+      label: "${hi ? "परिचय" : "Overview"}",
+      href: "#overview",
+      current: true,${nestedLine}
+    },
+    { label: "${hi ? "दस्तावेज़" : "Documents"}", href: "#documents" },
+  ]}
+/>
+<Link ${linkProps}>
+  ${hi ? "होबी यूआई दस्तावेज़" : "Hobi UI Docs"}
+</Link>`;
+  };
 
   return (
     <ComponentPlayground
       title={isHi ? "SideNav व Link" : "SideNav & Link"}
-      description={isHi ? "पोर्टल साइड नेविगेशन और बाहरी लिंक।" : "Nested section navigation and external link cue."}
+      description={
+        isHi
+          ? "अनुभाग लिंक पर क्लिक कर सक्रिय सूचक बदलें तथा अंडरलाइन, टोन व बाहरी लिंक संकेत परीक्षण करें।"
+          : "Click navigation items to move aria-current, and configure Link underline, tone, and external cues."
+      }
       code={code}
-      controls={<Link href="https://ui.hobiqora.in" external>{isHi ? "होबी यूआई" : "Hobi UI"}</Link>}
+      controls={(
+        <>
+          <label className="component-playground__toggle">
+            <input type="checkbox" checked={showNested} onChange={(e) => setShowNested(e.currentTarget.checked)} />
+            <span>{isHi ? "नेस्टेड उप-लिंक दिखाएं" : "Show nested items"}</span>
+          </label>
+          <label className="component-playground__field">
+            <span>{isHi ? "अंडरलाइन (Underline)" : "Link underline"}</span>
+            <select value={underline} onChange={(e) => setUnderline(e.currentTarget.value as "always" | "hover")}>
+              <option value="always">always</option>
+              <option value="hover">hover</option>
+            </select>
+          </label>
+          <label className="component-playground__field">
+            <span>{isHi ? "लिंक टोन (Tone)" : "Link tone"}</span>
+            <select value={tone} onChange={(e) => setTone(e.currentTarget.value as "default" | "signal")}>
+              <option value="default">default</option>
+              <option value="signal">signal</option>
+            </select>
+          </label>
+          <label className="component-playground__toggle">
+            <input type="checkbox" checked={external} onChange={(e) => setExternal(e.currentTarget.checked)} />
+            <span>{isHi ? "बाहरी लिंक (External)" : "External link"}</span>
+          </label>
+        </>
+      )}
     >
-      <div style={{ width: "100%" }}>
-        <SideNav
-          items={[
-            {
-              label: isHi ? "परिचय" : "Overview",
-              href: "#overview",
-              current: true,
-              items: [{ label: isHi ? "पात्रता" : "Eligibility", href: "#eligibility" }],
-            },
-            { label: isHi ? "दस्तावेज़" : "Documents", href: "#documents" },
-          ]}
-        />
-      </div>
+      <SideNavLinkPreviewInner
+        showNested={showNested}
+        underline={underline}
+        tone={tone}
+        external={external}
+      />
     </ComponentPlayground>
   );
 }

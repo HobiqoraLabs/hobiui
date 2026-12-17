@@ -1,15 +1,15 @@
 .hobiui-sidenav__list,
 .hobiui-sidenav__sublist {
   display: grid;
-  gap: 2px;
+  gap: var(--hobiui-density-gap, 4px);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .hobiui-sidenav__sublist {
-  margin-block-start: 2px;
-  padding-inline-start: var(--hobiui-space-4);
+  margin-block-start: var(--hobiui-density-gap, 4px);
+  padding-inline-start: var(--hobiui-density-pad-x, 16px);
   border-inline-start: 1px solid var(--hobiui-color-border-hairline);
 }
 
@@ -18,14 +18,13 @@
   display: flex;
   align-items: center;
   min-height: var(--hobiui-control-height-sm, 30px);
-  padding: 5px var(--hobiui-space-3);
+  padding: var(--hobiui-density-pad-y, 6px) var(--hobiui-density-pad-x, 12px);
   border-radius: var(--hobiui-radius-sm);
   color: var(--hobiui-color-text-secondary);
   font-size: calc(var(--hobiui-font-size-md) * var(--hobiui-indic-optical-scale, 1));
   font-weight: 500;
   line-height: var(--hobiui-line-height-ui, 1.35);
   text-decoration: none;
-  transition: background-color var(--hobiui-motion-fast), color var(--hobiui-motion-fast);
 }
 
 .hobiui-sidenav__link:hover {

@@ -2,8 +2,20 @@ import { SideNavLinkPlayground } from "../../../components/component-playground/
 
 # SideNav व Link
 
-`SideNav` पोर्टल के भीतर नेस्टेड साइड नेविगेशन दिखाता है और सक्रिय पृष्ठ पर `aria-current="page"` लगाता है। `Link` एकसमान अंडरलाइन स्टाइल और `external` पर बाहरी लिंक संकेत देता है।
+`SideNav` पोर्टल के भीतर नेस्टेड साइड नेविगेशन दिखाता है और सक्रिय पृष्ठ पर `aria-current="page"` संकेतक लगाता है। `Link` एकसमान अंडरलाइन स्टाइल, `signal` टोन और `external` पर बाहरी टैब संकेत (`target="_blank"`, `rel="noopener noreferrer"` और स्क्रीन-रीडर `aria-description`) देता है।
 
-<h2 id="preview">लाइव पूर्वावलोकन</h2>
+<h2 id="playground">प्लेग्राउंड</h2>
+
+`SideNav` के आइटम पर क्लिक करके सक्रिय सूचक बदलें तथा नेस्टेड लिंक, अंडरलाइन, टोन और बाहरी लिंक का परीक्षण करें।
 
 <SideNavLinkPlayground />
+
+<h2 id="props">प्रॉप्स</h2>
+
+`SideNav` में `items` (`label`, `href`, `current`, `onClick`, नेस्टेड `items`) और `aria-label` (डिफ़ॉल्ट `"अनुभाग"`) मिलते हैं। `Link` में `underline` (`"always" | "hover"`), `tone` (`"default" | "signal"`), `external` और मानक `<a>` एट्रिब्यूट समर्थित हैं।
+
+<h2 id="guidance">उपयोग नियम</h2>
+
+- एक समय में केवल एक सक्रिय मार्ग पर `current: true` रखें ताकि वर्मिलियन सूचक और `aria-current="page"` स्पष्ट रहें।
+- पैराग्राफ के भीतर `underline="always"` रखें ताकि केवल रंग पर निर्भर न रहना पड़े; केवल सूची नेविगेशन के लिए `underline="hover"` उपयोग करें।
+- एक ही साइट के भीतर नेविगेशन पर `external` न लगाएं ताकि ब्राउज़र बैक इतिहास सुरक्षित रहे।

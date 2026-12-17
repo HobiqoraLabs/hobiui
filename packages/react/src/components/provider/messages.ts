@@ -60,6 +60,9 @@ export interface HobiMessages {
     label: string;
     progressLabel: string;
   };
+  link: {
+    opensNewTab: string;
+  };
   pagination: {
     ariaLabel: string;
     previous: string;
@@ -68,6 +71,9 @@ export interface HobiMessages {
   };
   siteHeader: {
     primaryNavLabel: string;
+  };
+  sideNav: {
+    ariaLabel: string;
   };
   steps: {
     ariaLabel: string;
@@ -151,6 +157,9 @@ export const DEFAULT_MESSAGES_EN: HobiMessages = {
     label: "Loading...",
     progressLabel: "Progress",
   },
+  link: {
+    opensNewTab: "Opens in a new tab",
+  },
   pagination: {
     ariaLabel: "Pagination",
     previous: "Previous",
@@ -159,6 +168,9 @@ export const DEFAULT_MESSAGES_EN: HobiMessages = {
   },
   siteHeader: {
     primaryNavLabel: "Primary",
+  },
+  sideNav: {
+    ariaLabel: "Section",
   },
   steps: {
     ariaLabel: "Progress",
@@ -236,6 +248,9 @@ export const DEFAULT_MESSAGES_HI: HobiMessages = {
     label: "लोड हो रहा है...",
     progressLabel: "प्रगति",
   },
+  link: {
+    opensNewTab: "नए टैब में खुलता है",
+  },
   pagination: {
     ariaLabel: "पृष्ठ संख्या",
     previous: "पिछला",
@@ -244,6 +259,9 @@ export const DEFAULT_MESSAGES_HI: HobiMessages = {
   },
   siteHeader: {
     primaryNavLabel: "मुख्य",
+  },
+  sideNav: {
+    ariaLabel: "अनुभाग",
   },
   steps: {
     ariaLabel: "प्रगति",
@@ -297,8 +315,10 @@ function mergeMessages(base: HobiMessages, patch?: HobiMessagesPatch): HobiMessa
     fileUpload: { ...base.fileUpload, ...patch.fileUpload },
     formField: { ...base.formField, ...patch.formField },
     loading: { ...base.loading, ...patch.loading },
+    link: { ...base.link, ...patch.link },
     pagination: { ...base.pagination, ...patch.pagination },
     siteHeader: { ...base.siteHeader, ...patch.siteHeader },
+    sideNav: { ...base.sideNav, ...patch.sideNav },
     steps: { ...base.steps, ...patch.steps },
     summaryList: { ...base.summaryList, ...patch.summaryList },
     toast: { ...base.toast, ...patch.toast },
