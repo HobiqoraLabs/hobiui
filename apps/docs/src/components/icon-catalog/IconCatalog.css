@@ -89,7 +89,7 @@
 .hobi-icon-search__clear:focus-visible,
 .hobi-icon-tab:focus-visible,
 .hobi-icon-segmented button:focus-visible,
-.hobi-icon-copy-btn:focus-visible {
+.hobi-icon-inspector__copy-icon:focus-visible {
   outline: 2px solid var(--hobiui-color-focus);
   outline-offset: 2px;
 }
@@ -207,10 +207,6 @@
     .hobi-icon-segmented::before {
       transition: inset 200ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-
-    .hobi-icon-segmented button {
-      transition: color 140ms ease;
-    }
   }
 
   @media (forced-colors: active) {
@@ -226,25 +222,40 @@
 
 /* Selected Icon Specimen Bar */
 .hobi-icon-inspector {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  background: var(--hobiui-color-surface-canvas);
+  border: 1px solid var(--hobiui-color-border-control);
+  border-radius: var(--hobiui-radius-control);
+  box-shadow: var(--hobiui-shadow-control);
+}
+
+.hobi-icon-inspector__top {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--hobiui-space-3);
+  min-width: 0;
   padding: var(--hobiui-space-3) var(--hobiui-space-4);
-  background: var(--hobiui-color-surface-recessed);
-  border: 1px solid var(--hobiui-color-border-control);
-  border-radius: var(--hobiui-radius-control);
 }
 
 .hobi-icon-inspector__preview {
   display: flex;
+  flex: 1 1 220px;
   align-items: center;
   gap: var(--hobiui-space-3);
+  min-width: 0;
+}
+
+.hobi-icon-inspector__meta {
+  min-width: 0;
 }
 
 .hobi-icon-inspector__box {
   display: grid;
+  flex: 0 0 auto;
   place-items: center;
   width: 44px;
   height: 44px;
@@ -261,47 +272,115 @@
 .hobi-icon-inspector__title {
   font-family: var(--hobiui-font-mono);
   font-size: var(--hobiui-font-size-md);
-  font-weight: 600;
+  font-weight: 650;
   color: var(--hobiui-color-text-strong);
+  overflow-wrap: anywhere;
 }
 
 .hobi-icon-inspector__sub {
   font-size: var(--hobiui-font-size-xs);
-  color: var(--hobiui-color-text-muted);
+  color: var(--hobiui-color-text-secondary);
+  overflow-wrap: anywhere;
 }
 
-.hobi-icon-inspector__actions {
+.hobi-icon-inspector__tabs button {
+  min-height: 26px;
+  padding: 3px 12px;
+}
+
+.hobi-icon-inspector__code-row {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--hobiui-space-2);
+  align-items: flex-start;
+  min-width: 0;
+  padding: var(--hobiui-space-3) 52px var(--hobiui-space-3) var(--hobiui-space-4);
+  background: var(--hobiui-color-surface-recessed);
+  border-block-start: 1px solid var(--hobiui-color-border-hairline);
+  cursor: pointer;
 }
 
-.hobi-icon-copy-btn {
-  min-height: 30px;
-  padding: 4px 10px;
+.hobi-icon-inspector__code-row:hover {
+  background: color-mix(in srgb, var(--hobiui-color-surface-recessed) 85%, var(--hobiui-color-surface-control));
+}
+
+.hobi-icon-inspector__code {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  border: 0;
+  background: transparent;
+  color: var(--hobiui-color-text-primary);
   font-family: var(--hobiui-font-mono);
   font-size: var(--hobiui-font-size-xs);
-  color: var(--hobiui-color-text-primary);
-  background: var(--hobiui-color-surface-control);
+  line-height: 1.55;
+}
+
+.hobi-icon-inspector__copy-cluster {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hobi-icon-inspector__copied-pill {
+  padding: 4px 8px;
+  border: 1px solid var(--hobiui-color-border-hairline);
+  border-radius: var(--hobiui-radius-sm);
+  background: var(--hobiui-color-surface-canvas);
+  color: var(--hobiui-color-text-secondary);
+  font-family: var(--hobiui-font-body);
+  font-size: var(--hobiui-font-size-xs);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.hobi-icon-inspector__copy-icon {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 6px;
   border: 1px solid var(--hobiui-color-border-control);
-  border-radius: var(--hobiui-radius-xs);
+  border-radius: var(--hobiui-radius-sm);
+  background: var(--hobiui-color-surface-canvas);
+  color: var(--hobiui-color-text-primary);
+  box-shadow: var(--hobiui-shadow-control);
   cursor: pointer;
 }
 
 @media (hover: hover) {
-  .hobi-icon-copy-btn:hover {
+  .hobi-icon-inspector__copy-icon:hover {
     border-color: var(--hobiui-color-border-strong);
   }
 }
 
-.hobi-icon-copy-btn:active {
+.hobi-icon-inspector__copy-icon:active {
   transform: translateY(var(--hobiui-motion-translate));
+  box-shadow: var(--hobiui-shadow-control-pressed);
 }
 
-.hobi-icon-copy-btn[data-copied="true"] {
+.hobi-icon-inspector__copy-icon[data-copied="true"] {
   color: var(--hobiui-color-on-accent);
   background: var(--hobiui-color-accent);
   border-color: var(--hobiui-color-accent-edge);
+}
+
+@media (max-width: 36em) {
+  .hobi-icon-inspector__top {
+    padding-inline: var(--hobiui-space-3);
+  }
+
+  .hobi-icon-inspector__code-row {
+    padding: var(--hobiui-space-3) 48px var(--hobiui-space-3) var(--hobiui-space-3);
+  }
+
+  .hobi-icon-inspector__tabs {
+    margin-inline-start: auto;
+  }
 }
 
 /* Section Header */
@@ -455,24 +534,24 @@
 @media (prefers-reduced-motion: no-preference) {
   .hobi-icon-search__input,
   .hobi-icon-tab,
-  .hobi-icon-copy-btn,
+  .hobi-icon-inspector__copy-icon,
   .hobi-icon-cell,
   .hobi-icon-cell__badge {
-    transition: background-color var(--hobiui-motion-fast), border-color var(--hobiui-motion-fast), color var(--hobiui-motion-fast), opacity var(--hobiui-motion-fast), transform var(--hobiui-motion-fast);
+    transition: border-color var(--hobiui-motion-fast), opacity var(--hobiui-motion-fast), transform var(--hobiui-motion-fast);
   }
 }
 
 @media (pointer: coarse) {
   .hobi-icon-tab,
   .hobi-icon-segmented button,
-  .hobi-icon-copy-btn {
+  .hobi-icon-inspector__copy-icon {
     min-height: 36px;
   }
 }
 
 @media (forced-colors: active) {
   .hobi-icon-tab[aria-pressed="true"],
-  .hobi-icon-copy-btn[data-copied="true"],
+  .hobi-icon-inspector__copy-icon[data-copied="true"],
   .hobi-icon-cell[data-copied="true"] .hobi-icon-cell__badge {
     background: Highlight;
     color: HighlightText;

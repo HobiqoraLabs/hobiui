@@ -80,6 +80,15 @@ const CATEGORIES: Array<"All" | IconCategory> = [
   "Institutional",
 ];
 
+function formatSvgMarkup(rawSvg: string): string {
+  return rawSvg
+    .replace(/><\/(circle|ellipse|line|path|polygon|polyline|rect)>/g, " />")
+    .replace(/>\s*</g, ">\n<")
+    .split("\n")
+    .map((line) => (line.startsWith("<svg") || line.startsWith("</svg") ? line : `  ${line}`))
+    .join("\n");
+}
+
 function toHumanLabel(exportName: string): string {
   return exportName
     .replace(/Icon$/, "")
@@ -98,6 +107,8 @@ export function IconCatalog({ locale }: { locale?: "en" | "hi" }) {
   const [strokeWidth, setStrokeWidth] = useState<1.5 | 1.75 | 2>(1.75);
   const [previewActive, setPreviewActive] = useState(false);
   const [selectedName, setSelectedName] = useState<string>("SearchIcon");
+  const [codeTab, setCodeTab] = useState<"ts" | "svg">("ts");
+  const [svgCode, setSvgCode] = useState<string>("");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [liveStatus, setLiveStatus] = useState("");
   const searchRef = useRef<HTMLInputElement>(null);
@@ -157,6 +168,11 @@ export function IconCatalog({ locale }: { locale?: "en" | "hi" }) {
   const selectedIcon =
     allIcons.find((item) => item.exportName === selectedName) ?? filtered[0] ?? allIcons[0];
 
+  useEffect(() => {
+    const rawSvg = inspectorGlyphRef.current?.querySelector("svg")?.outerHTML;
+    setSvgCode(rawSvg ? formatSvgMarkup(rawSvg) : "");
+  }, [selectedIcon?.exportName, strokeWidth, previewActive]);
+
   const triggerCopy = async (key: string, text: string, announcement: string) => {
     window.clearTimeout(copyTimerRef.current);
     try {
@@ -183,15 +199,29 @@ export function IconCatalog({ locale }: { locale?: "en" | "hi" }) {
     );
   };
 
-  const copySvgMarkup = () => {
-    const svg = inspectorGlyphRef.current?.querySelector("svg")?.outerHTML;
-    if (svg) {
-      void triggerCopy(
-        "inspector:svg",
-        svg,
-        isHi ? `${selectedIcon.exportName} SVG कॉपी हो गया।` : `Copied ${selectedIcon.exportName} SVG markup.`,
-      );
-    }
+  const tsProps = [
+    previewSize !== 20 ? `size={${previewSize}}` : "",
+    strokeWidth !== 1.75 ? `strokeWidth={${strokeWidth}}` : "",
+    previewActive ? "active" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+  const tsJsxLine = tsProps ? `<${selectedIcon.exportName} ${tsProps} />` : `<${selectedIcon.exportName} />`;
+  const tsSnippet = `import { ${selectedIcon.exportName} } from "@hobiui/icons";\n\n${tsJsxLine}`;
+  const activeCode = codeTab === "ts" ? tsSnippet : svgCode;
+
+  const copyActiveCode = () => {
+    if (!activeCode) return;
+    const key = codeTab === "ts" ? "inspector:ts" : "inspector:svg";
+    const announcement =
+      codeTab === "ts"
+        ? isHi
+          ? `${selectedIcon.exportName} TypeScript कोड कॉपी हो गया।`
+          : `Copied ${selectedIcon.exportName} TypeScript snippet.`
+        : isHi
+          ? `${selectedIcon.exportName} SVG कॉपी हो गया।`
+          : `Copied ${selectedIcon.exportName} SVG markup.`;
+    void triggerCopy(key, activeCode, announcement);
   };
 
   return (
@@ -298,60 +328,80 @@ export function IconCatalog({ locale }: { locale?: "en" | "hi" }) {
 
       {/* Active Specimen Bar */}
       {selectedIcon && (
-        <div className="hobi-icon-inspector">
-          <div className="hobi-icon-inspector__preview">
-            <div className="hobi-icon-inspector__box" ref={inspectorGlyphRef}>
-              <selectedIcon.Component size={24} strokeWidth={strokeWidth} active={previewActive} />
-            </div>
-            <div>
-              <div className="hobi-icon-inspector__title">{selectedIcon.exportName}</div>
-              <div className="hobi-icon-inspector__sub">
-                {categoryLabels[selectedIcon.category]} · 24×24 viewBox · {previewActive ? (isHi ? "सक्रिय" : "active") : (isHi ? "आउटलाइन" : "outline")} · stroke {strokeWidth}
+        <section
+          className="hobi-icon-inspector"
+          aria-label={isHi ? `${selectedIcon.exportName} आइकन कोड और SVG` : `${selectedIcon.exportName} snippet and SVG`}
+        >
+          <div className="hobi-icon-inspector__top">
+            <div className="hobi-icon-inspector__preview">
+              <div className="hobi-icon-inspector__box" ref={inspectorGlyphRef}>
+                <selectedIcon.Component size={24} strokeWidth={strokeWidth} active={previewActive} />
               </div>
+              <div className="hobi-icon-inspector__meta">
+                <div className="hobi-icon-inspector__title">{selectedIcon.exportName}</div>
+                <div className="hobi-icon-inspector__sub">
+                  {categoryLabels[selectedIcon.category]} · 24×24 viewBox · {previewActive ? (isHi ? "सक्रिय" : "active") : (isHi ? "आउटलाइन" : "outline")} · stroke {strokeWidth}
+                </div>
+              </div>
+            </div>
+
+            <div className="hobi-icon-segmented hobi-icon-inspector__tabs" role="group" aria-label={isHi ? "कोड प्रारूप" : "Code format"}>
+              <button
+                type="button"
+                aria-pressed={codeTab === "ts"}
+                onClick={() => setCodeTab("ts")}
+              >
+                TS
+              </button>
+              <button
+                type="button"
+                aria-pressed={codeTab === "svg"}
+                onClick={() => setCodeTab("svg")}
+              >
+                SVG
+              </button>
             </div>
           </div>
 
-          <div className="hobi-icon-inspector__actions">
-            <button
-              type="button"
-              className="hobi-icon-copy-btn"
-              data-copied={copiedKey === "inspector:jsx" ? "true" : undefined}
-              onClick={() =>
-                void triggerCopy(
-                  "inspector:jsx",
-                  previewActive ? `<${selectedIcon.exportName} active />` : `<${selectedIcon.exportName} />`,
-                  isHi ? `${selectedIcon.exportName} JSX कॉपी हो गया।` : `Copied <${selectedIcon.exportName}${previewActive ? " active" : ""} />.`,
-                )
-              }
-            >
-              {copiedKey === "inspector:jsx"
-                ? (isHi ? "JSX कॉपी हुआ" : "Copied JSX")
-                : (previewActive ? `<${selectedIcon.exportName} active />` : `<${selectedIcon.exportName} />`)}
-            </button>
-            <button
-              type="button"
-              className="hobi-icon-copy-btn"
-              data-copied={copiedKey === "inspector:import" ? "true" : undefined}
-              onClick={() =>
-                void triggerCopy(
-                  "inspector:import",
-                  `import { ${selectedIcon.exportName} } from "@hobiui/icons";`,
-                  isHi ? `${selectedIcon.exportName} इम्पोर्ट कॉपी हो गया।` : `Copied ${selectedIcon.exportName} import.`,
-                )
-              }
-            >
-              {copiedKey === "inspector:import" ? (isHi ? "इम्पोर्ट कॉपी हुआ" : "Copied Import") : (isHi ? "इम्पोर्ट कॉपी" : "Copy Import")}
-            </button>
-            <button
-              type="button"
-              className="hobi-icon-copy-btn"
-              data-copied={copiedKey === "inspector:svg" ? "true" : undefined}
-              onClick={copySvgMarkup}
-            >
-              {copiedKey === "inspector:svg" ? (isHi ? "SVG कॉपी हुआ" : "Copied SVG") : (isHi ? "SVG कॉपी" : "Copy SVG")}
-            </button>
+          <div
+            className="hobi-icon-inspector__code-row"
+            onClick={(event) => {
+              const target = event.target as HTMLElement;
+              if (target.closest("button")) return;
+              if (window.getSelection()?.toString()) return;
+              copyActiveCode();
+            }}
+            title={isHi ? "कॉपी करने के लिए क्लिक करें" : "Click to copy"}
+          >
+            <pre className="hobi-icon-inspector__code">
+              <code>{activeCode}</code>
+            </pre>
+            <div className="hobi-icon-inspector__copy-cluster">
+              {(copiedKey === "inspector:ts" || copiedKey === "inspector:svg") && (
+                <span className="hobi-icon-inspector__copied-pill" aria-hidden="true">
+                  {isHi ? "कॉपी हुआ" : "Copied"}
+                </span>
+              )}
+              <button
+                type="button"
+                className="hobi-icon-inspector__copy-icon"
+                data-copied={copiedKey === "inspector:ts" || copiedKey === "inspector:svg" ? "true" : undefined}
+                aria-label={
+                  codeTab === "ts"
+                    ? (isHi ? `${selectedIcon.exportName} TypeScript कोड कॉपी करें` : `Copy ${selectedIcon.exportName} TS snippet`)
+                    : (isHi ? `${selectedIcon.exportName} SVG कॉपी करें` : `Copy ${selectedIcon.exportName} SVG`)
+                }
+                onClick={copyActiveCode}
+              >
+                {copiedKey === "inspector:ts" || copiedKey === "inspector:svg" ? (
+                  <HobiIcons.CheckIcon size={15} aria-hidden="true" />
+                ) : (
+                  <HobiIcons.CopyIcon size={15} aria-hidden="true" />
+                )}
+              </button>
+            </div>
           </div>
-        </div>
+        </section>
       )}
 
       {/* Shared-Hairline Grids */}
