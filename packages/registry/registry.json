@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.hobiqora.in/schema/registry.json",
   "name": "hobiui",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "components": [
     {
       "name": "hobi-provider",
@@ -50,7 +50,7 @@
       "name": "hobi-banner",
       "title": "HobiBanner",
       "category": "shell",
-      "description": "Top Hobiqora ecosystem identity bar with optional bilingual language switcher.",
+      "description": "Top Hobiqora ecosystem identity bar with optional bilingual language switcher and controlled activeLocale.",
       "dependencies": ["react", "@hobiui/tokens"],
       "files": [
         "packages/react/src/components/shell/HobiBanner.tsx",
@@ -160,7 +160,7 @@
       "name": "card",
       "title": "Card",
       "category": "display",
-      "description": "Editorial structural container with hairline, subtle, and elevated variants.",
+      "description": "Editorial article container with default, hairline, subtle, and elevated variants, vertical/horizontal orientation, and media aspect ratios.",
       "dependencies": ["react", "@hobiui/tokens"],
       "files": [
         "packages/react/src/components/card/Card.tsx",
@@ -182,7 +182,7 @@
       "name": "data-table",
       "title": "DataTable",
       "category": "data",
-      "description": "High-density architectural data table with sticky headers, tabular numerals, filter toolbar, keyboard row focus, and locale-aware sorting.",
+      "description": "High-density architectural data table with sticky headers, tabular numerals, filter toolbar, 3-click sorting with status announcements, and keyboard row focus.",
       "dependencies": ["react", "@hobiui/tokens"],
       "files": [
         "packages/react/src/components/data-table/DataTable.tsx",
@@ -194,7 +194,7 @@
       "name": "dialog",
       "title": "Dialog",
       "category": "overlay",
-      "description": "Architectural modal dialog built on native dialog with ESC keycap close button and localized labels.",
+      "description": "Architectural modal dialog built on native dialog with sm/md/lg sizes, default/danger tones, pinned scrolling, initial focus targeting, and ESC keycap close.",
       "dependencies": ["react", "@hobiui/tokens"],
       "files": [
         "packages/react/src/components/dialog/Dialog.tsx",
@@ -290,7 +290,7 @@
       "name": "tooltip",
       "title": "Tooltip",
       "category": "overlay",
-      "description": "Low-latency architectural tooltip with optional kbd shortcut chip and Escape dismissal.",
+      "description": "Low-latency architectural tooltip with top/bottom placement, optional kbd shortcut chip, and Escape dismissal.",
       "dependencies": ["react", "@hobiui/tokens"],
       "files": [
         "packages/react/src/components/tooltip/Tooltip.tsx",
@@ -301,7 +301,7 @@
       "name": "textarea",
       "title": "Textarea",
       "category": "forms",
-      "description": "Native multi-line textarea styled with semantic tokens.",
+      "description": "Native multi-line textarea with sm/md/lg sizing, tabular monospace mode, and field-sizing autoResize support.",
       "dependencies": ["react", "@hobiui/tokens"],
       "files": [
         "packages/react/src/components/textarea/Textarea.tsx",
@@ -360,22 +360,24 @@
       "name": "side-nav",
       "title": "SideNav",
       "category": "navigation",
-      "description": "Reusable vertical portal navigation with 1px hairline nesting and Vermilion active indicator.",
+      "description": "Reusable vertical portal navigation with 1px hairline nesting, localized landmark labeling, and Vermilion active indicator.",
       "dependencies": ["react", "@hobiui/tokens"],
       "files": [
         "packages/react/src/components/side-nav/SideNav.tsx",
-        "packages/react/src/components/side-nav/side-nav.css"
+        "packages/react/src/components/side-nav/side-nav.css",
+        "packages/react/src/components/provider/HobiProvider.tsx"
       ]
     },
     {
       "name": "link",
       "title": "Link",
       "category": "navigation",
-      "description": "Styled semantic anchor with optional external cue.",
+      "description": "Styled semantic anchor with underline/tone variants and accessible external new-tab description.",
       "dependencies": ["react", "@hobiui/tokens"],
       "files": [
         "packages/react/src/components/link/Link.tsx",
-        "packages/react/src/components/link/link.css"
+        "packages/react/src/components/link/link.css",
+        "packages/react/src/components/provider/HobiProvider.tsx"
       ]
     },
     {

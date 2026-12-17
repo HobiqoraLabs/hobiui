@@ -9,9 +9,9 @@
 
 ## Packages
 
-- `@hobiui/react` (`https://www.npmjs.com/package/@hobiui/react`) — Accessible React 18/19 components, `HobiProvider` (`locale`, `theme`, `radius`, `density`), Hobiqora ecosystem shell (`HobiBanner`, `SiteHeader`, `SiteFooter`, `PageContainer`, `PageHeader`), brand marks (`DotGridMark`, `PixelDivider`, `InteractivePixels`), and India-first formatting/validation helpers (`formatINR`, `Aadhaar`, `PAN`, `IFSC`, `PIN`, `Mobile`, 36 States/UTs).
-- `@hobiui/tokens` (`https://www.npmjs.com/package/@hobiui/tokens`) — Three-tier CSS design tokens anchored in Obsidian Ink (`#181816` / `#F4F3EE`) + International Vermilion (`#E5481F` / `#F05B32`) over Warm Bone (`#F6F5F1`) and Deep Graphite (`#0E0E0D`), powered by `light-dark()`, dual geometry modes (`precision` / `architectural`), `forced-colors`, and Devanagari-safe `:lang(hi)` typography rules.
-- `@hobiui/icons` (`https://www.npmjs.com/package/@hobiui/icons`) — Tree-shakeable 24×24 SVG icons (`1.75px` square stroke, miter join) across Core UI, Navigation, Forms, Feedback, and Indian Institutional icons.
+- `@hobiui/react` (`https://www.npmjs.com/package/@hobiui/react`) — Accessible React 18/19 components, `HobiProvider` (`locale`, `theme`, `radius`, `density`), Hobiqora ecosystem shell (`HobiBanner`, `SiteHeader`, `SiteFooter`, `PageContainer`, `PageHeader`, `SideNav`, `Link`), brand marks (`DotGridMark`, `PixelDivider`, `InteractivePixels`), and India-first formatting/validation helpers (`formatINR`, `Aadhaar`, `PAN`, `IFSC`, `PIN`, `Mobile`, 36 States/UTs).
+- `@hobiui/tokens` (`https://www.npmjs.com/package/@hobiui/tokens`) — Three-tier CSS design tokens anchored in Obsidian Ink (`#181816` / `#F4F3EE`) + International Vermilion (`#E5481F` / `#F05B32`) over Warm Bone (`#F6F5F1`) and Deep Graphite (`#0E0E0D`), powered by `light-dark()`, dual geometry modes (`precision` / `architectural`), density modes (`comfortable` / `compact`), `forced-colors`, and Devanagari-safe `:lang(hi)` typography rules.
+- `@hobiui/icons` (`https://www.npmjs.com/package/@hobiui/icons`) — 55 tree-shakeable 24×24 SVG icons (`1.75px` square stroke, miter join, `active` and `strokeWidth` props) across Core UI, Navigation, Forms, Feedback, and Indian Institutional sets.
 
 ## Key Documentation Pages
 
@@ -22,7 +22,7 @@
 - [Localization & Hindi](https://ui.hobiqora.in/?page=localization&lang=en) | [स्थानीयकरण व हिन्दी (Hindi)](https://ui.hobiqora.in/?page=localization&lang=hi)
 - [Design Tokens](https://ui.hobiqora.in/?page=design-tokens&lang=en) | [Colors](https://ui.hobiqora.in/?page=colors&lang=en)
 - [Icons Catalog](https://ui.hobiqora.in/?page=icons&lang=en) | [आइकन कैटलॉग (Hindi)](https://ui.hobiqora.in/?page=icons&lang=hi)
-- [Button](https://ui.hobiqora.in/?page=button&lang=en) | [बटन (Hindi)](https://ui.hobiqora.in/?page=button&lang=hi)
-- [Input](https://ui.hobiqora.in/?page=input&lang=en) | [इनपुट (Hindi)](https://ui.hobiqora.in/?page=input&lang=hi)
-- [Select](https://ui.hobiqora.in/?page=select&lang=en) | [सेलेक्ट (Hindi)](https://ui.hobiqora.in/?page=select&lang=hi)
-- [DataTable](https://ui.hobiqora.in/?page=data-table&lang=en) | [डेटा टेबल (Hindi)](https://ui.hobiqora.in/?page=data-table&lang=hi)
+- [HobiProvider](https://ui.hobiqora.in/?page=hobi-provider&lang=en) | [HobiBanner](https://ui.hobiqora.in/?page=hobi-banner&lang=en) | [SiteHeader & Footer](https://ui.hobiqora.in/?page=site-shell&lang=en) | [SideNav & Link](https://ui.hobiqora.in/?page=side-nav&lang=en)
+- [Button](https://ui.hobiqora.in/?page=button&lang=en) | [Input](https://ui.hobiqora.in/?page=input&lang=en) | [FormField & Textarea](https://ui.hobiqora.in/?page=form-field&lang=en) | [Select](https://ui.hobiqora.in/?page=select&lang=en)
+- [Card & Badge](https://ui.hobiqora.in/?page=card&lang=en) | [Dialog](https://ui.hobiqora.in/?page=dialog&lang=en) | [Tabs](https://ui.hobiqora.in/?page=tabs&lang=en) | [Steps](https://ui.hobiqora.in/?page=steps&lang=en) | [Tooltip](https://ui.hobiqora.in/?page=tooltip&lang=en)
+- [DataTable](https://ui.hobiqora.in/?page=data-table&lang=en) | [Spinner & Skeleton](https://ui.hobiqora.in/?page=loading&lang=en)
