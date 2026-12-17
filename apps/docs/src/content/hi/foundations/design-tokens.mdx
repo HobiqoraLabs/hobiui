@@ -1,0 +1,182 @@
+import { ArrowRightIcon, BoxIcon, LayersIcon, TagsIcon } from "@hobiui/icons";
+import { Button } from "@hobiui/react";
+import CodeBlock from "../../../components/code-block/CodeBlock";
+import "../../foundations/design-tokens.css";
+
+export const quickStartCode = `@import "@hobiui/tokens/index.css";
+
+.card {
+  color: var(--hobiui-color-text-primary);
+  background: var(--hobiui-color-surface-canvas);
+}`;
+
+export const customThemeCode = `@import "@hobiui/tokens/index.css";
+
+:root {
+  --hobiui-color-brand: #6741d9;
+  --hobiui-color-brand-hover: #5834c4;
+  --hobiui-color-brand-active: #4829a8;
+}
+
+:root[data-theme="dark"] {
+  --hobiui-color-brand: #b8a3ff;
+  --hobiui-color-brand-hover: #c9baff;
+  --hobiui-color-brand-active: #a58bed;
+}`;
+
+<header className="token-page-intro" id="overview">
+  <h1>डिज़ाइन टोकन (Design Tokens)</h1>
+  <p>
+    डिज़ाइन टोकन Hobi UI की संपूर्ण दृश्य भाषा को संचालित करने वाले साझा CSS मान हैं। ये रंग, स्पेसिंग,
+    टाइपोग्राफी और थीम को पूरे पोर्टल में एक समान व लचीला बनाए रखते हैं।
+  </p>
+</header>
+
+<section className="token-section" id="quick-start">
+  <h2 id="quick-start-heading">त्वरित शुरुआत</h2>
+  <p>टोकन स्टाइलशीट को एक बार इम्पोर्ट करें और फिर अपनी CSS में सिमेंटिक कस्टम प्रॉपर्टीज़ का उपयोग करें।</p>
+  <CodeBlock code={quickStartCode} label="टोकन उपयोग उदाहरण कॉपी करें" />
+  <p><code>npm install @hobiui/tokens</code> से प्रकाशित पैकेज जोड़ें। यह <code>@hobiui/tokens/index.css</code> के रूप में पूर्ण स्टाइलशीट एक्सपोर्ट करता है।</p>
+</section>
+
+<section className="token-section" id="customize-theme">
+  <h2 id="customize-theme-heading">थीम कस्टमाइज़ करें</h2>
+  <p>इम्पोर्ट के बाद सिमेंटिक टोकन को ओवरराइड करके लाइट और डार्क थीम को अपने ब्रांड के अनुसार बदलें।</p>
+  <CodeBlock code={customThemeCode} label="कस्टम थीम उदाहरण कॉपी करें" />
+</section>
+
+<section className="token-section" id="token-layers">
+  <h2 id="token-layers-heading">टोकन परतें</h2>
+  <p>Hobi के टोकन प्रिमिटिव मानों से सिमेंटिक टोकन और फिर कॉम्पोनेंट्स तक प्रवाहित होते हैं।</p>
+  <div className="token-layer-flow" role="group" aria-label="प्रिमिटिव मान सिमेंटिक टोकन और कॉम्पोनेंट्स में बदलते हैं">
+    <div className="token-layer token-layer--primitive">
+      <LayersIcon aria-hidden="true" />
+      <div><h3>प्रिमिटिव मान</h3><p>कच्चे पैमाने जैसे रंग, स्पेसिंग और फ़ॉन्ट आकार।</p></div>
+    </div>
+    <ArrowRightIcon className="token-layer-flow__arrow" aria-hidden="true" />
+    <div className="token-layer token-layer--semantic">
+      <TagsIcon aria-hidden="true" />
+      <div><h3>सिमेंटिक टोकन</h3><p>डिज़ाइन उद्देश्य के आधार पर सार्थक नाम।</p></div>
+    </div>
+    <ArrowRightIcon className="token-layer-flow__arrow" aria-hidden="true" />
+    <div className="token-layer token-layer--component">
+      <BoxIcon aria-hidden="true" />
+      <div><h3>कॉम्पोनेंट्स</h3><p>सुसंगत UI बनाने के लिए टोकन का उपयोग।</p></div>
+    </div>
+  </div>
+</section>
+
+<section className="token-section" id="colors">
+  <h2 id="colors-heading">रंग टोकन</h2>
+  <p>सिमेंटिक रंग सक्रिय लाइट या डार्क थीम के अनुसार स्वतः बदलते हैं।</p>
+  <div className="token-table-wrap">
+    <table className="token-table">
+      <caption className="visually-hidden">उदाहरण Hobi UI रंग टोकन</caption>
+      <thead><tr><th scope="col">टोकन</th><th scope="col">लाइट मान</th><th scope="col">डार्क मान</th><th scope="col">पूर्वावलोकन</th></tr></thead>
+      <tbody>
+        <tr>
+          <th scope="row"><code>--hobiui-color-surface-canvas</code></th>
+          <td><code>#F6F5F1</code></td>
+          <td><code>#0E0E0D</code></td>
+          <td><span className="color-swatch" aria-hidden="true" style={{ backgroundColor: "var(--hobiui-color-surface-canvas)" }} /></td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--hobiui-color-text-primary</code></th>
+          <td><code>#181816</code></td>
+          <td><code>#F4F3EE</code></td>
+          <td><span className="color-swatch" aria-hidden="true" style={{ backgroundColor: "var(--hobiui-color-text-primary)" }} /></td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--hobiui-color-brand</code></th>
+          <td><code>#181816</code></td>
+          <td><code>#F4F3EE</code></td>
+          <td><span className="color-swatch" aria-hidden="true" style={{ backgroundColor: "var(--hobiui-color-brand)" }} /></td>
+        </tr>
+        <tr>
+          <th scope="row"><code>--hobiui-color-accent</code></th>
+          <td><code>#E5481F</code></td>
+          <td><code>#F05B32</code></td>
+          <td><span className="color-swatch" aria-hidden="true" style={{ backgroundColor: "var(--hobiui-color-accent)" }} /></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section className="token-section" id="spacing">
+  <h2 id="spacing-heading">स्पेसिंग</h2>
+  <p>लेआउट और कॉम्पोनेंट्स के बीच संतुलित दूरी बनाए रखने के लिए स्पेसिंग स्केल उपयोग करें।</p>
+  <div className="spacing-list">
+    <div className="spacing-row"><code>--hobiui-space-1</code><span>4px</span><span className="spacing-bar" style={{ width: "var(--hobiui-space-1)" }} /></div>
+    <div className="spacing-row"><code>--hobiui-space-2</code><span>8px</span><span className="spacing-bar" style={{ width: "var(--hobiui-space-2)" }} /></div>
+    <div className="spacing-row"><code>--hobiui-space-3</code><span>12px</span><span className="spacing-bar" style={{ width: "var(--hobiui-space-3)" }} /></div>
+    <div className="spacing-row"><code>--hobiui-space-4</code><span>16px</span><span className="spacing-bar" style={{ width: "var(--hobiui-space-4)" }} /></div>
+    <div className="spacing-row"><code>--hobiui-space-6</code><span>24px</span><span className="spacing-bar" style={{ width: "var(--hobiui-space-6)" }} /></div>
+    <div className="spacing-row"><code>--hobiui-space-8</code><span>32px</span><span className="spacing-bar" style={{ width: "var(--hobiui-space-8)" }} /></div>
+  </div>
+</section>
+
+<section className="token-section" id="typography">
+  <h2 id="typography-heading">टाइपोग्राफी</h2>
+  <p>फ़ॉन्ट आकार स्केल देवनागरी व लैटिन दोनों में स्पष्ट पठनीयता देता है।</p>
+  <div className="type-list">
+    <div className="type-row"><code>--hobiui-font-size-xs</code><span>11px</span><span className="type-sample" style={{ fontSize: "var(--hobiui-font-size-xs)" }}>Aa क</span></div>
+    <div className="type-row"><code>--hobiui-font-size-sm</code><span>12px</span><span className="type-sample" style={{ fontSize: "var(--hobiui-font-size-sm)" }}>Aa क</span></div>
+    <div className="type-row"><code>--hobiui-font-size-md</code><span>14px</span><span className="type-sample" style={{ fontSize: "var(--hobiui-font-size-md)" }}>Aa क</span></div>
+    <div className="type-row"><code>--hobiui-font-size-lg</code><span>16px</span><span className="type-sample" style={{ fontSize: "var(--hobiui-font-size-lg)" }}>Aa क</span></div>
+  </div>
+</section>
+
+<section className="token-section" id="radius">
+  <h2 id="radius-heading">कॉर्नर त्रिज्या (Radius)</h2>
+  <p>सतह की भूमिका व `data-radius` मोड के अनुसार त्रिज्या बदलती है।</p>
+  <div className="radius-list">
+    <div className="radius-item"><span className="radius-sample radius-sample--sm" /><code>--hobiui-radius-sm</code><span>4px</span></div>
+    <div className="radius-item"><span className="radius-sample radius-sample--control" /><code>--hobiui-radius-control</code><span>6px (2px architectural)</span></div>
+    <div className="radius-item"><span className="radius-sample radius-sample--lg" /><code>--hobiui-radius-lg</code><span>10px (4px architectural)</span></div>
+    <div className="radius-item"><span className="radius-sample radius-sample--pill" /><code>--hobiui-radius-pill</code><span>999px</span></div>
+  </div>
+</section>
+
+<section className="token-section" id="shadows-motion">
+  <h2 id="shadows-motion-heading">छाया और गति</h2>
+  <p>पैनलों के लिए हल्की एलिवेशन छाया और नियंत्रणों के लिए संक्षिप्त ट्रांज़िशन उपयोग करें।</p>
+  <div className="effect-list">
+    <div className="effect-sample"><span className="shadow-sample" /><code>--hobiui-shadow-panel</code></div>
+    <div className="effect-sample"><span className="motion-sample" /><code>--hobiui-motion-fast · 140ms</code></div>
+  </div>
+</section>
+
+<section className="token-section" id="themes">
+  <h2 id="themes-heading">थीम पूर्वावलोकन</h2>
+  <p>सिमेंटिक टोकन सक्रिय थीम के अनुसार ढलते हैं। नीचे कस्टम ब्रांड रंग के साथ लाइट व डार्क पूर्वावलोकन है:</p>
+  <div className="theme-previews">
+    <div className="theme-preview theme-preview--custom-light" data-theme="light">
+      <span>लाइट थीम</span>
+      <code>--hobiui-color-brand: #6741d9</code>
+      <div className="theme-preview__buttons">
+        <Button>प्राथमिक</Button>
+        <Button variant="signal">सिग्नल</Button>
+        <Button variant="hairline">हेयरलाइन</Button>
+      </div>
+    </div>
+    <div className="theme-preview theme-preview--custom-dark" data-theme="dark">
+      <span>डार्क थीम</span>
+      <code>--hobiui-color-brand: #b8a3ff</code>
+      <div className="theme-preview__buttons">
+        <Button>प्राथमिक</Button>
+        <Button variant="signal">सिग्नल</Button>
+        <Button variant="hairline">हेयरलाइन</Button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section className="token-section" id="guidelines">
+  <h2 id="guidelines-heading">दिशानिर्देश</h2>
+  <ul className="token-guidelines">
+    <li>कॉम्पोनेंट स्टाइल में हमेशा सिमेंटिक टोकन को प्राथमिकता दें।</li>
+    <li>नया प्रिमिटिव केवल तब जोड़ें जब मान साझा स्केल का हिस्सा हो।</li>
+    <li>थीम बदलाव कॉम्पोनेंट CSS के बजाय सिमेंटिक मैपिंग में रखें।</li>
+  </ul>
+</section>

@@ -1,18 +1,18 @@
-import CodeBlock from "../../components/code-block/CodeBlock";
-
-export const marksExample = `import { DotGridMark, InteractivePixels, PixelDivider } from "@hobiui/react";
-
-<DotGridMark size={28} tone="signal" title="Hobiqora emblem" />
-<PixelDivider variant="accent" />
-<InteractivePixels src="/monument.png" ariaLabel="Interactive India Gate artwork" />`;
+import { BrandMarksPlayground } from "../../components/component-playground/PortalPlaygrounds";
 
 # Brand marks & pixels
 
 `DotGridMark`, `PixelDivider`, and `InteractivePixels` carry Hobiqora's editorial pixel aesthetic across logos, section dividers, and monument artwork.
 
-<h2 id="usage">Usage</h2>
+<h2 id="playground">Playground</h2>
 
-<CodeBlock code={marksExample} />
+Adjust `DotGridMark` tone and dimensions, switch `PixelDivider` accent/subtle treatments, and move the pointer across `InteractivePixels`.
+
+<BrandMarksPlayground />
+
+<h2 id="props">Props</h2>
+
+`DotGridMark` accepts `size`, `tone` (`"signal" | "civic" | "mono"`), and accessible `title`. `PixelDivider` accepts `variant` (`"accent" | "subtle"`). `InteractivePixels` accepts `src`, `ariaLabel`, `objectPosition`, and `crop`.
 
 <h2 id="guidance">Guidance</h2>
 

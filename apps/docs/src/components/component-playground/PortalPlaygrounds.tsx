@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { CitizenServicesIcon, RupeeIcon } from "@hobiui/icons";
+import chapterFooterArt from "../../assets/chapter-footer.svg";
 import {
   Accordion,
   Alert,
@@ -7,10 +8,12 @@ import {
   Breadcrumb,
   Button,
   Card,
+  DotGridMark,
   FileUpload,
   FormField,
   HobiBanner,
   Input,
+  InteractivePixels,
   Link,
   PageContainer,
   PageHeader,
@@ -1680,6 +1683,109 @@ export function SideNavLinkPlayground() {
         tone={tone}
         external={external}
       />
+    </ComponentPlayground>
+  );
+}
+
+function BrandMarksPreviewInner({
+  tone,
+  size,
+  dividerVariant,
+}: {
+  tone: "signal" | "civic" | "mono";
+  size: number;
+  dividerVariant: "accent" | "subtle";
+}) {
+  const { locale } = useHobiLocale();
+  const isHi = locale.startsWith("hi");
+
+  return (
+    <div style={{ display: "grid", gap: "18px", width: "100%" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: "14px", flexWrap: "wrap" }}>
+        <DotGridMark size={size} tone={tone} title={isHi ? "होबिकोरा प्रतीक" : "Hobiqora emblem"} />
+        <span style={{ fontSize: "0.875rem", fontWeight: 600 }}>
+          {isHi ? `DotGridMark (${tone}, ${size}px)` : `DotGridMark (${tone}, ${size}px)`}
+        </span>
+      </div>
+      <PixelDivider variant={dividerVariant} />
+      <div
+        style={{
+          height: "96px",
+          border: "1px solid var(--hobiui-color-border-hairline)",
+          borderRadius: "var(--hobiui-radius-control)",
+          overflow: "hidden",
+        }}
+      >
+        <InteractivePixels
+          src={chapterFooterArt}
+          ariaLabel={isHi ? "इंडिया गेट पिक्सेल कला" : "Interactive monument pixel artwork"}
+        />
+      </div>
+    </div>
+  );
+}
+
+export function BrandMarksPlayground() {
+  const { locale } = useHobiLocale();
+  const isHi = locale.startsWith("hi");
+  const [tone, setTone] = useState<"signal" | "civic" | "mono">("signal");
+  const [size, setSize] = useState("28");
+  const [dividerVariant, setDividerVariant] = useState<"accent" | "subtle">("accent");
+
+  const code = ({ lang }: { lang: "en" | "hi" }) => {
+    const hi = lang === "hi";
+    return `import {
+  DotGridMark,
+  InteractivePixels,
+  PixelDivider,
+} from "@hobiui/react";
+
+<DotGridMark size={${size}} tone="${tone}" title="${hi ? "होबिकोरा प्रतीक" : "Hobiqora emblem"}" />
+<PixelDivider variant="${dividerVariant}" />
+<InteractivePixels
+  src="/chapter-footer.svg"
+  ariaLabel="${hi ? "इंडिया गेट पिक्सेल कला" : "Interactive monument pixel artwork"}"
+/>`;
+  };
+
+  return (
+    <ComponentPlayground
+      title={isHi ? "ब्रांड चिह्न व पिक्सेल" : "Brand marks & pixels"}
+      description={
+        isHi
+          ? "DotGridMark टोन/आकार, PixelDivider और इंटरैक्टिव पिक्सेल कला का परीक्षण करें।"
+          : "Configure DotGridMark tone and size, PixelDivider variant, and interactive monument pixel artwork."
+      }
+      code={code}
+      controls={(
+        <>
+          <label className="component-playground__field">
+            <span>{isHi ? "प्रतीक टोन (Tone)" : "Mark tone"}</span>
+            <select value={tone} onChange={(e) => setTone(e.currentTarget.value as "signal" | "civic" | "mono")}>
+              <option value="signal">signal</option>
+              <option value="civic">civic</option>
+              <option value="mono">mono</option>
+            </select>
+          </label>
+          <label className="component-playground__field">
+            <span>{isHi ? "प्रतीक आकार (Size)" : "Mark size"}</span>
+            <select value={size} onChange={(e) => setSize(e.currentTarget.value)}>
+              <option value="20">20 px</option>
+              <option value="28">28 px</option>
+              <option value="40">40 px</option>
+            </select>
+          </label>
+          <label className="component-playground__field">
+            <span>{isHi ? "विभाजक टोन" : "Divider variant"}</span>
+            <select value={dividerVariant} onChange={(e) => setDividerVariant(e.currentTarget.value as "accent" | "subtle")}>
+              <option value="accent">accent</option>
+              <option value="subtle">subtle</option>
+            </select>
+          </label>
+        </>
+      )}
+    >
+      <BrandMarksPreviewInner tone={tone} size={Number(size)} dividerVariant={dividerVariant} />
     </ComponentPlayground>
   );
 }

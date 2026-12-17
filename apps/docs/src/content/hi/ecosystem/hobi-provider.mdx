@@ -9,7 +9,13 @@ function StatusLabel() {
 
 export function AppRoot() {
   return (
-    <HobiProvider locale="hi-IN" syncDocument>
+    <HobiProvider
+      locale="hi-IN"
+      theme="light"
+      radius="precision"
+      density="comfortable"
+      syncDocument
+    >
       <StatusLabel />
     </HobiProvider>
   );
@@ -17,7 +23,7 @@ export function AppRoot() {
 
 # HobiProvider (स्थानीयकरण)
 
-`HobiProvider` सभी Hobi UI कॉम्पोनेंट्स को सक्रिय `locale`, लेखन दिशा (`ltr`/`rtl`), और अंग्रेज़ी/हिन्दी संदेश शब्दकोश प्रदान करता है।
+`HobiProvider` सभी Hobi UI कॉम्पोनेंट्स को सक्रिय BCP 47 `locale`, लेखन दिशा (`ltr`/`rtl`), और अंग्रेज़ी/हिन्दी संदेश शब्दकोश प्रदान करता है।
 
 <h2 id="usage">उपयोग</h2>
 
@@ -27,10 +33,18 @@ export function AppRoot() {
 
 <h2 id="props">मुख्य प्रॉप्स</h2>
 
-- `locale`: सक्रिय भाषा कोड (`"en-IN"`, `"hi-IN"`, या कोई कस्टम भारतीय भाषा जैसे `"ta-IN"`).
-- `dir`: `"auto"` रखने पर उर्दू/कश्मीरी के लिए `rtl` स्वतः लागू होता है।
-- `theme`: `"light"`, `"dark"`, या `"system"` रंग मोड सेट करता है।
-- `radius`: `"precision"` (6px) या `"architectural"` (2px) कॉर्नर ज्यामिति चुनता है।
-- `density`: `"comfortable"` या `"compact"` नियंत्रण ऊँचाई व सेल पैडिंग चुनता है।
-- `locales`: भविष्य में नई भारतीय भाषाओं के संदेश जोड़ने के लिए।
-- `syncDocument`: `document.documentElement` के `lang`, `dir`, और `data-*` एट्रिब्यूट सिंक करता है।
+<div className="foundation-table-wrap">
+  <table className="foundation-table">
+    <caption className="visually-hidden">HobiProvider प्रॉप्स</caption>
+    <thead><tr><th scope="col">प्रॉप</th><th scope="col">प्रकार</th><th scope="col">डिफ़ॉल्ट</th><th scope="col">उद्देश्य</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>locale</code></th><td><code>string</code></td><td><code>"en-IN"</code></td><td>सक्रिय BCP 47 भाषा टैग</td></tr>
+      <tr><th scope="row"><code>dir</code></th><td><code>"ltr" | "rtl" | "auto"</code></td><td><code>"auto"</code></td><td>उर्दू व कश्मीरी के लिए स्वतः RTL दिशा लागू करता है</td></tr>
+      <tr><th scope="row"><code>theme</code></th><td><code>"light" | "dark" | "system"</code></td><td><code>"system"</code></td><td>रंग योजना टोकन रिज़ॉल्यूशन नियंत्रित करता है</td></tr>
+      <tr><th scope="row"><code>radius</code></th><td><code>"precision" | "architectural"</code></td><td><code>"precision"</code></td><td>6px सटीक या 2px वास्तुकला कोने चुनता है</td></tr>
+      <tr><th scope="row"><code>density</code></th><td><code>"comfortable" | "compact"</code></td><td><code>"comfortable"</code></td><td>नियंत्रण ऊँचाई व तालिका सेल पैडिंग समायोजित करता है</td></tr>
+      <tr><th scope="row"><code>locales</code></th><td><code>Record&lt;string, HobiMessagesPatch&gt;</code></td><td>—</td><td>अतिरिक्त भारतीय भाषाओं के अनुवाद पंजीकृत करें</td></tr>
+      <tr><th scope="row"><code>syncDocument</code></th><td><code>boolean</code></td><td><code>false</code></td><td><code>document.documentElement</code> के एट्रिब्यूट सिंक करें</td></tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,49 @@
+import CodeBlock from "../../../components/code-block/CodeBlock";
+
+export const themeExample = `@import "@hobiui/tokens/index.css";
+
+/* टोकन इम्पोर्ट के बाद थीम ओवरराइड जोड़ें। */
+:root[data-theme="dark"] {
+  --hobiui-color-accent: #f05b32;
+  --hobiui-color-accent-hover: #ee5b33;
+}`;
+
+export const customThemeExample = `/* कस्टम थीम स्कोप परिभाषित करें। */
+[data-theme="terracotta"] {
+  color-scheme: light;
+  --hobiui-color-surface-canvas: #f6f5f1;
+  --hobiui-color-text-primary: #181816;
+  --hobiui-color-brand: #9a2b0e;
+  --hobiui-color-brand-hover: #7e220b;
+  --hobiui-color-brand-active: #5f1807;
+  --hobiui-color-on-brand: #faf9f5;
+  --hobiui-color-focus: #e5481f;
+}`;
+
+# थीमिंग (Theming)
+
+Hobi UI के सिमेंटिक टोकन सक्रिय थीम के अनुसार स्वतः मान बदलते हैं। कॉम्पोनेंट्स वही CSS वेरिएबल नाम उपयोग करते रहते हैं जबकि सतह, टेक्स्ट, बॉर्डर और फ़ोकस रंग बदल जाते हैं।
+
+<h2 id="activate-theme">थीम सक्रिय करें</h2>
+
+जब तक कोई स्पष्ट थीम न चुनी जाए, टोकन सिस्टम की रंग प्राथमिकता का पालन करते हैं। किसी हिस्से पर `data-theme="light"` या `data-theme="dark"` लगाकर तुरंत मोड बदला जा सकता है।
+
+<CodeBlock code={`<div className="app-shell" data-theme="dark">\n  <YourApplication />\n</div>`} label="थीम स्कोप कॉपी करें" />
+
+<h2 id="semantic-mapping">अंतर्निहित थीम कस्टमाइज़ करें</h2>
+
+सिमेंटिक वेरिएबल्स को एक बार ओवरराइड करें ताकि हर कॉम्पोनेंट अपने आप नई थीम अपना ले।
+
+<CodeBlock code={themeExample} label="थीम ओवरराइड कॉपी करें" />
+
+<h2 id="custom-themes">कस्टम थीम स्कोप जोड़ें</h2>
+
+अपना `data-theme` चयनकर्ता बनाएं और सभी आवश्यक सतह, टेक्स्ट, ब्रांड व फ़ोकस भूमिकाएं निर्धारित करें।
+
+<CodeBlock code={customThemeExample} label="कस्टम थीम उदाहरण कॉपी करें" />
+
+<h2 id="theme-guidance">थीम दिशानिर्देश</h2>
+
+- कॉम्पोनेंट CSS में `--hobiui-color-text-primary` जैसे सिमेंटिक टोकन उपयोग करें।
+- दोनों थीम में नियंत्रणों, फ़ोकस रिंग, अक्षम स्थितियों और कोड ब्लॉक का कंट्रास्ट जांचें।
+- सक्रिय रंग मोड बताने के लिए `color-scheme` प्रॉपर्टी हमेशा सेट रखें।

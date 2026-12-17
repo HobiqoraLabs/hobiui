@@ -1,0 +1,58 @@
+import CodeBlock from "../../../components/code-block/CodeBlock";
+
+export const spacingExample = `@import "@hobiui/tokens/index.css";
+
+.stack {
+  display: grid;
+  gap: var(--hobiui-space-4);
+}
+
+.panel {
+  padding: var(--hobiui-space-6);
+}`;
+
+export const gridExample = `.content-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--hobiui-space-6);
+}
+
+@media (max-width: 47.5em) {
+  .content-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}`;
+
+# स्पेसिंग और लेआउट (Spacing & Layout)
+
+अंतराल, पैडिंग और लेआउट विभाजन के लिए साझा स्पेसिंग स्केल उपयोग करें ताकि सभी कॉम्पोनेंट्स आपस में संतुलित दिखें।
+
+<h2 id="spacing-scale">स्पेसिंग स्केल</h2>
+
+<div className="foundation-table-wrap">
+  <table className="foundation-table">
+    <caption className="visually-hidden">Hobi UI स्पेसिंग टोकन</caption>
+    <thead><tr><th scope="col">टोकन</th><th scope="col">मान</th><th scope="col">सामान्य उपयोग</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>--hobiui-space-1</code></th><td>4px</td><td>आइकन से लेबल की दूरी</td></tr>
+      <tr><th scope="row"><code>--hobiui-space-2</code></th><td>8px</td><td>सघन नियंत्रण समूह</td></tr>
+      <tr><th scope="row"><code>--hobiui-space-3</code></th><td>12px</td><td>कॉम्पैक्ट कॉम्पोनेंट पैडिंग</td></tr>
+      <tr><th scope="row"><code>--hobiui-space-4</code></th><td>16px</td><td>डिफ़ॉल्ट सामग्री अंतराल</td></tr>
+      <tr><th scope="row"><code>--hobiui-space-5</code></th><td>20px</td><td>मध्यम लेआउट अंतराल</td></tr>
+      <tr><th scope="row"><code>--hobiui-space-6</code></th><td>24px</td><td>अनुभाग विभाजन दूरी</td></tr>
+      <tr><th scope="row"><code>--hobiui-space-8</code></th><td>32px</td><td>प्रमुख समूह पृथक्करण</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="apply-spacing">स्पेसिंग टोकन लागू करें</h2>
+
+`gap`, `padding` और `margin` में स्पेसिंग टोकन का उपयोग करें और हर मान को लेआउट के संबंध से जोड़ें।
+
+<CodeBlock code={spacingExample} label="स्पेसिंग उदाहरण कॉपी करें" />
+
+<h2 id="responsive-layout">रिस्पॉन्सिव लेआउट</h2>
+
+लचीले ग्रिड ट्रैक (`minmax(0, 1fr)`) का उपयोग करें ताकि सामग्री ओवरफ़्लो होने से पहले संकरी स्क्रीन पर स्वतः ढल सके।
+
+<CodeBlock code={gridExample} label="ग्रिड लेआउट उदाहरण कॉपी करें" />

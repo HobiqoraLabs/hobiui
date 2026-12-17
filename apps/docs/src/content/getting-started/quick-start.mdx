@@ -32,23 +32,23 @@ export function PinCodeForm() {
   );
 }`;
 
+export const tokenOverrideExample = `:root {
+  --hobiui-color-accent: #e5481f;
+  --hobiui-color-surface-canvas: #f6f5f1;
+}`;
+
 # Quick start
 
 Build an accessible form using `HobiProvider`, `FormField`, `Input`, `Button`, and India-first validation. Ensure styles are loaded per [Installation](?page=installation).
 
 <h2 id="render-component">1. Form with PIN validation</h2>
 
-<CodeBlock code={appExample} />
+<CodeBlock code={appExample} label="Copy quick-start form example" />
 
 <h2 id="customize">2. Override semantic tokens</h2>
 
 Customize tokens after importing `@hobiui/tokens/index.css`:
 
-```css
-:root {
-  --hobiui-color-accent: #e5481f;
-  --hobiui-color-surface-canvas: #f6f5f1;
-}
-```
+<CodeBlock code={tokenOverrideExample} label="Copy CSS override example" />
 
 Toggle modes globally via `<HobiProvider theme="dark" radius="architectural" density="compact" syncDocument />`. See [Colors](?page=colors) and [Design tokens](?page=design-tokens).
