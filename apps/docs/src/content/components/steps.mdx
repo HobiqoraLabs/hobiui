@@ -1,17 +1,4 @@
-import CodeBlock from "../../components/code-block/CodeBlock";
 import { StepsPlayground } from "../../components/component-playground/PortalPlaygrounds";
-
-export const stepsExample = `import { Steps } from "@hobiui/react";
-
-<Steps
-  currentStep={1}
-  onStepSelect={(index) => setStep(index)}
-  steps={[
-    { title: "Applicant details", description: "Name and mobile" },
-    { title: "Document upload", description: "PDF or JPG proof" },
-    { title: "Confirmation", description: "Review and submit" },
-  ]}
-/>`;
 
 # Steps
 
@@ -21,6 +8,11 @@ export const stepsExample = `import { Steps } from "@hobiui/react";
 
 <StepsPlayground />
 
-<h2 id="usage">Usage</h2>
+<h2 id="props">Props</h2>
 
-<CodeBlock code={stepsExample} />
+`steps` accepts `{ id?, title, description?, status? }[]`. Pass `currentStep` (zero-based) for automatic `"complete" | "current" | "upcoming"` derivation, `orientation` (`"horizontal" | "vertical"`), and `onStepSelect` to make completed steps clickable triggers (`button`).
+
+<h2 id="guidance">Guidance</h2>
+
+- Allow users to step backward onto completed steps during multi-page portal submissions when safe.
+- Keep step titles to 1–3 words so horizontal steps wrap cleanly at narrow breakpoints.

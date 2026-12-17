@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useHobiLocale } from "../provider/HobiProvider";
 import "./side-nav.css";
 
 export interface SideNavItem {
@@ -17,7 +18,10 @@ export interface SideNavProps {
 }
 
 /** Vertical portal navigation with optional nested sub-links. */
-export function SideNav({ items, "aria-label": ariaLabel = "Section", className = "" }: SideNavProps) {
+export function SideNav({ items, "aria-label": ariaLabel, className = "" }: SideNavProps) {
+  const { messages } = useHobiLocale();
+  const resolvedAriaLabel = ariaLabel ?? messages.sideNav.ariaLabel;
+
   if (items.length === 0) return null;
 
   const renderList = (entries: SideNavItem[], nested = false) => (
@@ -39,7 +43,7 @@ export function SideNav({ items, "aria-label": ariaLabel = "Section", className 
   );
 
   return (
-    <nav className={`hobiui-sidenav ${className}`.trim()} aria-label={ariaLabel}>
+    <nav className={`hobiui-sidenav ${className}`.trim()} aria-label={resolvedAriaLabel}>
       {renderList(items)}
     </nav>
   );

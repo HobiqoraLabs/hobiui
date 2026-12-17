@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://ui.hobiqora.in
+    about: Browse component playgrounds, tokens, and bilingual docs
+  - name: Security Vulnerability
+    url: https://github.com/HobiqoraLabs/hobiui/security/advisories/new
+    about: Report a security vulnerability privately

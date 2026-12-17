@@ -17,17 +17,27 @@ export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"
 
 function DefaultAlertIcon({ variant }: { variant: AlertVariant }) {
   return (
-    <svg viewBox="0 0 24 24" width={20} height={20} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg
+      viewBox="0 0 24 24"
+      width={18}
+      height={18}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.75}
+      strokeLinecap="square"
+      strokeLinejoin="miter"
+      aria-hidden="true"
+    >
       {variant === "success" && (
         <>
           <circle cx="12" cy="12" r="9" />
-          <path d="m9 12 2 2 4-4" />
+          <path d="m8.5 12 2.5 2.5L16 9" />
         </>
       )}
       {variant === "warning" && (
         <>
           <path d="M12 4 3 19h18L12 4Z" />
-          <path d="M12 10v4M12 17h.01" />
+          <path d="M12 10v4m0 3h.01" />
         </>
       )}
       {variant === "error" && (
@@ -39,14 +49,14 @@ function DefaultAlertIcon({ variant }: { variant: AlertVariant }) {
       {variant === "info" && (
         <>
           <circle cx="12" cy="12" r="9" />
-          <path d="M12 11v5M12 8h.01" />
+          <path d="M12 11v5m0-8h.01" />
         </>
       )}
     </svg>
   );
 }
 
-/** Semantic status notice banner pairing border, icon, and text cues. */
+/** Crisp left-rail status banner with zero heavy background wash and localized dismiss control. */
 export function Alert({
   variant = "info",
   title,
@@ -83,7 +93,18 @@ export function Alert({
           aria-label={dismissLabel ?? messages.alert.dismissLabel}
           onClick={onDismiss}
         >
-          <span aria-hidden="true">×</span>
+          <svg
+            viewBox="0 0 24 24"
+            width={14}
+            height={14}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={1.75}
+            strokeLinecap="square"
+            aria-hidden="true"
+          >
+            <path d="m6 6 12 12M18 6 6 18" />
+          </svg>
         </Button>
       )}
     </div>

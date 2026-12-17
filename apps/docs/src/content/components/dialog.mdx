@@ -2,25 +2,24 @@ import { DialogPlayground } from "../../components/component-playground/Componen
 
 # Dialog
 
-Dialog renders a modal using the native HTML `<dialog>` element. Control it with `open` and `onOpenChange`; the browser handles the top layer, modal focus behavior, and Escape dismissal.
+`Dialog` renders an accessible top-layer modal backed by the native HTML `<dialog>` element (`showModal()`), supporting `sm`/`md`/`lg` widths, `default`/`danger` tones, a pinned header and footer around a scrollable body, `ESC` hardware keycap dismissal, and a two-phase backdrop pointer guard with progressive `closedby` support.
 
 <h2 id="playground">Playground</h2>
 
-Open the dialog, close it with Escape or the close action, and toggle its description.
+Switch scenarios between sign-up forms, destructive confirmation notices, and multi-section reviews, or test `size`, `tone`, `closeOnBackdrop`, and `closeOnEscape`.
 
 <DialogPlayground />
 
-<h2 id="controlled-state">Controlled state</h2>
+<h2 id="props">Props</h2>
 
-Set `open` from application state and pass the state setter as `onOpenChange`. Use the `title` prop to provide an accessible name. `description` is connected to the dialog with `aria-describedby`; `children` render as the body and `footer` provides an optional action area.
+`Dialog` accepts `open`, `onOpenChange`, `title`, `description`, `footer`, `size` (`"sm" | "md" | "lg"`), `tone` (`"default" | "danger"`), `closeLabel`, `closeOnEscape`, and `closeOnBackdrop`. Native `<dialog>` attributes are forwarded directly.
 
 <h2 id="dismissal">Dismissal behavior</h2>
 
-Escape closes the dialog by default. Set `closeOnEscape={false}` only when the user must resolve a specific step before closing. Backdrop clicks do not close it by default; set `closeOnBackdrop` to enable that behavior. The close button remains available either way.
+`Escape` closes the dialog by default unless `closeOnEscape={false}` is set. Enable `closeOnBackdrop` to allow clicking outside the frame to dismiss (guarded by pointerdown/pointerup bounds checking so outward text selection drags do not accidentally close). On close, native browser focus automatically returns to the invoking trigger.
 
-<h2 id="dialog-guidance">Guidance</h2>
+<h2 id="guidance">Guidance</h2>
 
-- Use a dialog only when the user needs to respond before continuing; use a non-modal panel for optional details.
-- Keep the title specific and the available actions clear.
-- Return focus to the control that opened the dialog; the native modal dialog behavior handles this when it closes.
-- Avoid putting essential instructions only in the description because users may close the dialog before reading it.
+- Use `size="sm"` with `tone="danger"` and `autoFocus` on the safe cancel button for irreversible confirmations.
+- Connect a `<form id="...">` inside `children` to a `type="submit"` `<Button form="...">` inside `footer` so primary actions remain pinned on long forms.
+- Avoid `closeOnBackdrop` when unsaved form edits could be discarded accidentally.

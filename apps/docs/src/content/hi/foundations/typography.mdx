@@ -1,0 +1,42 @@
+import CodeBlock from "../../../components/code-block/CodeBlock";
+
+export const typographyExample = `@import "@hobiui/tokens/index.css";
+
+.body-copy {
+  font-family: var(--hobiui-font-sans);
+  font-size: var(--hobiui-font-size-md);
+  color: var(--hobiui-color-text-primary);
+}`;
+
+# टाइपोग्राफी (Typography)
+
+पूरे पोर्टल में पाठ को पठनीय व सुसंगत रखने के लिए साझा फ़ॉन्ट परिवार और आकार टोकन का उपयोग करें। अलग-अलग कस्टम आकार बनाने के बजाय सिमेंटिक HTML शीर्षक स्तर और वज़न चुनें।
+
+<h2 id="font-families">फ़ॉन्ट परिवार</h2>
+
+टोकन पैकेज में UI सामग्री के लिए देवनागरी-समर्थित सैंस-सेरिफ़ (`--hobiui-font-sans`) और विशेष शीर्षकों के लिए सेरिफ़ (`--hobiui-font-serif`) शामिल हैं। देवनागरी पाठ में `:lang(hi)` स्वतः सुरक्षित लाइन-हाइट व `0em` अक्षर-दूरी लागू करता है ताकि *शिरोरेखा* और मात्राएं न कटें।
+
+<CodeBlock code={typographyExample} label="टाइपोग्राफी उदाहरण कॉपी करें" />
+
+<h2 id="type-scale">टाइप स्केल</h2>
+
+<div className="foundation-table-wrap">
+  <table className="foundation-table">
+    <caption className="visually-hidden">Hobi UI टाइपोग्राफी टोकन</caption>
+    <thead><tr><th scope="col">टोकन</th><th scope="col">आकार</th><th scope="col">सामान्य उपयोग</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>--hobiui-font-size-xs</code></th><td>0.6875rem</td><td>छोटे लेबल और मेटाडेटा</td></tr>
+      <tr><th scope="row"><code>--hobiui-font-size-sm</code></th><td>0.75rem</td><td>सहायक विवरण व कॉम्पैक्ट नियंत्रण</td></tr>
+      <tr><th scope="row"><code>--hobiui-font-size-md</code></th><td>0.875rem</td><td>डिफ़ॉल्ट इंटरफ़ेस टेक्स्ट</td></tr>
+      <tr><th scope="row"><code>--hobiui-font-size-lg</code></th><td>1rem</td><td>प्रमुख बॉडी टेक्स्ट</td></tr>
+    </tbody>
+  </table>
+</div>
+
+16px रूट आकार पर ये मान 11px, 12px, 14px और 16px के बराबर होते हैं और ब्राउज़र की टेक्स्ट-ज़ूम सेटिंग का सम्मान करते हैं।
+
+<h2 id="hierarchy">पदानुक्रम नियम</h2>
+
+- दस्तावेज़ संरचना के लिए क्रमबद्ध शीर्षक (`h1`, फिर `h2`, फिर `h3`) उपयोग करें।
+- पैराग्राफ की चौड़ाई `--hobiui-measure` (`68ch`) के भीतर रखें ताकि पढ़ने में आसानी रहे।
+- देवनागरी शीर्षकों पर कभी नकारात्मक `letter-spacing` न लगाएं (`--hobiui-letter-spacing-heading` उपयोग करें)।

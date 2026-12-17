@@ -1,11 +1,4 @@
-import CodeBlock from "../../components/code-block/CodeBlock";
 import { AlertPlayground } from "../../components/component-playground/PortalPlaygrounds";
-
-export const alertExample = `import { Alert } from "@hobiui/react";
-
-<Alert variant="warning" title="Scheduled maintenance" dismissible onDismiss={handleDismiss}>
-  Portal services will be unavailable from 01:00 to 02:00 IST.
-</Alert>`;
 
 # Alert
 
@@ -15,6 +8,11 @@ export const alertExample = `import { Alert } from "@hobiui/react";
 
 <AlertPlayground />
 
-<h2 id="usage">Usage</h2>
+<h2 id="props">Props</h2>
 
-<CodeBlock code={alertExample} />
+`variant` accepts `"info" | "success" | "warning" | "error"` (setting `role="alert"` for `warning`/`error` and `role="status"` for `info`/`success`). Optional `title`, `icon`, `dismissible`, `dismissLabel`, and `onDismiss` props are supported.
+
+<h2 id="guidance">Guidance</h2>
+
+- Use `Alert` for inline persistent page notices; use [Toast](?page=toast) for transient feedback after an action.
+- Keep alert titles concise and actionable so users know what changed or what step is needed next.

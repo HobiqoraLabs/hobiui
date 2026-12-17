@@ -1,7 +1,7 @@
 {
   "name": "@hobiui/react",
   "description": "Hobiqora's India-first accessible React components, ecosystem shell, Hindi/English localization, and Indian formatting utilities.",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "license": "MIT",
   "type": "module",
   "repository": {
@@ -32,7 +32,7 @@
   "files": ["dist"],
   "sideEffects": ["**/*.css"],
   "scripts": {
-    "build": "vite build && tsc --project tsconfig.build.json",
+    "build": "vite build && tsc --project tsconfig.build.json && node ./scripts/strip-dts-css.mjs",
     "prepack": "npm run build"
   },
   "publishConfig": {
@@ -47,7 +47,7 @@
     "./style.css": "./dist/style.css"
   },
   "peerDependencies": {
-    "@hobiui/tokens": "^0.2.0",
+    "@hobiui/tokens": "^1.0.0",
     "react": ">=18 <20"
   }
 }

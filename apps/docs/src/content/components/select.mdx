@@ -2,25 +2,24 @@ import { SelectPlayground } from "../../components/component-playground/Componen
 
 # Select
 
-Select is a styled native `<select>` control. It keeps browser selection, keyboard, and form behavior while using the shared surface, border, and focus tokens.
+`Select` is a styled native `<select>` control inside a recessed control well with an architectural chevron and built-in bilingual localization for Indian States and Union Territories.
 
 <h2 id="playground">Playground</h2>
 
-Change the selection and toggle the disabled state.
+Try the `preset="indian-states"` mode alongside the playground's `EN` / `हिन्दी` toggle to see all 36 localized State & UT names.
 
 <SelectPlayground />
 
 <h2 id="usage">Usage</h2>
 
-Connect the control to a visible label. Provide `<option>` elements as children and give each option a stable value. Use a disabled prompt option when the user must make an explicit choice.
+Pass `preset="indian-states"` when collecting an Indian State or Union Territory code (`DL`, `MH`, `UP`, etc.) so option labels adapt automatically to `HobiProvider`'s active locale (`en-IN` / `hi-IN`). For custom lists, render `<option>` children directly.
 
 <h2 id="props">Props</h2>
 
-`size` accepts `sm`, `md`, or `lg`. `invalid` styles the control as invalid and sets `aria-invalid="true"`. All other native select attributes are forwarded, including `value`, `defaultValue`, `required`, `disabled`, and `name`.
+`size` accepts `sm`, `md`, or `lg`. `preset="indian-states"` populates all 28 States and 8 Union Territories (along with `placeholder` fallback). `invalid` sets `aria-invalid="true"`. All native `<select>` attributes (`value`, `defaultValue`, `required`, `disabled`, `name`) are forwarded.
 
 <h2 id="accessibility">Accessibility</h2>
 
-- Keep the label visible and associated with the select's `id`.
-- Do not remove the browser's keyboard selection behavior.
-- Connect helper or error text with `aria-describedby`.
-- Use a different control when the option list is long enough that native selection becomes difficult.
+- Always associate a visible `<label>` with the control's `id`.
+- Preserve native browser keyboard selection and `aria-describedby` associations.
+- Pair `Select` with [FormField](?page=form-field) for automatic error announcement.

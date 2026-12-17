@@ -2,21 +2,24 @@ import { SwitchPlayground } from "../../components/component-playground/Componen
 
 # Switch
 
-Switch is a native checkbox exposed with switch semantics. Use it for a setting that takes effect immediately, such as turning notifications on or off.
+`Switch` is a physical rocker-style toggle built on a native checkbox with `role="switch"`. Choose `tone="brand"` (Obsidian Ink) for standard settings or `tone="signal"` (International Vermilion) for high-visibility active states.
 
 <h2 id="playground">Playground</h2>
 
-Toggle the setting in the preview.
+Switch between `brand` and `signal` tones and preview both Light/Dark modes and EN/हिन्दी labels.
 
 <SwitchPlayground />
 
 <h2 id="usage">Usage</h2>
 
-Provide a clear `label` and, when useful, a `description`. Use `checked` with `onChange` for a controlled switch, or `defaultChecked` for an uncontrolled switch. The component forwards native checkbox attributes such as `name`, `value`, `disabled`, and `required`.
+Provide a clear `label` and optional `description`. Set `tone="brand" | "signal"` and use `checked` + `onChange` (or `defaultChecked`) to manage state. Native checkbox attributes (`name`, `value`, `disabled`, `required`) are forwarded.
+
+<h2 id="props">Props</h2>
+
+`label` is required. `description` adds accessible helper text, `tone` switches between `"brand"` and `"signal"`, and `invalid` exposes `aria-invalid="true"` with error border styling.
 
 <h2 id="switch-guidance">Guidance</h2>
 
-- Label the setting by the feature it controls, such as “Email notifications.”
-- Keep the effect immediate and make the current state visually clear.
-- Use Checkbox when the choice is submitted with a form or can be combined with other choices.
-- Do not use color or position alone to communicate the on/off state.
+- Label the switch by the immediate capability it toggles (for example, “Email notifications”).
+- Do not use color alone—the rocker thumb geometry and track contrast change unambiguously, including under `forced-colors: active`.
+- Use `Checkbox` instead of `Switch` when the choice only takes effect after submitting a form.

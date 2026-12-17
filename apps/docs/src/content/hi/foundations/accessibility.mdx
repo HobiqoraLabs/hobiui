@@ -1,0 +1,44 @@
+import CodeBlock from "../../../components/code-block/CodeBlock";
+
+export const focusExample = `.control:focus-visible {
+  outline: 2px solid var(--hobiui-color-focus);
+  outline-offset: 2px;
+}`;
+
+export const reducedMotionExample = `@media (prefers-reduced-motion: no-preference) {
+  .motion-sample:hover {
+    transform: translateX(8px);
+    transition: transform var(--hobiui-motion-fast);
+  }
+}`;
+
+# सुलभता (Accessibility)
+
+सुलभता हर कॉम्पोनेंट के अनुबंध का अनिवार्य हिस्सा है। ऐसे इंटरफ़ेस बनाएं जो केवल कीबोर्ड से चलें, स्क्रीन रीडर को स्पष्ट भूमिकाएं बताएं, और हर थीम व मोशन सेटिंग में पठनीय रहें।
+
+<h2 id="semantic-structure">सिमेंटिक संरचना</h2>
+
+सही उद्देश्य के लिए नेटिव HTML तत्व चुनें: क्रियाओं के लिए `<button>`, नेविगेशन के लिए `<a>`, फ़ॉर्म के लिए `<label>` और क्रमबद्ध शीर्षक स्तर। ARIA केवल तभी जोड़ें जब नेटिव HTML पर्याप्त न हो।
+
+<h2 id="keyboard">कीबोर्ड और फ़ोकस</h2>
+
+हर इंटरैक्टिव नियंत्रण कीबोर्ड से सुलभ होना चाहिए। स्पष्ट फ़ोकस रिंग बनाए रखें और डायलॉग बंद होने पर फ़ोकस को खोलने वाले बटन पर वापस लौटाएं।
+
+<CodeBlock code={focusExample} label="फ़ोकस उदाहरण कॉपी करें" />
+
+<h2 id="color-and-contrast">रंग और कंट्रास्ट</h2>
+
+हर थीम में टेक्स्ट, आइकन, बॉर्डर और फ़ोकस सूचक का कंट्रास्ट पृष्ठभूमि से जांचें। स्थिति या त्रुटि बताने के लिए कभी केवल रंग पर निर्भर न रहें—साथ में टेक्स्ट या आइकन अवश्य जोड़ें।
+
+<h2 id="motion">गति व मोशन प्राथमिकता</h2>
+
+यूज़र की `prefers-reduced-motion` सेटिंग का सम्मान करें। ट्रांज़िशन संक्षिप्त रखें और केवल गति के आधार पर जानकारी न दें।
+
+<CodeBlock code={reducedMotionExample} label="रिड्यूस्ड मोशन उदाहरण कॉपी करें" />
+
+<h2 id="accessibility-review">प्रत्येक कॉम्पोनेंट की समीक्षा करें</h2>
+
+- क्या पूरी प्रक्रिया केवल कीबोर्ड से पूरी की जा सकती है?
+- क्या हर नियंत्रण का स्पष्ट सुलभ नाम व स्थिति (`aria-invalid`, `aria-expanded` आदि) है?
+- क्या 200% टेक्स्ट ज़ूम और 320px संकरी स्क्रीन पर सामग्री बिना कटे दिखाई देती है?
+- क्या त्रुटियाँ टेक्स्ट में लिखी हैं और `aria-describedby` से फ़ील्ड से जुड़ी हैं?

@@ -1,24 +1,20 @@
-import CodeBlock from "../../../components/code-block/CodeBlock";
 import { HobiBannerPlayground } from "../../../components/component-playground/PortalPlaygrounds";
-
-export const bannerExample = `import { HobiBanner } from "@hobiui/react";
-
-<HobiBanner
-  locales={[
-    { code: "en-IN", label: "English" },
-    { code: "hi-IN", label: "हिन्दी" },
-  ]}
-  onLocaleChange={(next) => setLocale(next)}
-/>`;
 
 # HobiBanner (पहचान पट्टी)
 
-`HobiBanner` हर होबिकोरा वेबसाइट के सबसे ऊपर दिखाई देने वाली पहचान पट्टी है—जिसमें 8×8 `DotGridMark`, केसरिया किनारा, स्थानीयकृत श्रेय और भाषा स्विचर शामिल होता है।
+`HobiBanner` हर होबिकोरा वेबसाइट के सबसे ऊपर दिखाई देने वाली पहचान पट्टी है, जिसमें 8×8 `DotGridMark`, वर्मिलियन किनारा, स्थानीयकृत श्रेय और वैकल्पिक भाषा स्विचर शामिल होता है।
 
-<h2 id="preview">लाइव पूर्वावलोकन</h2>
+<h2 id="playground">प्लेग्राउंड</h2>
+
+सीधे बैनर के भीतर सक्रिय भाषा बदलकर या भाषा स्विचर को चालू/बंद करके देखें।
 
 <HobiBannerPlayground />
 
-<h2 id="usage">उपयोग</h2>
+<h2 id="props">प्रॉप्स</h2>
 
-<CodeBlock code={bannerExample} label="HobiBanner उदाहरण कॉपी करें" />
+`HobiBanner` में `statement`, `locales` (`Array<{ code, label }>`), `activeLocale`, `onLocaleChange` और `actions` प्रॉप्स मिलते हैं। `activeLocale` न देने पर सक्रिय पिल स्वतः `HobiProvider` भाषा का अनुसरण करती है।
+
+<h2 id="guidance">उपयोग नियम</h2>
+
+- हर पोर्टल लेआउट में `HobiBanner` को `SiteHeader` के ठीक ऊपर रखें।
+- जब भाषा स्विचर स्वतंत्र रूप से प्रबंधित हो, तो `activeLocale` और `onLocaleChange` दोनों पास करें।

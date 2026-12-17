@@ -1,0 +1,40 @@
+import CodeBlock from "../../../components/code-block/CodeBlock";
+
+export const installCmd = "npm install @hobiui/react @hobiui/tokens";
+export const styleImport = `import "@hobiui/tokens/index.css";
+import "@hobiui/react/style.css";`;
+export const workspaceInstallCmd = "npm install @hobiui/react @hobiui/tokens @hobiui/icons";
+
+# माइग्रेशन गाइड (Migration guide)
+
+Hobi UI अपनी स्वतंत्र कॉम्पोनेंट लाइब्रेरी है। यह Chakra UI का ड्रॉप-इन रिप्लेसमेंट नहीं है और न ही उसके प्रोवाइडर, स्टाइल प्रॉप्स या हुक्स को दोहराती है। इसे क्रमिक रूप से अपनाएं: पहले Hobi UI पैकेज और स्टाइलशीट जोड़ें, फिर छोटे-छोटे हिस्सों में कॉम्पोनेंट्स बदलें।
+
+<h2 id="from-chakra">Chakra UI से माइग्रेशन</h2>
+
+पैकेज इंस्टॉल करें और ऐप की एंट्री फ़ाइल में दोनों स्टाइलशीट लोड करें:
+
+<CodeBlock code={installCmd} label="इंस्टॉल कमांड कॉपी करें" />
+
+<CodeBlock code={styleImport} label="स्टाइलशीट इम्पोर्ट कॉपी करें" />
+
+एक-एक करके कॉम्पोनेंट बदलें। जैसे `@hobiui/react` से `Button` इम्पोर्ट करें और `colorScheme` या `isLoading` जैसे Chakra प्रॉप्स के स्थान पर Hobi UI प्रॉप्स (`variant`, `status`, `size`) और मानक CSS उपयोग करें।
+
+<h2 id="token-names">टोकन नाम अपडेट करें</h2>
+
+यदि ऐप में पुराने `--chakra-*` ओवरराइड मौजूद हैं, तो उन्हें [डिज़ाइन टोकन](?page=design-tokens) में दिए गए `--hobiui-*` सिमेंटिक नामों से बदलें। हमेशा `@hobiui/tokens/index.css` के बाद कस्टम ओवरराइड लोड करें।
+
+<h2 id="from-workspace">पुराने लोकल वर्कस्पेस सेटअप से</h2>
+
+यदि आपका ऐप पहले लोकल `src` पाथ से इम्पोर्ट कर रहा था, तो प्रकाशित पैकेज इंस्टॉल करें और केवल सार्वजनिक रूट एक्सपोर्ट का उपयोग करें:
+
+<CodeBlock code={workspaceInstallCmd} label="सभी पैकेज इंस्टॉल कमांड कॉपी करें" />
+
+आइकन `@hobiui/icons` से और टोकन स्टाइल `@hobiui/tokens/index.css` से इम्पोर्ट करें।
+
+<h2 id="migration-checklist">माइग्रेशन चेकलिस्ट</h2>
+
+- सुनिश्चित करें कि ऐप React 18 या 19 पर चल रहा है।
+- कॉम्पोनेंट स्टाइलशीट से पहले टोकन स्टाइलशीट लोड करें।
+- पुराने प्रॉप्स को समर्थित Hobi UI प्रॉप्स और CSS से बदलें।
+- `--chakra-*` ओवरराइड को सिमेंटिक `--hobiui-*` टोकन पर मैप करें।
+- हर बदलाव के बाद लेबल, कीबोर्ड नेविगेशन, फ़ोकस रिंग और कंट्रास्ट की जांच करें।

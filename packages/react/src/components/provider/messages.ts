@@ -3,11 +3,29 @@ export type HobiDirection = "ltr" | "rtl";
 export type HobiLocale = "en-IN" | "hi-IN" | (string & {});
 
 export interface HobiMessages {
+  button: {
+    loading: string;
+    success: string;
+    holdToConfirmHint: string;
+    holding: string;
+    confirmed: string;
+    splitMenuLabel: string;
+  };
+  copy: {
+    label: string;
+    copied: string;
+    failed: string;
+  };
   dialog: {
     closeLabel: string;
   };
   dataTable: {
     emptyMessage: string;
+    sortAscending: string;
+    sortDescending: string;
+    sortClear: string;
+    filterPlaceholder: string;
+    loadingLabel: string;
   };
   tabs: {
     ariaLabel: string;
@@ -32,12 +50,18 @@ export interface HobiMessages {
     chooseFiles: string;
     removeFile: string;
     noFileSelected: string;
+    invalidFileType: string;
+    fileTooLarge: string;
   };
   formField: {
     optionalLabel: string;
   };
   loading: {
     label: string;
+    progressLabel: string;
+  };
+  link: {
+    opensNewTab: string;
   };
   pagination: {
     ariaLabel: string;
@@ -47,6 +71,9 @@ export interface HobiMessages {
   };
   siteHeader: {
     primaryNavLabel: string;
+  };
+  sideNav: {
+    ariaLabel: string;
   };
   steps: {
     ariaLabel: string;
@@ -73,11 +100,29 @@ export type DeepPartial<T> = {
 export type HobiMessagesPatch = DeepPartial<HobiMessages>;
 
 export const DEFAULT_MESSAGES_EN: HobiMessages = {
+  button: {
+    loading: "Loading...",
+    success: "Done",
+    holdToConfirmHint: "Hold to confirm",
+    holding: "Keep holding...",
+    confirmed: "Confirmed",
+    splitMenuLabel: "More actions",
+  },
+  copy: {
+    label: "Copy",
+    copied: "Copied",
+    failed: "Copy failed",
+  },
   dialog: {
     closeLabel: "Close dialog",
   },
   dataTable: {
     emptyMessage: "No rows to display.",
+    sortAscending: "Sort ascending",
+    sortDescending: "Sort descending",
+    sortClear: "Clear sort",
+    filterPlaceholder: "Filter rows...",
+    loadingLabel: "Loading table data...",
   },
   tabs: {
     ariaLabel: "Tabs",
@@ -102,12 +147,18 @@ export const DEFAULT_MESSAGES_EN: HobiMessages = {
     chooseFiles: "Choose file",
     removeFile: "Remove",
     noFileSelected: "No file selected",
+    invalidFileType: "Unsupported file format.",
+    fileTooLarge: "File exceeds maximum allowed size.",
   },
   formField: {
     optionalLabel: "(optional)",
   },
   loading: {
     label: "Loading...",
+    progressLabel: "Progress",
+  },
+  link: {
+    opensNewTab: "Opens in a new tab",
   },
   pagination: {
     ariaLabel: "Pagination",
@@ -117,6 +168,9 @@ export const DEFAULT_MESSAGES_EN: HobiMessages = {
   },
   siteHeader: {
     primaryNavLabel: "Primary",
+  },
+  sideNav: {
+    ariaLabel: "Section",
   },
   steps: {
     ariaLabel: "Progress",
@@ -137,11 +191,29 @@ export const DEFAULT_MESSAGES_EN: HobiMessages = {
 };
 
 export const DEFAULT_MESSAGES_HI: HobiMessages = {
+  button: {
+    loading: "लोड हो रहा है...",
+    success: "पूर्ण",
+    holdToConfirmHint: "पुष्टि के लिए दबाए रखें",
+    holding: "दबाए रखें...",
+    confirmed: "पुष्ट",
+    splitMenuLabel: "अन्य विकल्प",
+  },
+  copy: {
+    label: "कॉपी करें",
+    copied: "कॉपी हो गया",
+    failed: "कॉपी विफल",
+  },
   dialog: {
     closeLabel: "संवाद बंद करें",
   },
   dataTable: {
     emptyMessage: "दिखाने के लिए कोई पंक्ति नहीं है।",
+    sortAscending: "बढ़ते क्रम में लगाएं",
+    sortDescending: "घटते क्रम में लगाएं",
+    sortClear: "क्रम हटाएं",
+    filterPlaceholder: "पंक्तियाँ फ़िल्टर करें...",
+    loadingLabel: "तालिका डेटा लोड हो रहा है...",
   },
   tabs: {
     ariaLabel: "टैब",
@@ -166,12 +238,18 @@ export const DEFAULT_MESSAGES_HI: HobiMessages = {
     chooseFiles: "फ़ाइल चुनें",
     removeFile: "हटाएं",
     noFileSelected: "कोई फ़ाइल नहीं चुनी गई",
+    invalidFileType: "फ़ाइल का प्रकार समर्थित नहीं है।",
+    fileTooLarge: "फ़ाइल का आकार अनुमत सीमा से अधिक है।",
   },
   formField: {
     optionalLabel: "(वैकल्पिक)",
   },
   loading: {
     label: "लोड हो रहा है...",
+    progressLabel: "प्रगति",
+  },
+  link: {
+    opensNewTab: "नए टैब में खुलता है",
   },
   pagination: {
     ariaLabel: "पृष्ठ संख्या",
@@ -181,6 +259,9 @@ export const DEFAULT_MESSAGES_HI: HobiMessages = {
   },
   siteHeader: {
     primaryNavLabel: "मुख्य",
+  },
+  sideNav: {
+    ariaLabel: "अनुभाग",
   },
   steps: {
     ariaLabel: "प्रगति",
@@ -222,6 +303,8 @@ function mergeMessages(base: HobiMessages, patch?: HobiMessagesPatch): HobiMessa
   if (!patch) return base;
 
   return {
+    button: { ...base.button, ...patch.button },
+    copy: { ...base.copy, ...patch.copy },
     dialog: { ...base.dialog, ...patch.dialog },
     dataTable: { ...base.dataTable, ...patch.dataTable },
     tabs: { ...base.tabs, ...patch.tabs },
@@ -232,8 +315,10 @@ function mergeMessages(base: HobiMessages, patch?: HobiMessagesPatch): HobiMessa
     fileUpload: { ...base.fileUpload, ...patch.fileUpload },
     formField: { ...base.formField, ...patch.formField },
     loading: { ...base.loading, ...patch.loading },
+    link: { ...base.link, ...patch.link },
     pagination: { ...base.pagination, ...patch.pagination },
     siteHeader: { ...base.siteHeader, ...patch.siteHeader },
+    sideNav: { ...base.sideNav, ...patch.sideNav },
     steps: { ...base.steps, ...patch.steps },
     summaryList: { ...base.summaryList, ...patch.summaryList },
     toast: { ...base.toast, ...patch.toast },

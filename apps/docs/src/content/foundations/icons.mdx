@@ -1,41 +1,20 @@
 import CodeBlock from "../../components/code-block/CodeBlock";
 import IconCatalog from "../../components/icon-catalog/IconCatalog";
 
-export const iconExample = `import { SearchIcon } from "@hobiui/icons";
-
-function SearchButton() {
-  return (
-    <button type="button" aria-label="Search">
-      <SearchIcon aria-hidden="true" />
-    </button>
-  );
-}`;
-
 # Icons
 
-Browse the icons in `@hobiui/icons`, search by name, and copy a ready-to-use import and JSX snippet from any icon.
+55 tree-shakeable 24×24 React icons (`1.75px` square stroke, miter join, `currentColor`) across Core UI, Navigation, Forms, Feedback, and Indian institutional sets. Press `/` to search, select an icon to preview its full TypeScript snippet, and copy TS or raw SVG in one click.
 
-<h2 id="install-icons">Install the icon package</h2>
+<h2 id="install-icons">Install</h2>
 
-Install the published package with `npm install @hobiui/icons`. The docs app uses the same public package entry point. See [Installation](?page=installation) for peer dependency details.
-
-In a project that already has the package available, import icons by their named exports:
+<CodeBlock code="npm install @hobiui/icons" label="Copy install command" />
 
 <h2 id="catalog">Icon catalog</h2>
 
-The catalog groups every named package export into Core UI, Navigation, Forms, Feedback, and Institutional. Use an icon's copy control to copy its import and example markup.
-
 <IconCatalog />
 
-<h2 id="usage">Use an icon</h2>
+<h2 id="accessible-icons">States & accessibility</h2>
 
-Icons use `currentColor`, default to 24 by 24 pixels, and accept a numeric or CSS length `size`. Use `title` or `aria-label` when the icon itself conveys information; decorative icons should be hidden from assistive technology.
-
-<CodeBlock code={iconExample} />
-
-<h2 id="accessible-icons">Accessibility</h2>
-
-- Hide a decorative icon from assistive technology with `aria-hidden="true"`.
-- Give an icon-only button an accessible name on the button, such as `aria-label="Search"`.
-- Keep pointer and keyboard interaction on the control that contains the icon.
-- Pair icon color with another cue when it communicates state or status.
+- Pass `active` or `variant="filled"` to switch any icon to its filled/selected state for active navigation or latched controls.
+- Decorative icons include `aria-hidden="true"` by default when no `title` or `aria-label` is passed.
+- Pass `title` for informative standalone icons, or place an `aria-label` on icon-only `<button>` triggers.

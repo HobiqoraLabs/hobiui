@@ -4,12 +4,12 @@
   color: var(--hobiui-color-brand);
 }
 
-.hobiui-dot-grid__dot--saffron {
+.hobiui-dot-grid__dot--signal {
   fill: var(--hobiui-color-accent);
 }
 
-.hobiui-dot-grid__dot--green {
-  fill: var(--hobiui-color-accent-secondary);
+.hobiui-dot-grid__dot--emerald {
+  fill: var(--hobiui-color-led-success);
 }
 
 .hobiui-pixel-divider {
@@ -33,7 +33,7 @@
       to right,
       var(--hobiui-color-accent) 0 28px,
       var(--hobiui-color-brand) 28px 56px,
-      var(--hobiui-color-accent-secondary) 56px 84px,
+      var(--hobiui-color-led-success) 56px 84px,
       transparent 84px
     ),
     radial-gradient(circle, var(--hobiui-color-pixel-dot) 1.15px, transparent 1.15px);

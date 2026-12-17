@@ -1,13 +1,84 @@
-.hobiui-tooltip { position: relative; display: inline-flex; max-width: 100%; vertical-align: middle; }
-.hobiui-tooltip__content { position: absolute; z-index: var(--hobiui-z-sticky, 10); inset-inline-start: 50%; inset-block-end: calc(100% + 8px); width: max-content; max-width: min(260px, calc(100vw - 32px)); padding: 7px 10px; transform: translate(-50%, 3px); border: 1px solid var(--hobiui-color-border-control); border-radius: var(--hobiui-radius-sm); background: var(--hobiui-color-text-strong); color: var(--hobiui-color-surface-canvas); box-shadow: var(--hobiui-shadow-control-hover); font-size: var(--hobiui-font-size-sm); font-weight: 450; line-height: var(--hobiui-line-height-ui, 1.4); opacity: 0; pointer-events: none; visibility: hidden; transition: opacity var(--hobiui-motion-fast), transform var(--hobiui-motion-fast), visibility var(--hobiui-motion-fast); }
-.hobiui-tooltip:hover .hobiui-tooltip__content,
-.hobiui-tooltip:focus-within .hobiui-tooltip__content { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
-.hobiui-tooltip__content::after { position: absolute; top: 100%; left: 50%; width: 7px; height: 7px; transform: translate(-50%, -50%) rotate(45deg); border-right: 1px solid var(--hobiui-color-border-control); border-bottom: 1px solid var(--hobiui-color-border-control); background: var(--hobiui-color-text-strong); content: ""; }
+.hobiui-tooltip {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  vertical-align: middle;
+}
 
-[dir="rtl"] .hobiui-tooltip__content { transform: translate(50%, 3px); }
-[dir="rtl"] .hobiui-tooltip:hover .hobiui-tooltip__content,
-[dir="rtl"] .hobiui-tooltip:focus-within .hobiui-tooltip__content { transform: translate(50%, 0); }
+.hobiui-tooltip__content {
+  position: absolute;
+  z-index: var(--hobiui-z-overlay, 20);
+  inset-inline-start: 50%;
+  inset-block-end: calc(100% + 8px);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: max-content;
+  max-width: min(280px, calc(100vw - 32px));
+  padding: 5px 9px;
+  transform: translate(-50%, 3px);
+  border: 1px solid var(--hobiui-color-border-strong);
+  border-radius: var(--hobiui-radius-sm);
+  background: var(--hobiui-color-surface-banner);
+  color: var(--hobiui-color-on-banner);
+  box-shadow: var(--hobiui-shadow-panel);
+  font-size: calc(var(--hobiui-font-size-xs) * var(--hobiui-indic-optical-scale, 1));
+  font-weight: 500;
+  line-height: var(--hobiui-line-height-ui, 1.35);
+  opacity: 0;
+  clip-path: inset(50%);
+  pointer-events: none;
+  transition:
+    opacity var(--hobiui-motion-fast) 60ms,
+    transform var(--hobiui-motion-fast) 60ms;
+}
+
+.hobiui-tooltip[data-placement="bottom"] .hobiui-tooltip__content {
+  inset-block-end: auto;
+  inset-block-start: calc(100% + 8px);
+  transform: translate(-50%, -3px);
+}
+
+.hobiui-tooltip:not([data-dismissed="true"]):focus-within .hobiui-tooltip__content {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  clip-path: none;
+  pointer-events: auto;
+}
+
+@media (hover: hover) {
+  .hobiui-tooltip:not([data-dismissed="true"]):hover .hobiui-tooltip__content {
+    transform: translate(-50%, 0);
+    opacity: 1;
+    clip-path: none;
+    pointer-events: auto;
+  }
+}
+
+.hobiui-tooltip__kbd {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 4px;
+  border: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+  border-radius: var(--hobiui-radius-xs);
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  font-family: var(--hobiui-font-mono);
+  font-size: 0.9em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+[dir="rtl"] .hobiui-tooltip__content {
+  transform: translate(50%, 3px);
+}
+
+[dir="rtl"] .hobiui-tooltip:not([data-dismissed="true"]):hover .hobiui-tooltip__content,
+[dir="rtl"] .hobiui-tooltip:not([data-dismissed="true"]):focus-within .hobiui-tooltip__content {
+  transform: translate(50%, 0);
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .hobiui-tooltip__content { transition: none; }
+  .hobiui-tooltip__content {
+    transition: none;
+  }
 }

@@ -21,13 +21,14 @@ export function Breadcrumb({ items, "aria-label": ariaLabel, className = "" }: B
 
   return (
     <nav className={`hobiui-breadcrumb ${className}`.trim()} aria-label={ariaLabel ?? messages.breadcrumb.ariaLabel}>
-      <ol>
+      <ol className="hobiui-breadcrumb__list">
         {items.map((item, index) => {
           const isCurrent = index === items.length - 1;
           return (
-            <li key={`${item.href}-${index}`}>
+            <li key={`${item.href}-${index}`} className="hobiui-breadcrumb__item">
               <a
                 href={item.href}
+                className="hobiui-breadcrumb__link"
                 aria-current={isCurrent ? "page" : undefined}
                 onClick={item.onClick ? (event) => { event.preventDefault(); item.onClick?.(); } : undefined}
               >

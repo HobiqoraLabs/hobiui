@@ -90,6 +90,13 @@ describe("Hobiqora ecosystem shell components", () => {
     expect(screen.getByRole("img", { name: "Hobiqora emblem" })).toBeInTheDocument();
     expect(screen.getByRole("contentinfo")).toHaveTextContent("© 2026 Hobiqora");
   });
+
+  it("renders DotGridMark signal tone with Vermilion highlight dot", () => {
+    const { container } = render(<DotGridMark title="Signal emblem" tone="signal" />);
+    expect(screen.getByRole("img", { name: "Signal emblem" })).toBeInTheDocument();
+    expect(container.querySelector(".hobiui-dot-grid__dot--signal")).toBeInTheDocument();
+    expect(container.querySelector(".hobiui-dot-grid__dot--emerald")).not.toBeInTheDocument();
+  });
 });
 
 describe("Core institutional pattern components", () => {

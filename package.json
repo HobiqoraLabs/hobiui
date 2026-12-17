@@ -27,11 +27,13 @@
     "packages/*"
   ],
   "scripts": {
-    "predev": "npm run build:packages",
     "dev": "npm run dev --workspace @hobiui/docs",
     "test": "vitest run",
+    "lint": "tsc --noEmit && node ./scripts/verify-repo.mjs",
     "build:packages": "npm run build --workspace @hobiui/icons && npm run build --workspace @hobiui/react",
     "build": "npm run build:packages && tsc --noEmit && npm run build --workspace @hobiui/docs",
+    "verify:starter": "tsc --noEmit --project examples/hobiqora-starter/tsconfig.json && vite build examples/hobiqora-starter",
+    "verify:packages": "npm run build:packages && node ./scripts/smoke-test-packages.mjs",
     "preview": "npm run preview --workspace @hobiui/docs",
     "changeset": "changeset",
     "version-packages": "changeset version",

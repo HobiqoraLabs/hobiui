@@ -1,27 +1,63 @@
-import { useEffect, useState, type ComponentType } from "react";
-import { Alert } from "@hobiui/react";
+import {
+  Suspense,
+  lazy,
+  useEffect,
+  useState,
+  type ComponentType,
+  type LazyExoticComponent,
+} from "react";
+import { Alert, Skeleton } from "@hobiui/react";
 import { docsStrings, type DocsLang } from "../../config/i18n";
 import "./DocumentationContent.css";
 
 type MdxModule = { default: ComponentType };
 
-const mdxModules = import.meta.glob("../../content/**/*.mdx", {
-  eager: true,
-}) as Record<string, MdxModule>;
+const mdxLoaders = import.meta.glob("../../content/**/*.mdx") as Record<
+  string,
+  () => Promise<MdxModule>
+>;
 
-function getDocument(pageId: string, lang: DocsLang): { Document?: ComponentType; isFallback: boolean } {
+const lazyDocCache = new Map<string, LazyExoticComponent<ComponentType>>();
+
+function getLazyComponent(
+  path: string,
+  loader: () => Promise<MdxModule>,
+): LazyExoticComponent<ComponentType> {
+  const cached = lazyDocCache.get(path);
+  if (cached) return cached;
+  const created = lazy(loader);
+  lazyDocCache.set(path, created);
+  return created;
+}
+
+function getDocument(
+  pageId: string,
+  lang: DocsLang,
+): { Document?: LazyExoticComponent<ComponentType>; isFallback: boolean } {
   if (lang === "hi") {
-    const hindiMatch = Object.entries(mdxModules).find(
+    const hindiMatch = Object.entries(mdxLoaders).find(
       ([path]) => path.includes("/content/hi/") && path.endsWith(`/${pageId}.mdx`),
-    )?.[1].default;
-    if (hindiMatch) return { Document: hindiMatch, isFallback: false };
+    );
+    if (hindiMatch) {
+      return {
+        Document: getLazyComponent(hindiMatch[0], hindiMatch[1]),
+        isFallback: false,
+      };
+    }
   }
 
-  const englishMatch = Object.entries(mdxModules).find(
+  const englishMatch = Object.entries(mdxLoaders).find(
     ([path]) => !path.includes("/content/hi/") && path.endsWith(`/${pageId}.mdx`),
-  )?.[1].default;
+  );
 
-  return { Document: englishMatch, isFallback: lang === "hi" && Boolean(englishMatch) };
+  if (!englishMatch) {
+    return { Document: undefined, isFallback: false };
+  }
+
+  return {
+    Document: getLazyComponent(englishMatch[0], englishMatch[1]),
+    isFallback: lang === "hi",
+  };
 }
 
 export function DocumentationOutline({
@@ -38,27 +74,51 @@ export function DocumentationOutline({
   const [currentSection, setCurrentSection] = useState("");
 
   useEffect(() => {
-    const article = document.querySelector(".hobiui-docs-page");
-    const headingElements = Array.from(article?.querySelectorAll<HTMLHeadingElement>("h2[id]") ?? []);
-    const nextHeadings = headingElements.map((heading) => ({
-      id: heading.id,
-      label: heading.textContent?.trim() ?? heading.id,
-    }));
-    setHeadings(nextHeadings);
-    setCurrentSection(nextHeadings[0]?.id ?? "");
-
     const workspace = document.querySelector(".hobiui-workspace");
-    if (!workspace || headingElements.length === 0) return;
+    let intersectionObserver: IntersectionObserver | null = null;
 
-    const observer = new IntersectionObserver((entries) => {
-      const firstVisible = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-      if (firstVisible) setCurrentSection(firstVisible.target.id);
-    }, { root: workspace, rootMargin: "-8% 0px -76% 0px", threshold: 0 });
+    const scanHeadings = () => {
+      intersectionObserver?.disconnect();
+      const article = document.querySelector(".hobiui-docs-page");
+      const headingElements = Array.from(
+        article?.querySelectorAll<HTMLHeadingElement>("h2[id]") ?? [],
+      ).filter((heading) => !heading.closest(".component-playground__preview, dialog"));
 
-    headingElements.forEach((heading) => observer.observe(heading));
-    return () => observer.disconnect();
+      const nextHeadings = headingElements.map((heading) => ({
+        id: heading.id,
+        label: heading.textContent?.trim() ?? heading.id,
+      }));
+      setHeadings(nextHeadings);
+      setCurrentSection(nextHeadings[0]?.id ?? "");
+
+      if (!workspace || headingElements.length === 0) return;
+
+      intersectionObserver = new IntersectionObserver(
+        (entries) => {
+          const firstVisible = entries
+            .filter((entry) => entry.isIntersecting)
+            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+          if (firstVisible) setCurrentSection(firstVisible.target.id);
+        },
+        { root: workspace, rootMargin: "-8% 0px -76% 0px", threshold: 0 },
+      );
+
+      headingElements.forEach((heading) => intersectionObserver?.observe(heading));
+    };
+
+    scanHeadings();
+
+    const mutationObserver = workspace
+      ? new MutationObserver(() => scanHeadings())
+      : null;
+    if (workspace && mutationObserver) {
+      mutationObserver.observe(workspace, { childList: true, subtree: true });
+    }
+
+    return () => {
+      intersectionObserver?.disconnect();
+      mutationObserver?.disconnect();
+    };
   }, [pageId, lang]);
 
   if (headings.length === 0) return null;
@@ -120,7 +180,9 @@ export default function DocumentationContent({
           {t.fallbackNoticeBody}
         </Alert>
       )}
-      <Document />
+      <Suspense fallback={<Skeleton lines={6} />}>
+        <Document />
+      </Suspense>
     </article>
   );
 }

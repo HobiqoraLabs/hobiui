@@ -28,8 +28,8 @@ Override semantic variables after the package stylesheet. Prefer semantic roles 
 
 ```css
 :root {
-  --hobiui-color-brand: #3157c8;
-  --hobiui-color-surface-canvas: #fff;
+  --hobiui-color-accent: #e5481f;
+  --hobiui-color-surface-canvas: #f6f5f1;
 }
 ```
 

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   AgricultureIcon,
   CitizenServicesIcon,
@@ -16,14 +16,15 @@ import {
   Button,
   Card,
   DataTable,
+  FormField,
   HobiBanner,
   HobiProvider,
-  INDIAN_STATES_AND_UTS,
   Input,
   PageContainer,
   PageHeader,
   Pagination,
   PixelDivider,
+  ProgressBar,
   Select,
   SiteFooter,
   SiteHeader,
@@ -33,6 +34,8 @@ import {
   formatIndianMobile,
   isValidIndianMobile,
   isValidIndianPinCode,
+  type HobiDensityMode,
+  type HobiRadiusMode,
 } from "@hobiui/react";
 
 type StarterLocale = "en-IN" | "hi-IN";
@@ -55,6 +58,8 @@ const SCHEMES: SchemeRow[] = [
 export default function App() {
   const [locale, setLocale] = useState<StarterLocale>("en-IN");
   const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [radius, setRadius] = useState<HobiRadiusMode>("precision");
+  const [density, setDensity] = useState<HobiDensityMode>("comfortable");
   const [page, setPage] = useState(1);
   const [currentStep, setCurrentStep] = useState(0);
   const [fullName, setFullName] = useState("");
@@ -64,17 +69,24 @@ export default function App() {
   const [submitted, setSubmitted] = useState(false);
 
   const isHi = locale === "hi-IN";
+  const mobileValid = isValidIndianMobile(mobile);
+  const pinValid = isValidIndianPinCode(pinCode);
+  const mobileInvalid = mobile.length > 0 && !mobileValid;
+  const pinInvalid = pinCode.length > 0 && !pinValid;
+  const canSubmit = fullName.trim().length > 1 && mobileValid && pinValid;
 
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-  }, [theme]);
-
-  const mobileInvalid = mobile.length > 0 && !isValidIndianMobile(mobile);
-  const pinInvalid = pinCode.length > 0 && !isValidIndianPinCode(pinCode);
-  const canSubmit = fullName.trim().length > 1 && isValidIndianMobile(mobile) && isValidIndianPinCode(pinCode);
+  const completionPercent = Math.round(
+    ((Number(fullName.trim().length > 1) + Number(mobileValid) + Number(pinValid)) / 3) * 100,
+  );
 
   return (
-    <HobiProvider locale={locale} syncDocument>
+    <HobiProvider
+      locale={locale}
+      theme={theme}
+      radius={radius}
+      density={density}
+      syncDocument
+    >
       <HobiBanner
         locales={[
           { code: "en-IN", label: "English" },
@@ -82,14 +94,30 @@ export default function App() {
         ]}
         onLocaleChange={(next) => setLocale(next as StarterLocale)}
         actions={
-          <button
-            type="button"
-            className="starter-theme-btn"
-            onClick={() => setTheme((prev) => (prev === "light" ? "dark" : "light"))}
-          >
-            {theme === "dark" ? <SunIcon size={14} aria-hidden="true" /> : <MoonIcon size={14} aria-hidden="true" />}
-            <span>{theme === "dark" ? (isHi ? "लाइट" : "Light") : (isHi ? "डार्क" : "Dark")}</span>
-          </button>
+          <div className="starter-banner-controls">
+            <button
+              type="button"
+              className="starter-theme-btn"
+              onClick={() => setRadius((prev) => (prev === "precision" ? "architectural" : "precision"))}
+            >
+              <span>{radius === "precision" ? (isHi ? "त्रिज्या: 6px" : "Precision") : (isHi ? "त्रिज्या: 2px" : "Architectural")}</span>
+            </button>
+            <button
+              type="button"
+              className="starter-theme-btn"
+              onClick={() => setDensity((prev) => (prev === "comfortable" ? "compact" : "comfortable"))}
+            >
+              <span>{density === "comfortable" ? (isHi ? "मानक" : "Comfort") : (isHi ? "सघन" : "Compact")}</span>
+            </button>
+            <button
+              type="button"
+              className="starter-theme-btn"
+              onClick={() => setTheme((prev) => (prev === "light" ? "dark" : "light"))}
+            >
+              {theme === "dark" ? <SunIcon size={14} aria-hidden="true" /> : <MoonIcon size={14} aria-hidden="true" />}
+              <span>{theme === "dark" ? (isHi ? "लाइट" : "Light") : (isHi ? "डार्क" : "Dark")}</span>
+            </button>
+          </div>
         }
       />
 
@@ -117,7 +145,7 @@ export default function App() {
                 />
               }
               eyebrow={
-                <Badge variant="civic">
+                <Badge variant="civic" dot>
                   <CitizenServicesIcon size={14} aria-hidden="true" />
                   {isHi ? "होबिकोरा सत्यापित" : "Hobiqora Verified"}
                 </Badge>
@@ -126,7 +154,7 @@ export default function App() {
               description={
                 isHi
                   ? "एक ही डिज़ाइन भाषा, हिन्दी/अंग्रेज़ी सहायता और भारतीय मानकों के साथ निर्मित उदाहरण पोर्टल।"
-                  : "A reference portal demonstrating Hobiqora ecosystem consistency, bilingual Hindi/English support, and Indian formatting."
+                  : "A reference portal demonstrating Obsidian + Vermilion tokens, bilingual Hindi/English support, and Indian formatting."
               }
             />
 
@@ -155,6 +183,7 @@ export default function App() {
             <div className="starter-grid">
               <Card
                 id="apply"
+                variant="hairline"
                 title={isHi ? "नया आवेदन" : "New Application"}
                 description={isHi ? "कृपया मान्य भारतीय मोबाइल नंबर और पिन कोड दर्ज करें।" : "Enter a valid Indian mobile number and 6-digit PIN code."}
               >
@@ -167,66 +196,78 @@ export default function App() {
                     setCurrentStep(2);
                   }}
                 >
-                  <div className="starter-field">
-                    <label htmlFor="applicant-name">{isHi ? "पूरा नाम" : "Full name"}</label>
+                  <ProgressBar
+                    value={completionPercent}
+                    label={isHi ? "आवेदन पूर्णता" : "Application readiness"}
+                    tone="signal"
+                    showValue
+                  />
+
+                  <FormField
+                    label={isHi ? "पूरा नाम" : "Full name"}
+                    required
+                    validMessage={fullName.trim().length > 1 ? (isHi ? "मान्य नाम" : "Looks good") : undefined}
+                  >
                     <Input
                       id="applicant-name"
                       value={fullName}
                       onChange={(event) => setFullName(event.currentTarget.value)}
                       placeholder={isHi ? "उदा. आरव शर्मा" : "e.g. Aarav Sharma"}
                     />
-                  </div>
+                  </FormField>
 
-                  <div className="starter-field">
-                    <label htmlFor="applicant-mobile">{isHi ? "मोबाइल नंबर (+91)" : "Mobile number (+91)"}</label>
+                  <FormField
+                    label={isHi ? "मोबाइल नंबर (+91)" : "Mobile number (+91)"}
+                    required
+                    error={
+                      mobileInvalid
+                        ? (isHi ? "कृपया 10 अंकों का मान्य भारतीय मोबाइल नंबर लिखें।" : "Enter a valid 10-digit Indian mobile number.")
+                        : undefined
+                    }
+                    validMessage={mobileValid ? (isHi ? "सत्यापित +91 नंबर" : "Valid +91 mobile") : undefined}
+                  >
                     <Input
                       id="applicant-mobile"
                       type="tel"
+                      indianFormat="mobile"
+                      tabularNums
+                      startAddon="+91"
                       value={mobile}
-                      invalid={mobileInvalid}
                       onChange={(event) => setMobile(event.currentTarget.value)}
-                      placeholder="9876543210"
+                      placeholder="98765 43210"
                     />
-                    {mobileInvalid && (
-                      <span className="starter-error">
-                        {isHi ? "कृपया 10 अंकों का मान्य भारतीय मोबाइल नंबर लिखें।" : "Enter a valid 10-digit Indian mobile number."}
-                      </span>
-                    )}
-                  </div>
+                  </FormField>
 
-                  <div className="starter-field">
-                    <label htmlFor="applicant-state">{isHi ? "राज्य / केंद्र शासित प्रदेश" : "State / Union Territory"}</label>
+                  <FormField label={isHi ? "राज्य / केंद्र शासित प्रदेश" : "State / Union Territory"}>
                     <Select
                       id="applicant-state"
+                      preset="indian-states"
                       value={stateCode}
                       onChange={(event) => setStateCode(event.currentTarget.value)}
-                    >
-                      {INDIAN_STATES_AND_UTS.map((region) => (
-                        <option key={region.code} value={region.code}>
-                          {isHi ? region.nameHi : region.name}
-                        </option>
-                      ))}
-                    </Select>
-                  </div>
+                    />
+                  </FormField>
 
-                  <div className="starter-field">
-                    <label htmlFor="applicant-pin">{isHi ? "पिन कोड (PIN Code)" : "PIN Code"}</label>
+                  <FormField
+                    label={isHi ? "पिन कोड (PIN Code)" : "PIN Code"}
+                    required
+                    error={
+                      pinInvalid
+                        ? (isHi ? "कृपया 6 अंकों का मान्य पिन कोड दर्ज करें।" : "Enter a valid 6-digit Indian PIN code.")
+                        : undefined
+                    }
+                    validMessage={pinValid ? (isHi ? "मान्य पिन कोड" : "Valid PIN code") : undefined}
+                  >
                     <Input
                       id="applicant-pin"
-                      inputMode="numeric"
+                      indianFormat="pin"
+                      tabularNums
                       value={pinCode}
-                      invalid={pinInvalid}
                       onChange={(event) => setPinCode(event.currentTarget.value)}
                       placeholder="226001"
                     />
-                    {pinInvalid && (
-                      <span className="starter-error">
-                        {isHi ? "कृपया 6 अंकों का मान्य पिन कोड दर्ज करें।" : "Enter a valid 6-digit Indian PIN code."}
-                      </span>
-                    )}
-                  </div>
+                  </FormField>
 
-                  <Button type="submit" disabled={!canSubmit}>
+                  <Button type="submit" variant="signal" disabled={!canSubmit}>
                     <DocumentVerifiedIcon size={18} aria-hidden="true" />
                     {isHi ? "आवेदन जमा करें" : "Submit application"}
                   </Button>
@@ -243,6 +284,7 @@ export default function App() {
 
               <Card
                 id="schemes"
+                variant="hairline"
                 title={
                   <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
                     <RupeeIcon size={18} aria-hidden="true" />
@@ -256,6 +298,7 @@ export default function App() {
                   caption={isHi ? "प्रमुख लोक सेवा योजनाएं" : "Featured public service schemes"}
                   getRowId={(row) => row.id}
                   data={SCHEMES}
+                  searchable
                   columns={[
                     {
                       id: "name",
@@ -278,6 +321,7 @@ export default function App() {
                     {
                       id: "grant",
                       header: isHi ? "अनुदान (₹)" : "Grant (₹)",
+                      numeric: true,
                       sortValue: (row) => row.grant,
                       cell: (row) => formatINR(row.grant, { locale, maximumFractionDigits: 0 }),
                     },

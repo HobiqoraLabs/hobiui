@@ -1,15 +1,4 @@
-import CodeBlock from "../../components/code-block/CodeBlock";
 import { BreadcrumbPlayground } from "../../components/component-playground/PortalPlaygrounds";
-
-export const breadcrumbExample = `import { Breadcrumb } from "@hobiui/react";
-
-<Breadcrumb
-  items={[
-    { label: "Home", href: "/" },
-    { label: "Services", href: "/services" },
-    { label: "Certificates", href: "/services/certificates" },
-  ]}
-/>`;
 
 # Breadcrumb
 
@@ -19,6 +8,11 @@ export const breadcrumbExample = `import { Breadcrumb } from "@hobiui/react";
 
 <BreadcrumbPlayground />
 
-<h2 id="usage">Usage</h2>
+<h2 id="props">Props</h2>
 
-<CodeBlock code={breadcrumbExample} />
+`items` accepts `{ label, href, onClick? }[]` and marks the final item as the current page via `aria-current="page"`. Optional `aria-label` overrides the localized default (`"Breadcrumb"` / `"ब्रेडक्रंब"`).
+
+<h2 id="guidance">Guidance</h2>
+
+- Use `Breadcrumb` for hierarchical page location; use [Tabs](?page=tabs) to switch views within the same page.
+- Keep the final current-page item visible and never truncate it.

@@ -1,0 +1,37 @@
+import { InputPlayground } from "../../../components/component-playground/ComponentPlayground";
+import CodeBlock from "../../../components/code-block/CodeBlock";
+
+export const inputHiExample = `import { FormField, Input } from "@hobiui/react";
+
+<FormField
+  label="आधार संख्या"
+  hint="12 अंकों की आधार संख्या (4-4-4 प्रारूप)"
+  required
+>
+  <Input
+    id="aadhaar"
+    name="aadhaar"
+    indianFormat="aadhaar"
+    tabularNums
+    startAddon="IN"
+    placeholder="1234 5678 9012"
+  />
+</FormField>`;
+
+# इनपुट (Input)
+
+`Input` एक रिसेस्ड कंट्रोल वेल (recessed control well) में बना नेटिव `<input>` है। यह हेयरलाइन बॉर्डर, `:user-invalid` ब्राउज़र सत्यापन, `+91` या `₹` जैसे एडऑन (`startAddon` / `endAddon`) और भारतीय पहचान प्रारूपों का समर्थन करता है।
+
+<h2 id="playground">प्लेग्राउंड</h2>
+
+विभिन्न `indianFormat` विकल्पों (`aadhaar`, `pan`, `ifsc`, `pin`, `mobile`) और देवनागरी लेबल की जांच करें।
+
+<InputPlayground />
+
+<h2 id="indian-formats">भारतीय प्रारूप और सत्यापन</h2>
+
+`indianFormat` प्रॉप जोड़ने पर इनपुट स्वचालित रूप से सही `inputMode`, अधिकतम लंबाई और समूह विभाजन (जैसे आधार के लिए `4-4-4` और मोबाइल के लिए `5-5`) लागू करता है। लेबल, संकेत और त्रुटि संदेशों को स्वचालित रूप से जोड़ने के लिए इसे [FormField](?page=form-field&lang=hi) के साथ उपयोग करें।
+
+<h2 id="usage">उपयोग उदाहरण</h2>
+
+<CodeBlock code={inputHiExample} label="Input उदाहरण कॉपी करें" />

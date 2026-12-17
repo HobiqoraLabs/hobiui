@@ -2,53 +2,65 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--hobiui-space-1) var(--hobiui-space-2);
+  gap: var(--hobiui-space-1) var(--hobiui-density-gap, var(--hobiui-space-2));
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: var(--hobiui-font-size-sm);
+  font-size: calc(var(--hobiui-font-size-sm) * var(--hobiui-indic-optical-scale, 1));
   line-height: var(--hobiui-line-height-ui, 1.35);
 }
 
 .hobiui-breadcrumb > ol > li {
   display: inline-flex;
   align-items: center;
-  gap: var(--hobiui-space-2);
+  gap: var(--hobiui-density-gap, var(--hobiui-space-2));
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
 }
 
 .hobiui-breadcrumb > ol > li + li::before {
   color: var(--hobiui-color-text-muted);
+  font-family: var(--hobiui-font-mono);
   content: "/";
   content: "/" / "";
 }
 
+.hobiui-breadcrumb .hobiui-breadcrumb__link,
 .hobiui-breadcrumb > ol > li > a {
   display: inline-flex;
   align-items: center;
   min-height: 24px;
   color: var(--hobiui-color-text-secondary);
   text-decoration: underline;
+  text-decoration-color: var(--hobiui-color-border-strong);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
+  transition: color var(--hobiui-motion-fast), text-decoration-color var(--hobiui-motion-fast);
 }
 
+.hobiui-breadcrumb .hobiui-breadcrumb__link:hover,
 .hobiui-breadcrumb > ol > li > a:hover {
-  color: var(--hobiui-color-brand);
+  color: var(--hobiui-color-accent-text);
+  text-decoration-color: var(--hobiui-color-accent-text);
 }
 
+.hobiui-breadcrumb .hobiui-breadcrumb__link:focus-visible,
 .hobiui-breadcrumb > ol > li > a:focus-visible {
-  border-radius: 2px;
+  border-radius: var(--hobiui-radius-xs);
   outline: 2px solid var(--hobiui-color-focus);
   outline-offset: 2px;
 }
 
+.hobiui-breadcrumb .hobiui-breadcrumb__link[aria-current="page"],
 .hobiui-breadcrumb > ol > li > a[aria-current="page"] {
   color: var(--hobiui-color-text-strong);
-  font-weight: 650;
+  font-weight: 600;
   text-decoration: none;
 }
 
 @media (forced-colors: active) {
+  .hobiui-breadcrumb .hobiui-breadcrumb__link[aria-current="page"],
   .hobiui-breadcrumb > ol > li > a[aria-current="page"] {
     text-decoration: underline;
   }

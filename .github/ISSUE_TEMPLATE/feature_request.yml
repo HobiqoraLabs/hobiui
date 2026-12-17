@@ -1,0 +1,35 @@
+name: Feature request
+description: Propose a new component, icon, token, or localization improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - "@hobiui/react"
+        - "@hobiui/icons"
+        - "@hobiui/tokens"
+        - "Localization / Indic languages"
+        - "Documentation"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What user or developer need does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed API or design
+      description: Share component props, accessibility requirements, or examples.
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: Contribution
+      options:
+        - label: I am interested in opening a PR for this feature

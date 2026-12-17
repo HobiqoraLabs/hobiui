@@ -9,17 +9,16 @@ import {
   SearchIcon,
   SunIcon,
 } from "@hobiui/icons";
-import { HobiProvider, InteractivePixels } from "@hobiui/react";
-import leftRailArtwork from "../../assets/hobiui-left-rail.png";
-import leftRailArtworkDark from "../../assets/hobiui-left-rail.dark.png";
-import rightRailArtwork from "../../assets/hobiui-right-rail.png";
-import rightRailArtworkDark from "../../assets/hobiui-right-rail.dark.png";
+import { DotGridMark, HobiProvider, InteractivePixels } from "@hobiui/react";
+import leftRailArtwork from "../../assets/hobiui-left-rail.svg";
+import leftRailArtworkDark from "../../assets/hobiui-left-rail.dark.svg";
+import rightRailArtwork from "../../assets/hobiui-right-rail.svg";
+import rightRailArtworkDark from "../../assets/hobiui-right-rail.dark.svg";
 import { docsStrings, getInitialDocsLang, type DocsLang } from "../../config/i18n";
 import { getNavigationLabel, navigationSections } from "../../config/navigation";
 import ChapterNavigation from "./ChapterNavigation";
 import DocumentationContent, { DocumentationOutline } from "./DocumentationContent";
 import DocumentationSidebar from "./DocumentationSidebar";
-import HobiLogo from "./HobiLogo";
 import "./HobiUiShell.css";
 
 import iconsPkg from "../../../../../packages/icons/package.json";
@@ -39,13 +38,13 @@ interface DocsVersionOption {
 
 const CURRENT_DOCS_VERSION = reactPkg.version;
 
-const DOCS_VERSIONS: DocsVersionOption[] = [
+const HISTORICAL_DOCS_VERSIONS: DocsVersionOption[] = [
   {
-    id: CURRENT_DOCS_VERSION,
-    label: `v${CURRENT_DOCS_VERSION}`,
-    summary: "Current docs & packages (@hobiui/react, icons, tokens)",
-    summaryHi: "वर्तमान दस्तावेज़ और पैकेज (@hobiui/react, icons, tokens)",
-    isCurrent: true,
+    id: "0.2.0",
+    label: "v0.2.0",
+    summary: "Ecosystem shell, bilingual Hindi UI, and portal components",
+    summaryHi: "इकोसिस्टम शेल, द्विभाषी हिन्दी UI और पोर्टल कॉम्पोनेंट्स",
+    href: "https://www.npmjs.com/package/@hobiui/react/v/0.2.0",
   },
   {
     id: "0.1.0",
@@ -54,6 +53,17 @@ const DOCS_VERSIONS: DocsVersionOption[] = [
     summaryHi: "npm और GitHub पर प्रारंभिक रिलीज़",
     href: "https://www.npmjs.com/package/@hobiui/react/v/0.1.0",
   },
+];
+
+const DOCS_VERSIONS: DocsVersionOption[] = [
+  {
+    id: CURRENT_DOCS_VERSION,
+    label: `v${CURRENT_DOCS_VERSION}`,
+    summary: "Current docs & packages (@hobiui/react, icons, tokens)",
+    summaryHi: "वर्तमान दस्तावेज़ और पैकेज (@hobiui/react, icons, tokens)",
+    isCurrent: true,
+  },
+  ...HISTORICAL_DOCS_VERSIONS.filter((entry) => entry.id !== CURRENT_DOCS_VERSION),
 ];
 
 const PACKAGE_VERSIONS = [
@@ -149,7 +159,7 @@ export default function HobiUiShell() {
       root.removeAttribute("data-theme");
       if (colorSchemeMeta) colorSchemeMeta.content = "light dark";
       if (themeColorMeta) {
-        themeColorMeta.content = getComputedStyle(root).getPropertyValue("--hobiui-color-surface-canvas").trim();
+        themeColorMeta.content = getComputedStyle(root).backgroundColor || (systemPrefersDark ? "#0E0E0D" : "#F6F5F1");
       }
       try {
         window.localStorage.removeItem("hobiui-color-scheme");
@@ -160,7 +170,7 @@ export default function HobiUiShell() {
       root.dataset.theme = themePreference;
       if (colorSchemeMeta) colorSchemeMeta.content = themePreference;
       if (themeColorMeta) {
-        themeColorMeta.content = getComputedStyle(root).getPropertyValue("--hobiui-color-surface-canvas").trim();
+        themeColorMeta.content = getComputedStyle(root).backgroundColor || (themePreference === "dark" ? "#0E0E0D" : "#F6F5F1");
       }
       try {
         window.localStorage.setItem("hobiui-color-scheme", themePreference);
@@ -271,7 +281,7 @@ export default function HobiUiShell() {
         <header className={`hobiui-navbar${isMobileSearchOpen ? " is-search-open" : ""}`}>
           <div className="hobiui-navbar__identity">
             <div className="hobiui-brand">
-              <HobiLogo className="hobiui-brand__mark" aria-hidden="true" />
+              <DotGridMark size={28} tone="civic" className="hobiui-brand__mark" />
               <span className="hobiui-brand__name">{t.brandName}</span>
               <div className="hobiui-version-menu" ref={versionContainerRef}>
                 <button
@@ -410,24 +420,26 @@ export default function HobiUiShell() {
             </button>
             <div className="hobiui-lang-switch" role="group" aria-label={t.languageSwitchLabel}>
               <LanguageIndicIcon size={16} className="hobiui-lang-switch__icon" aria-hidden="true" />
-              <button
-                type="button"
-                lang="en"
-                aria-pressed={lang === "en"}
-                className="hobiui-lang-switch__btn"
-                onClick={() => switchLanguage("en")}
-              >
-                EN
-              </button>
-              <button
-                type="button"
-                lang="hi"
-                aria-pressed={lang === "hi"}
-                className="hobiui-lang-switch__btn"
-                onClick={() => switchLanguage("hi")}
-              >
-                हिं
-              </button>
+              <div className="hobiui-lang-switch__group">
+                <button
+                  type="button"
+                  lang="en"
+                  aria-pressed={lang === "en"}
+                  className="hobiui-lang-switch__btn"
+                  onClick={() => switchLanguage("en")}
+                >
+                  EN
+                </button>
+                <button
+                  type="button"
+                  lang="hi"
+                  aria-pressed={lang === "hi"}
+                  className="hobiui-lang-switch__btn"
+                  onClick={() => switchLanguage("hi")}
+                >
+                  हिं
+                </button>
+              </div>
             </div>
             <button
               className="hobiui-theme-toggle"
@@ -451,35 +463,37 @@ export default function HobiUiShell() {
         </header>
 
         <div className="hobiui-layout">
-          <button
-            ref={mobileMenuTriggerRef}
-            className="hobiui-mobile-menu-toggle"
-            type="button"
-            aria-label={t.openMenu}
-            aria-expanded={isMobileNavigationOpen}
-            aria-controls="hobiui-mobile-navigation"
-            onClick={() => openMobileDialog(mobileNavigationDialogRef.current)}
-          >
-            <MenuIcon aria-hidden="true" />
-          </button>
+          <div className="hobiui-mobile-bar">
+            <button
+              ref={mobileMenuTriggerRef}
+              className="hobiui-mobile-menu-toggle"
+              type="button"
+              aria-label={t.openMenu}
+              aria-expanded={isMobileNavigationOpen}
+              aria-controls="hobiui-mobile-navigation"
+              onClick={() => openMobileDialog(mobileNavigationDialogRef.current)}
+            >
+              <MenuIcon aria-hidden="true" />
+            </button>
 
-          <button
-            ref={mobileOutlineTriggerRef}
-            className="hobiui-mobile-outline-toggle"
-            type="button"
-            aria-label={t.openOutline}
-            aria-expanded={isMobileOutlineOpen}
-            aria-controls="hobiui-mobile-outline"
-            onClick={() => openMobileDialog(mobileOutlineDialogRef.current)}
-          >
-            <svg viewBox="0 0 20 20" aria-hidden="true">
-              <circle cx="4" cy="5" r="1" />
-              <circle cx="4" cy="10" r="1" />
-              <circle cx="4" cy="15" r="1" />
-              <path d="M8 5h9M8 10h9M8 15h9" />
-            </svg>
-            <span>{t.onThisPage}</span>
-          </button>
+            <button
+              ref={mobileOutlineTriggerRef}
+              className="hobiui-mobile-outline-toggle"
+              type="button"
+              aria-label={t.openOutline}
+              aria-expanded={isMobileOutlineOpen}
+              aria-controls="hobiui-mobile-outline"
+              onClick={() => openMobileDialog(mobileOutlineDialogRef.current)}
+            >
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <circle cx="4" cy="5" r="1" />
+                <circle cx="4" cy="10" r="1" />
+                <circle cx="4" cy="15" r="1" />
+                <path d="M8 5h9M8 10h9M8 15h9" />
+              </svg>
+              <span>{t.onThisPage}</span>
+            </button>
+          </div>
 
           <div className="hobiui-left-column">
             <div className="hobiui-left-column__art" aria-hidden="true">

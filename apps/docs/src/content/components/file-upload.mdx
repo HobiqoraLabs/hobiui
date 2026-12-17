@@ -1,11 +1,4 @@
-import CodeBlock from "../../components/code-block/CodeBlock";
 import { FileUploadPlayground } from "../../components/component-playground/PortalPlaygrounds";
-
-export const uploadExample = `import { FileUpload, FormField } from "@hobiui/react";
-
-<FormField label="Identity proof" hint="PDF or JPG up to 2 MB" required>
-  <FileUpload accept=".pdf,.jpg,.png" onFilesChange={(files) => console.log(files)} />
-</FormField>`;
 
 # FileUpload
 
@@ -15,6 +8,11 @@ export const uploadExample = `import { FileUpload, FormField } from "@hobiui/rea
 
 <FileUploadPlayground />
 
-<h2 id="usage">Usage</h2>
+<h2 id="props">Props</h2>
 
-<CodeBlock code={uploadExample} />
+`accept` filters and validates dropped or selected extensions/MIME types, while `maxSizeBytes` rejects oversized files with an inline `role="alert"` message and calls `onRejectedFiles`. `multiple`, `invalid`, `disabled`, `buttonLabel`, `emptyLabel`, and `onFilesChange` are supported alongside standard `<input type="file">` attributes.
+
+<h2 id="guidance">Guidance</h2>
+
+- State accepted formats and size limits clearly in `FormField` `hint` text before the user opens the picker.
+- Preserve keyboard access for removing uploaded files via each row's `Remove` button (`aria-label` includes the filename).

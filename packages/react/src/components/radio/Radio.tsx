@@ -8,7 +8,7 @@ export interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
   name: string;
 }
 
-/** A labeled native radio option. Give related options the same name. */
+/** Labeled native radio option with crisp hardware dial geometry and 44px hit target. */
 export function Radio({
   label,
   description,
@@ -17,12 +17,17 @@ export function Radio({
   ...props
 }: RadioProps) {
   const descriptionId = useId();
+  const isInvalid = Boolean(invalid || props["aria-invalid"] === true || props["aria-invalid"] === "true");
   const describedBy = [props["aria-describedby"], description ? descriptionId : undefined]
     .filter(Boolean)
     .join(" ") || undefined;
 
   return (
-    <label className={`hobiui-choice ${className}`.trim()} data-disabled={props.disabled || undefined} data-invalid={invalid || undefined}>
+    <label
+      className={`hobiui-choice ${className}`.trim()}
+      data-disabled={props.disabled || undefined}
+      data-invalid={isInvalid || undefined}
+    >
       <input
         {...props}
         className="hobiui-choice__input"
@@ -32,7 +37,11 @@ export function Radio({
       />
       <span className="hobiui-choice__content">
         <span className="hobiui-choice__label">{label}</span>
-        {description && <span className="hobiui-choice__description" id={descriptionId}>{description}</span>}
+        {description && (
+          <span className="hobiui-choice__description" id={descriptionId}>
+            {description}
+          </span>
+        )}
       </span>
     </label>
   );

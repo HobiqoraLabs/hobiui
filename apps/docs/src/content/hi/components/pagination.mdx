@@ -1,22 +1,18 @@
-import CodeBlock from "../../../components/code-block/CodeBlock";
 import { PaginationPlayground } from "../../../components/component-playground/PortalPlaygrounds";
-
-export const paginationExample = `import { Pagination } from "@hobiui/react";
-
-<Pagination
-  currentPage={page}
-  totalPages={12}
-  onPageChange={(nextPage) => setPage(nextPage)}
-/>`;
 
 # Pagination (पृष्ठ संख्या)
 
-`Pagination` बड़े तालिका या सूची डेटा के लिए "पिछला"/"अगला" नियंत्रण और सक्रिय पृष्ठ पर `aria-current="page"` प्रदान करता है।
+`Pagination` अंग्रेज़ी व हिन्दी के स्थानीयकृत "पिछला / अगला" बटन और सक्रिय पृष्ठ के लिए `aria-current="page"` प्रदान करता है।
 
 <h2 id="playground">प्लेग्राउंड</h2>
 
 <PaginationPlayground />
 
-<h2 id="usage">उपयोग</h2>
+<h2 id="props">प्रॉप्स</h2>
 
-<CodeBlock code={paginationExample} label="Pagination उदाहरण कॉपी करें" />
+`currentPage`, `totalPages`, और `onPageChange` आवश्यक हैं (`totalPages <= 1` होने पर कुछ रेंडर नहीं होता)। वैकल्पिक प्रॉप्स में `siblingCount` (डिफ़ॉल्ट `1`), `previousLabel`, `nextLabel`, और `aria-label` शामिल हैं।
+
+<h2 id="guidance">दिशानिर्देश</h2>
+
+- पहले/अंतिम पृष्ठ पर “पिछला / अगला” बटन को छिपाने के बजाय अक्षम (`disabled`) रखें ताकि लेआउट स्थिर रहे।
+- छोटे स्क्रीन पर कम रैपिंग के लिए `siblingCount={1}` उपयुक्त रहता है।

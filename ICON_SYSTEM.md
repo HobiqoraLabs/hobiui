@@ -1,16 +1,16 @@
-# InstiUI Icon System — Agent Guidelines
+# Hobi UI Icon System — Agent Guidelines
 
-> **Purpose:** Keep every icon in InstiUI visually consistent, accessible, theme-aware, and maintainable.
+> **Purpose:** Keep every icon in Hobi UI (`@hobiui/icons`) visually consistent, accessible, theme-aware, and maintainable.
 >
-> **Product context:** InstiUI is an India-first institutional React design system for government, public-service, corporate, and enterprise interfaces. Its visual language is minimal and editorial: navy linework, restrained saffron/green accents, generous whitespace, and occasional dither/pixel details.
+> **Product context:** Hobi UI is Hobiqora's India-first institutional React design system for public-service, corporate, and enterprise interfaces. Its visual language is industrial utilitarian and Swiss editorial: crisp Obsidian Ink linework, restrained International Vermilion / Emerald status signals, Warm Bone / Deep Graphite surfaces, and pixel-grid brand details.
 
 ## 1. Non-negotiable principles
 
 1. **One shared icon source.** All reusable icons live in `packages/icons`. The docs app consumes that package; do not create a second icon library inside `apps/docs`.
 2. **Consistency before decoration.** Icons must look like members of one family at the same size. Do not add Indian motifs, tricolour accents, shadows, or textures to ordinary icons just for decoration.
 3. **Recognizable at a glance.** Prefer a familiar, simple silhouette over a clever but unclear metaphor.
-4. **Navy first.** Use the current semantic icon color by default. Saffron and green are accents, not mandatory colors for every icon.
-5. **Accessible by default.** Decorative icons must not create noisy screen-reader output; meaningful icons need an accessible name or visible text.
+4. **Ink first (`currentColor`).** Use the current semantic ink color (`currentColor`) by default. Vermilion and Emerald are restrained status/signal accents, not mandatory colors for every icon.
+5. **Accessible by default.** Decorative icons must not create noisy screen-reader output (`aria-hidden="true"`); meaningful icons need an accessible name (`title` or `aria-label`) or visible adjacent text.
 6. **Theme-aware.** Icons should work in light and dark themes without hard-coded colors that become invisible or clash.
 7. **Respectful Indian identity.** Indian cultural and architectural motifs must be simplified respectfully and remain recognizable. Do not create unofficial government seals, copy protected official insignia, or imply government endorsement.
 
@@ -35,38 +35,42 @@ Examples: `ashoka-chakra`, `lotus`, `india-gate`, `rashtrapati-bhavan`, `institu
 
 Keep this category intentional and smaller than the core UI set. Add a motif only when it serves a clear product or content purpose.
 
-## 3. Geometry and drawing rules
+## 3. Geometry, optical sizing, and drawing rules
 
-- Default canvas: **24 × 24 units**, with `viewBox="0 0 24 24"`.
-- Keep a consistent optical footprint. Most shapes should sit within a roughly 20 × 20 unit area, leaving enough breathing room; adjust per icon when the shape requires it.
-- Default outline stroke: **1.8–2 units**. Pick the exact library standard once and apply it consistently.
-- Use rounded caps and joins for the default friendly institutional style, unless a specific geometric motif requires otherwise.
-- Align strokes to avoid blur at common rendered sizes. Check the icon at 16, 20, 24, and 32 CSS pixels.
+- Default canvas: **24 × 24 units**, locked to `viewBox="0 0 24 24"`.
+- Optical live area: keep primary strokes inside a **20 × 20 unit** footprint (`2px` padding per side) so silhouettes stay optically balanced across sizes.
+- Uniform outline stroke: **`1.75` units** (`1.6–1.75` allowed only for high-density motifs). All standard icons inherit `strokeWidth={1.75}` from `createIcon`.
+- Stroke terminals and corners: use **`strokeLinecap="square"`**, **`strokeLinejoin="miter"`**, and `strokeMiterlimit={2.5}` for crisp hardware-inspired geometry.
+- Optical sizing tiers:
+  - **`16px`**: Inline button icons, input/badge glyphs, table header indicators (minimum supported size for complex institutional motifs—keep details sparse).
+  - **`20px`**: Default navigation, sidebar, form-control, and split-button icons.
+  - **`24px`**: Default standalone/component icon size (`size = 24`).
+  - **`32px+`**: Empty-state headers, feature callouts, and page-header illustrations.
+- Align strokes to avoid blur at common rendered sizes. Check every icon at `16`, `20`, `24`, and `32` CSS pixels.
 - Avoid unnecessary tiny details, overlapping strokes, inconsistent corner radii, and different visual weights between icons.
 - Prefer simple SVG paths and shapes. Avoid embedding raster images in icon components.
 - Avoid emoji as production icons.
 - Do not add filters, drop shadows, gradients, or animation to individual icons by default.
-- If a motif requires extra detail (for example, the spokes of an Ashoka Chakra), simplify it enough to remain legible at its intended minimum size. Do not force complex illustrations into a 16 px control.
+- Simplify dense institutional motifs (for example, `AshokaChakraIcon`, `IndiaGateIcon`, `LotusIcon`, `NamasteIcon`) so strokes never collide at `16px–20px`.
 
 ## 4. Color policy
 
-Use semantic tokens rather than raw hex values in component code.
+Use semantic `--hobiui-color-*` tokens rather than raw hex values in component code.
 
-Suggested semantic roles (map these to the repository's canonical token names):
-- `icon.default`: primary navy/text color.
-- `icon.muted`: secondary or subdued icon color.
-- `icon.interactive`: interactive link/control color.
-- `icon.onSolid`: icon color on a solid button or colored surface.
-- `status.success`, `status.warning`, `status.error`, `status.info`: semantic feedback colors.
-- `brand.saffron` and `brand.green`: restrained brand accents.
+Semantic roles:
+- `--hobiui-color-text-primary` / `currentColor`: default Obsidian Ink (light) or Warm Graphite Chalk (dark) icon ink.
+- `--hobiui-color-text-muted`: secondary or subdued icon color.
+- `--hobiui-color-on-brand`: icon color on solid Obsidian Ink buttons.
+- `--hobiui-color-on-accent`: icon color on International Vermilion signal actions.
+- `--hobiui-color-success`, `--hobiui-color-warning`, `--hobiui-color-error`, `--hobiui-color-info`: semantic feedback colors.
 
 Rules:
-- Standard icons should normally use `currentColor` so their color follows the surrounding text/control.
-- Do not hard-code navy, saffron, or green inside a generic icon SVG.
+- Standard icons must use `currentColor` so their color inherits from the surrounding text or control.
+- Do not hard-code brand or raw hex colors inside a generic icon SVG.
 - For multicolor Indian/institutional illustrations, use explicit theme-aware CSS variables or component props, with a monochrome fallback.
-- Do not assume white on saffron or white on green meets contrast requirements. Validate each actual foreground/background pair.
-- In dark mode, use semantic theme mappings; do not blindly invert the icon or reuse a color that loses contrast.
-- Dither/pixel patterns are optional decorative assets, not part of every icon. Keep them subtle and away from control hit areas.
+- Validate actual foreground/background contrast (`>= 3:1` for UI icons, `>= 4.5:1` for text-paired icons).
+- In dark mode (Deep Graphite `#0E0E0D`), use semantic theme mappings rather than inverting icons blindly.
+- Dither/pixel patterns (`DotGridMark`, `PixelDivider`) are brand primitives, not part of every icon. Keep them away from control hit areas.
 
 ## 5. Outline and filled variants
 
@@ -87,6 +91,10 @@ import type { SVGProps } from "react";
 export interface IconProps extends SVGProps<SVGSVGElement> {
   size?: number | string;
   title?: string;
+  /** Renders the filled/selected icon state when true. */
+  active?: boolean;
+  /** Visual variant; `"filled"` matches `active={true}`. */
+  variant?: "outline" | "filled";
 }
 
 export function SearchIcon({
@@ -95,6 +103,9 @@ export function SearchIcon({
   className,
   ...props
 }: IconProps) {
+  const accessibleName = title ?? props["aria-label"];
+  const isInformative = Boolean(accessibleName || props["aria-labelledby"]);
+
   return (
     <svg
       viewBox="0 0 24 24"
@@ -102,12 +113,13 @@ export function SearchIcon({
       height={size}
       fill="none"
       stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      role={title ? "img" : undefined}
-      aria-label={title}
-      aria-hidden={title ? undefined : true}
+      strokeWidth={1.75}
+      strokeLinecap="square"
+      strokeLinejoin="miter"
+      strokeMiterlimit={2.5}
+      role={props.role ?? (isInformative ? "img" : undefined)}
+      aria-label={accessibleName}
+      aria-hidden={props["aria-hidden"] ?? (isInformative ? undefined : true)}
       focusable="false"
       className={className}
       {...props}
@@ -236,7 +248,7 @@ Use the actual token utility/API available in the repository; do not introduce a
 - Do not add a second icon source folder in the docs app.
 - Do not mix icon libraries or stroke weights in the same UI without a documented reason.
 - Do not hard-code brand colors into generic SVG paths.
-- Do not apply saffron, green, pixelation, or Indian motifs to every standard icon.
+- Do not apply Vermilion, Emerald, pixelation, or Indian motifs to every standard icon.
 - Do not use emoji or tiny ASCII art as substitutes for production UI icons.
 - Do not use complex architectural illustrations as 16 px action icons.
 - Do not use unofficial seals or imply endorsement by an Indian government body.

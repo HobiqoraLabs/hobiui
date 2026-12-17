@@ -1,61 +1,65 @@
 import { ButtonPlayground } from "../../components/component-playground/ComponentPlayground";
 import CodeBlock from "../../components/code-block/CodeBlock";
 
-export const toggleExample = `import { Button } from "@hobiui/react";
+export const toggleExample = `import { Button, IconButton, ButtonGroup, SplitButton } from "@hobiui/react";
 
-function FavoriteButton({ isFavorite, onToggle }) {
+function ActionBar({ isFavorite, onToggle }) {
   return (
-    <Button
-      variant="ghost"
-      active={isFavorite}
-      aria-pressed={isFavorite}
-      onClick={onToggle}
-    >
-      Save to favorites
-    </Button>
+    <ButtonGroup>
+      <Button
+        variant="tactile"
+        pressed={isFavorite}
+        led={isFavorite ? "emerald" : false}
+        onClick={onToggle}
+      >
+        Save to favorites
+      </Button>
+      <SplitButton
+        variant="signal"
+        label="Submit application"
+        onClick={() => {}}
+        menuLabel="More export actions"
+        items={[
+          { id: "csv", label: "Export CSV", onSelect: () => {} },
+          { id: "pdf", label: "Download PDF", onSelect: () => {} },
+        ]}
+      />
+    </ButtonGroup>
   );
 }`;
 
 # Button
 
-Use Button for actions that change state, submit data, or open an interface. It is a native `<button>` with shared design tokens and standard button attributes.
+Use `Button` for actions that change state, submit data, or confirm sensitive operations. In v1, `Button` adopts tactile keycap bevels, async `status` morphing, `1.2s` `holdToConfirm`, optional LED status dots, keyboard `shortcut` badges, and compound `IconButton`, `ButtonGroup`, and `SplitButton` patterns.
 
 <h2 id="examples">Examples</h2>
 
-Use the controls to change the Button props. The preview and copyable example update together.
+Use the preview toolbar (Light/Dark, Precision/Architectural, Comfort/Compact, EN/हिन्दी) and prop controls together.
 
 <ButtonPlayground />
 
-<h2 id="variants-and-sizes">Variants and sizes</h2>
+<h2 id="variants-and-sizes">Variants, props, and compound patterns</h2>
 
 <div className="foundation-table-wrap">
   <table className="foundation-table">
     <caption className="visually-hidden">Button properties, available values, and defaults</caption>
     <thead><tr><th scope="col">Prop</th><th scope="col">Values</th><th scope="col">Default</th><th scope="col">Purpose</th></tr></thead>
     <tbody>
-      <tr><th scope="row"><code>variant</code></th><td><code>solid</code>, <code>outline</code>, <code>ghost</code></td><td><code>solid</code></td><td>Visual emphasis</td></tr>
+      <tr><th scope="row"><code>variant</code></th><td><code>solid</code>, <code>signal</code>, <code>tactile</code>, <code>hairline</code>, <code>ghost</code>, <code>destructive</code> (<code>outline</code> alias)</td><td><code>solid</code></td><td>Visual hierarchy and tactile hardware finish</td></tr>
       <tr><th scope="row"><code>size</code></th><td><code>sm</code>, <code>md</code>, <code>lg</code></td><td><code>md</code></td><td>Control height and horizontal padding</td></tr>
-      <tr><th scope="row"><code>active</code></th><td><code>true</code>, <code>false</code></td><td><code>false</code></td><td>Apply selected styling through <code>data-active</code></td></tr>
+      <tr><th scope="row"><code>status</code></th><td><code>idle</code>, <code>loading</code>, <code>success</code></td><td>—</td><td>Zero-layout-shift grid cell state morphing</td></tr>
+      <tr><th scope="row"><code>holdToConfirm</code></th><td><code>boolean</code></td><td><code>false</code></td><td>Requires 1.2s pointer or keyboard hold before triggering <code>onConfirm</code></td></tr>
+      <tr><th scope="row"><code>led</code></th><td><code>boolean</code>, <code>"emerald"</code>, <code>"vermilion"</code></td><td><code>false</code></td><td>6px hardware status LED indicator</td></tr>
+      <tr><th scope="row"><code>shortcut</code></th><td><code>string</code></td><td>—</td><td>Monospace <code>&lt;kbd&gt;</code> keycap shortcut hint</td></tr>
+      <tr><th scope="row"><code>active</code> / <code>pressed</code></th><td><code>boolean</code></td><td><code>false</code></td><td>Selected or latched depressed keycap styling</td></tr>
     </tbody>
   </table>
 </div>
 
 All native button attributes are forwarded, including `disabled`, `name`, `value`, and `type`.
 
-<h2 id="selected-state">Selected and toggle states</h2>
+<h2 id="selected-state">Compound patterns and toggle states</h2>
 
-`active` changes the visual treatment; it does not add toggle semantics by itself. For a toggle, expose the state with `aria-pressed` and update it when the user activates the button.
+Use `pressed` with `aria-pressed` for hardware toggle buttons, `IconButton` for icon-only controls with tooltip support, `ButtonGroup` for joined control strips, and `SplitButton` when a primary action pairs with an anchored menu of secondary actions.
 
 <CodeBlock code={toggleExample} />
-
-<h2 id="forms">Buttons in forms</h2>
-
-The component defaults to `type="button"` to avoid accidental form submission. Set `type="submit"` for the form's submit action. Use `disabled` when the action cannot currently be completed, and explain the reason in nearby text when it is not obvious.
-
-<h2 id="accessibility">Accessibility</h2>
-
-- Use a concise label that describes the action.
-- Give icon-only buttons an accessible name with visible text or `aria-label`.
-- Keep a visible keyboard focus indicator and do not use a button for navigation; use a link for navigation.
-
-Install the published package with `npm install @hobiui/react @hobiui/tokens`. Import the component from the package root and load both package stylesheets as described in [Installation](?page=installation).

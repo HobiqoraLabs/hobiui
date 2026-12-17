@@ -1,3 +1,13 @@
 import { createIcon } from "../create-icon";
 
-export const SunIcon = createIcon("SunIcon", <><circle cx="12" cy="12" r="4" /><path d="M12 1.8v2.3M12 19.9v2.3M4.78 4.78l1.63 1.63m11.18 11.18 1.63 1.63M1.8 12h2.3m15.8 0h2.3M4.78 19.22l1.63-1.63M17.59 6.41l1.63-1.63" /></>);
+export const SunIcon = createIcon(
+  "SunIcon",
+  <>
+    <circle cx="12" cy="12" r="4" />
+    <path fill="none" d="M12 3v2M12 19v2M5 5l2 2M17 17l2 2M3 12h2M19 12h2M5 19l2-2M17 7l2-2" />
+  </>,
+  <>
+    <circle cx="12" cy="12" r="4.25" fill="currentColor" />
+    <path fill="none" strokeWidth={1.9} d="M12 3v2M12 19v2M5 5l2 2M17 17l2 2M3 12h2M19 12h2M5 19l2-2M17 7l2-2" />
+  </>,
+);

@@ -1,0 +1,21 @@
+import { DataTablePlayground } from "../../../components/component-playground/ComponentPlayground";
+
+# डेटा टेबल (DataTable)
+
+`DataTable` संरचित जानकारी को `1px` हेयरलाइन ग्रिड में प्रस्तुत करता है। इसमें स्टिकी हेडर, लाइव फ़िल्टर टूलबार (`searchable`), `tabular-nums` अंकीय स्तंभ (`numeric`), कीबोर्ड पंक्ति फ़ोकस (`onRowClick`) और स्थानीयकृत सॉर्टिंग (`sortValue`) शामिल हैं।
+
+<h2 id="playground">प्लेग्राउंड</h2>
+
+कॉलम हेडर पर क्लिक करके सॉर्ट करें और खोज टूलबार (`searchable`) को चालू/बंद करके परीक्षण करें।
+
+<DataTablePlayground />
+
+<h2 id="features">स्तंभ, खोज और अंकीय संरेखण</h2>
+
+हर कॉलम के लिए `id`, `header` और `cell` रेंडरर दें। रुपये (`₹`) या संख्या वाले स्तंभों पर `numeric: true` सेट करने से दायाँ संरेखण और एकसमान चौड़ाई (`tabular-nums`) अपने आप लागू हो जाती है। `searchable` जोड़ने पर शीर्ष पर त्वरित खोज इनपुट दिखाई देता है।
+
+<h2 id="accessibility">सुलभता और कीबोर्ड व्यवहार</h2>
+
+- तालिका के उद्देश्य को समझाने के लिए संक्षिप्त `caption` अवश्य दें।
+- प्रत्येक पंक्ति की मुख्य पहचान के लिए पहले स्तंभ पर `rowHeader: true` सेट करें (`<th scope="row">`)।
+- `onRowClick` देने पर पंक्तियाँ कीबोर्ड फ़ोकस योग्य (`Enter` / `Space`) बन जाती हैं।

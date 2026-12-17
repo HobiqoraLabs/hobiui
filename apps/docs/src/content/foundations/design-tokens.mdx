@@ -76,27 +76,27 @@ export const customThemeCode = `@import "@hobiui/tokens/index.css";
         <thead><tr><th scope="col">Token</th><th scope="col">Light value</th><th scope="col">Dark value</th><th scope="col">Preview</th></tr></thead>
         <tbody>
           <tr>
-            <th scope="row"><code>--hobiui-blue-900</code></th>
-            <td><code>#0b285b</code></td>
-            <td><code>#0b285b</code></td>
-            <td><span className="color-swatch" aria-hidden="true" style={{ backgroundColor: "var(--hobiui-blue-900)" }} /></td>
+            <th scope="row"><code>--hobiui-color-surface-canvas</code></th>
+            <td><code>#F6F5F1</code></td>
+            <td><code>#0E0E0D</code></td>
+            <td><span className="color-swatch" aria-hidden="true" style={{ backgroundColor: "var(--hobiui-color-surface-canvas)" }} /></td>
           </tr>
           <tr>
             <th scope="row"><code>--hobiui-color-text-primary</code></th>
-            <td><code>#0b285b</code></td>
-            <td><code>#e5edf8</code></td>
+            <td><code>#181816</code></td>
+            <td><code>#F4F3EE</code></td>
             <td><span className="color-swatch" aria-hidden="true" style={{ backgroundColor: "var(--hobiui-color-text-primary)" }} /></td>
           </tr>
           <tr>
             <th scope="row"><code>--hobiui-color-brand</code></th>
-            <td><code>#062fa8</code></td>
-            <td><code>#557ddd</code></td>
+            <td><code>#181816</code></td>
+            <td><code>#F4F3EE</code></td>
             <td><span className="color-swatch" aria-hidden="true" style={{ backgroundColor: "var(--hobiui-color-brand)" }} /></td>
           </tr>
           <tr>
             <th scope="row"><code>--hobiui-color-accent</code></th>
-            <td><code>#ff7416</code></td>
-            <td><code>#ffad70</code></td>
+            <td><code>#E5481F</code></td>
+            <td><code>#E5481F</code></td>
             <td><span className="color-swatch" aria-hidden="true" style={{ backgroundColor: "var(--hobiui-color-accent)" }} /></td>
           </tr>
         </tbody>
@@ -132,9 +132,9 @@ export const customThemeCode = `@import "@hobiui/tokens/index.css";
     <h2 id="radius-heading">Radius</h2>
     <p>Choose a radius by the role and scale of the surface.</p>
     <div className="radius-list">
-      <div className="radius-item"><span className="radius-sample radius-sample--sm" /><code>--hobiui-radius-sm</code><span>6px</span></div>
-      <div className="radius-item"><span className="radius-sample radius-sample--control" /><code>--hobiui-radius-control</code><span>8px</span></div>
-      <div className="radius-item"><span className="radius-sample radius-sample--lg" /><code>--hobiui-radius-lg</code><span>12px</span></div>
+      <div className="radius-item"><span className="radius-sample radius-sample--sm" /><code>--hobiui-radius-sm</code><span>4px</span></div>
+      <div className="radius-item"><span className="radius-sample radius-sample--control" /><code>--hobiui-radius-control</code><span>6px (2px architectural)</span></div>
+      <div className="radius-item"><span className="radius-sample radius-sample--lg" /><code>--hobiui-radius-lg</code><span>8px (4px architectural)</span></div>
       <div className="radius-item"><span className="radius-sample radius-sample--pill" /><code>--hobiui-radius-pill</code><span>999px</span></div>
     </div>
   </section>
@@ -144,7 +144,7 @@ export const customThemeCode = `@import "@hobiui/tokens/index.css";
     <p>Use a soft elevation shadow for panels and a short transition for controls.</p>
     <div className="effect-list">
       <div className="effect-sample"><span className="shadow-sample" /><code>--hobiui-shadow-panel</code></div>
-      <div className="effect-sample"><span className="motion-sample" /><code>--hobiui-motion-fast · 140ms</code></div>
+      <div className="effect-sample"><span className="motion-sample" /><code>--hobiui-motion-fast · 110ms</code></div>
     </div>
   </section>
 
@@ -157,8 +157,8 @@ export const customThemeCode = `@import "@hobiui/tokens/index.css";
         <code>--hobiui-color-brand: #6741d9</code>
         <div className="theme-preview__buttons">
           <Button>Primary action</Button>
-          <Button variant="outline">Secondary</Button>
-          <Button variant="ghost">Tertiary</Button>
+          <Button variant="signal">Signal</Button>
+          <Button variant="hairline">Hairline</Button>
         </div>
       </div>
       <div className="theme-preview theme-preview--custom-dark" data-theme="dark">
@@ -166,8 +166,8 @@ export const customThemeCode = `@import "@hobiui/tokens/index.css";
         <code>--hobiui-color-brand: #b8a3ff</code>
         <div className="theme-preview__buttons">
           <Button>Primary action</Button>
-          <Button variant="outline">Secondary</Button>
-          <Button variant="ghost">Tertiary</Button>
+          <Button variant="signal">Signal</Button>
+          <Button variant="hairline">Hairline</Button>
         </div>
       </div>
     </div>

@@ -34,6 +34,16 @@ export function MoreInfo() {
 }
 ```
 
+Pass `active` or `variant="filled"` to switch any icon to its filled/selected state:
+
+```tsx
+import { HomeIcon } from "@hobiui/icons";
+
+export function ActiveHome() {
+  return <HomeIcon size={20} active />;
+}
+```
+
 All public icons and the `IconProps` type are exported from the package root. TypeScript declarations are included; TypeScript applications should have `@types/react` installed.
 
 ## Links

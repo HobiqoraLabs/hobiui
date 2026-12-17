@@ -1,7 +1,13 @@
 export { default as InteractivePixels } from "./components/interactive-pixels/InteractivePixels";
 export type { InteractivePixelsProps } from "./components/interactive-pixels/InteractivePixels";
-export { HobiProvider } from "./components/provider/HobiProvider";
-export type { HobiProviderProps } from "./components/provider/HobiProvider";
+export { HobiProvider, useHobiLocale } from "./components/provider/HobiProvider";
+export type {
+  HobiDensityMode,
+  HobiLocaleContextValue,
+  HobiProviderProps,
+  HobiRadiusMode,
+  HobiThemeMode,
+} from "./components/provider/HobiProvider";
 export {
   DEFAULT_MESSAGES_EN,
   DEFAULT_MESSAGES_HI,
@@ -17,9 +23,26 @@ export type {
   HobiMessagesPatch,
 } from "./components/provider/messages";
 export { Button } from "./components/button/Button";
-export type { ButtonProps, ButtonSize, ButtonVariant } from "./components/button/Button";
+export type {
+  ButtonLedColor,
+  ButtonProps,
+  ButtonSize,
+  ButtonStatus,
+  ButtonVariant,
+} from "./components/button/Button";
+export {
+  ButtonGroup,
+  IconButton,
+  SplitButton,
+} from "./components/button/ButtonPatterns";
+export type {
+  ButtonGroupProps,
+  IconButtonProps,
+  SplitButtonItem,
+  SplitButtonProps,
+} from "./components/button/ButtonPatterns";
 export { Input } from "./components/input/Input";
-export type { InputProps, InputSize } from "./components/input/Input";
+export type { IndianInputFormat, InputProps, InputSize } from "./components/input/Input";
 export { Select } from "./components/select/Select";
 export type { SelectProps, SelectSize } from "./components/select/Select";
 export { Checkbox } from "./components/checkbox/Checkbox";
@@ -29,7 +52,7 @@ export type { RadioProps } from "./components/radio/Radio";
 export { Switch } from "./components/switch/Switch";
 export type { SwitchProps } from "./components/switch/Switch";
 export { Dialog } from "./components/dialog/Dialog";
-export type { DialogProps } from "./components/dialog/Dialog";
+export type { DialogProps, DialogSize, DialogTone } from "./components/dialog/Dialog";
 export { Tabs } from "./components/tabs/Tabs";
 export type { TabsProps, TabItem } from "./components/tabs/Tabs";
 export { Tooltip } from "./components/tooltip/Tooltip";
@@ -55,19 +78,19 @@ export type { AlertProps, AlertVariant } from "./components/alert/Alert";
 export { Breadcrumb } from "./components/breadcrumb/Breadcrumb";
 export type { BreadcrumbProps, BreadcrumbItem } from "./components/breadcrumb/Breadcrumb";
 export { Card } from "./components/card/Card";
-export type { CardProps, CardVariant } from "./components/card/Card";
+export type { CardMediaAspect, CardOrientation, CardProps, CardVariant } from "./components/card/Card";
 export { Badge } from "./components/badge/Badge";
-export type { BadgeProps, BadgeVariant } from "./components/badge/Badge";
+export type { BadgeProps, BadgeShape, BadgeVariant } from "./components/badge/Badge";
 export { Pagination } from "./components/pagination/Pagination";
 export type { PaginationProps } from "./components/pagination/Pagination";
 export { Steps } from "./components/steps/Steps";
 export type { StepsProps, StepItem, StepStatus } from "./components/steps/Steps";
 export { Textarea } from "./components/textarea/Textarea";
-export type { TextareaProps } from "./components/textarea/Textarea";
+export type { TextareaProps, TextareaSize } from "./components/textarea/Textarea";
 export { FormField } from "./components/form-field/FormField";
 export type { FormFieldProps, FormFieldControlProps } from "./components/form-field/FormField";
 export { FileUpload } from "./components/file-upload/FileUpload";
-export type { FileUploadProps } from "./components/file-upload/FileUpload";
+export type { FileUploadProps, FileUploadRejection } from "./components/file-upload/FileUpload";
 export { Accordion } from "./components/accordion/Accordion";
 export type { AccordionProps, AccordionItem } from "./components/accordion/Accordion";
 export { SummaryList } from "./components/summary-list/SummaryList";
@@ -78,7 +101,7 @@ export { Link } from "./components/link/Link";
 export type { LinkProps } from "./components/link/Link";
 export { ToastRegion } from "./components/toast/Toast";
 export type { ToastRegionProps, ToastItem, ToastVariant } from "./components/toast/Toast";
-export { Spinner, Skeleton } from "./components/loading/Loading";
-export type { SpinnerProps, SpinnerSize, SkeletonProps } from "./components/loading/Loading";
+export { ProgressBar, Spinner, Skeleton } from "./components/loading/Loading";
+export type { ProgressBarProps, SpinnerProps, SpinnerSize, SkeletonProps } from "./components/loading/Loading";
 export * from "./hooks";
 export * from "./utils";

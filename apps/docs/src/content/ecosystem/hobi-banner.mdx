@@ -1,24 +1,20 @@
-import CodeBlock from "../../components/code-block/CodeBlock";
 import { HobiBannerPlayground } from "../../components/component-playground/PortalPlaygrounds";
-
-export const bannerExample = `import { HobiBanner } from "@hobiui/react";
-
-<HobiBanner
-  locales={[
-    { code: "en-IN", label: "English" },
-    { code: "hi-IN", label: "हिन्दी" },
-  ]}
-  onLocaleChange={(next) => setLocale(next)}
-/>`;
 
 # HobiBanner
 
-`HobiBanner` is the top identity strip across every Hobiqora website—analogous to national public design system banners—featuring the 8×8 `DotGridMark`, a saffron border, localized attribution, and an optional language switcher.
+`HobiBanner` is the top identity strip across every Hobiqora portal, pairing the 8×8 `DotGridMark` and International Vermilion edge rule with localized attribution and an optional language switcher.
 
-<h2 id="preview">Interactive preview</h2>
+<h2 id="playground">Playground</h2>
+
+Switch active languages directly inside the banner or toggle language-switcher visibility.
 
 <HobiBannerPlayground />
 
-<h2 id="usage">Usage</h2>
+<h2 id="props">Props</h2>
 
-<CodeBlock code={bannerExample} />
+`HobiBanner` supports `statement`, `locales` (`Array<{ code, label }>`), `activeLocale`, `onLocaleChange`, and `actions`. Without `activeLocale`, the active pill tracks the enclosing `HobiProvider` locale automatically.
+
+<h2 id="guidance">Guidance</h2>
+
+- Place `HobiBanner` directly above `SiteHeader` at the top of every portal layout.
+- Pass `onLocaleChange` when letting visitors switch languages globally or override `activeLocale` when managing switcher state explicitly.

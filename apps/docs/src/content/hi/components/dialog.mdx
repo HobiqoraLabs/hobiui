@@ -1,0 +1,25 @@
+import { DialogPlayground } from "../../../components/component-playground/ComponentPlayground";
+
+# डायलॉग (Dialog)
+
+`Dialog` नेटिव HTML `<dialog>` (`showModal()`) पर आधारित टॉप-लेयर मॉडल विंडो है। यह `sm`/`md`/`lg` आकार, `default`/`danger` टोन, स्क्रॉल होने योग्य बॉडी के साथ स्थिर हेडर व फ़ुटर, `ESC` कीकैप बंद नियंत्रण और पॉइंटर बैकड्रॉप गार्ड समर्थन प्रदान करता है।
+
+<h2 id="playground">प्लेग्राउंड</h2>
+
+साइन-अप फ़ॉर्म, चेतावनी पुष्टि और लंबी नीति समीक्षा परिदृश्यों के बीच स्विच करें तथा `size`, `tone`, `closeOnBackdrop` और `closeOnEscape` का परीक्षण करें।
+
+<DialogPlayground />
+
+<h2 id="props">प्रॉप्स</h2>
+
+`Dialog` में `open`, `onOpenChange`, `title`, `description`, `footer`, `size` (`"sm" | "md" | "lg"`), `tone` (`"default" | "danger"`), `closeLabel`, `closeOnEscape` और `closeOnBackdrop` प्रॉप्स मिलते हैं।
+
+<h2 id="dismissal">बंद करने के नियम</h2>
+
+डिफ़ॉल्ट रूप से `Escape` कुंजी डायलॉग बंद कर देती है (`closeOnEscape={false}` से इसे रोका जा सकता है)। बाहर क्लिक करके बंद करने के लिए `closeOnBackdrop` सक्षम करें (पॉइंटर-डाउन व पॉइंटर-अप जांच टेक्स्ट ड्रैग के कारण आकस्मिक बंद होने से बचाती है)। डायलॉग बंद होने पर कीबोर्ड फ़ोकस अपने आप खोलने वाले ट्रिगर पर लौट आता है।
+
+<h2 id="guidance">उपयोग नियम</h2>
+
+- गंभीर या स्थायी कार्रवाई की पुष्टि के लिए `size="sm"`, `tone="danger"` और सुरक्षित रद्द बटन पर `autoFocus` उपयोग करें।
+- लंबे साइन-अप या पंजीकरण फ़ॉर्म में `<form id="...">` को `footer` के `<Button form="..." type="submit">` से जोड़ें ताकि बटन हमेशा नीचे स्थिर रहें।
+- अनसेव किए गए फ़ॉर्म डेटा के नुकसान से बचने के लिए फ़ॉर्म डायलॉग में `closeOnBackdrop` बंद रखें।

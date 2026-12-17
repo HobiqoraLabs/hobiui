@@ -40,6 +40,13 @@ body {
   font-size: var(--hobiui-font-size-xs);
 }
 
+.starter-banner-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hobiui-space-2);
+}
+
 .starter-theme-btn {
   display: inline-flex;
   align-items: center;

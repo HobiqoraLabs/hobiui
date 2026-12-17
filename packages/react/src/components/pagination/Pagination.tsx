@@ -12,7 +12,11 @@ export interface PaginationProps {
   className?: string;
 }
 
-function getPaginationRange(currentPage: number, totalPages: number, siblingCount: number): Array<number | "ellipsis"> {
+function getPaginationRange(
+  currentPage: number,
+  totalPages: number,
+  siblingCount: number,
+): Array<number | "ellipsis"> {
   const totalNumbers = siblingCount * 2 + 5;
   if (totalPages <= totalNumbers) {
     return Array.from({ length: totalPages }, (_, index) => index + 1);
@@ -31,7 +35,10 @@ function getPaginationRange(currentPage: number, totalPages: number, siblingCoun
 
   if (showLeftEllipsis && !showRightEllipsis) {
     const rightCount = 3 + siblingCount * 2;
-    const rightRange = Array.from({ length: rightCount }, (_, index) => totalPages - rightCount + index + 1);
+    const rightRange = Array.from(
+      { length: rightCount },
+      (_, index) => totalPages - rightCount + index + 1,
+    );
     return [1, "ellipsis", ...rightRange];
   }
 
@@ -42,7 +49,7 @@ function getPaginationRange(currentPage: number, totalPages: number, siblingCoun
   return [1, "ellipsis", ...middleRange, "ellipsis", totalPages];
 }
 
-/** Accessible page navigation with smart ellipsis and localized controls. */
+/** Accessible tactile page navigation with tabular-nums counters and smart ellipsis. */
 export function Pagination({
   currentPage,
   totalPages,
@@ -60,7 +67,10 @@ export function Pagination({
   const items = getPaginationRange(clampedPage, totalPages, siblingCount);
 
   return (
-    <nav className={`hobiui-pagination ${className}`.trim()} aria-label={ariaLabel ?? messages.pagination.ariaLabel}>
+    <nav
+      className={`hobiui-pagination ${className}`.trim()}
+      aria-label={ariaLabel ?? messages.pagination.ariaLabel}
+    >
       <ul className="hobiui-pagination__list">
         <li>
           <button
@@ -76,11 +86,13 @@ export function Pagination({
         {items.map((item, index) => (
           <li key={item === "ellipsis" ? `ellipsis-${index}` : item}>
             {item === "ellipsis" ? (
-              <span className="hobiui-pagination__ellipsis" aria-hidden="true">…</span>
+              <span className="hobiui-pagination__ellipsis" aria-hidden="true">
+                …
+              </span>
             ) : (
               <button
                 type="button"
-                className="hobiui-pagination__button"
+                className="hobiui-pagination__button hobiui-pagination__button--page"
                 aria-label={`${messages.pagination.pageLabel} ${item}`}
                 aria-current={item === clampedPage ? "page" : undefined}
                 onClick={() => onPageChange(item)}

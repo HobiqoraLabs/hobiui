@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="text-scale" content="scale" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#F6F5F1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Hobi UI — Hobiqora India-First Design System</title>
     <meta
@@ -70,11 +70,11 @@
           document.documentElement.dataset.theme = preference;
           document.documentElement.dataset.themePreference = preference;
           colorScheme.content = preference;
-          document.querySelector('meta[name="theme-color"]').content = preference === "dark" ? "#111827" : "#ffffff";
+          document.querySelector('meta[name="theme-color"]').content = preference === "dark" ? "#0E0E0D" : "#F6F5F1";
         } else {
           document.documentElement.dataset.themePreference = "system";
           const systemIsDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-          document.querySelector('meta[name="theme-color"]').content = systemIsDark ? "#111827" : "#ffffff";
+          document.querySelector('meta[name="theme-color"]').content = systemIsDark ? "#0E0E0D" : "#F6F5F1";
         }
       } catch {
         document.documentElement.dataset.themePreference = "system";
@@ -84,5 +84,19 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/app/main.tsx"></script>
+    <script
+      async
+      data-name="BMC-Widget"
+      data-cfasync="false"
+      src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js"
+      data-id="amansinghnishad"
+      data-description="Support me on Buy me a coffee!"
+      data-message=""
+      data-color="#FF813F"
+      data-position="Right"
+      data-x_margin="18"
+      data-y_margin="18"
+      onerror="this.remove()"
+    ></script>
   </body>
 </html>

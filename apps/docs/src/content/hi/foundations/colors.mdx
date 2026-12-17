@@ -1,0 +1,53 @@
+import CodeBlock from "../../../components/code-block/CodeBlock";
+
+export const semanticColorExample = `@import "@hobiui/tokens/index.css";
+
+.card {
+  color: var(--hobiui-color-text-primary);
+  background: var(--hobiui-color-surface-canvas);
+  border: 1px solid var(--hobiui-color-border-hairline);
+}`;
+
+# रंग प्रणाली (Colors)
+
+Hobi UI v1 तीन-स्तरीय टोकन संरचना अपनाता है: **वॉर्म बोन** (Light) व **डीप ग्रेफाइट** (Dark) सतहों पर **ऑब्सिडियन इंक** (`--hobiui-color-brand`) और **इंटरनेशनल वर्मिलियन** (`--hobiui-color-accent`)। सभी कॉम्पोनेंट्स `light-dark()` पर आधारित सिमेंटिक टोकन से जुड़े हैं।
+
+<h2 id="color-layers">रंग परतें</h2>
+
+प्रिमिटिव स्केल वॉर्म बोन (`--hobiui-bone-*`), डीप ग्रेफाइट (`--hobiui-graphite-*`), वर्मिलियन (`--hobiui-vermilion-*`), एमराल्ड, क्रिमसन और एम्बर मान परिभाषित करते हैं। सिमेंटिक टोकन इन्हें कैनवास, इनपुट वेल, हेयरलाइन बॉर्डर, फ़ोकस रिंग और हार्डवेयर LED बिंदुओं से जोड़ते हैं।
+
+<div className="foundation-swatches" role="group" aria-label="मुख्य सिमेंटिक रंग उदाहरण">
+  <div className="foundation-swatch"><span className="foundation-swatch__color" style={{ backgroundColor: "var(--hobiui-color-surface-canvas)" }} /><code>--hobiui-color-surface-canvas</code></div>
+  <div className="foundation-swatch"><span className="foundation-swatch__color" style={{ backgroundColor: "var(--hobiui-color-text-primary)" }} /><code>--hobiui-color-text-primary</code></div>
+  <div className="foundation-swatch"><span className="foundation-swatch__color" style={{ backgroundColor: "var(--hobiui-color-brand)" }} /><code>--hobiui-color-brand</code></div>
+  <div className="foundation-swatch"><span className="foundation-swatch__color" style={{ backgroundColor: "var(--hobiui-color-accent)" }} /><code>--hobiui-color-accent</code></div>
+</div>
+
+<h2 id="semantic-roles">सिमेंटिक भूमिकाएं</h2>
+
+इंटरफ़ेस में भूमिका के अनुसार टोकन चुनें: गहरे इनपुट बॉक्स के लिए `--hobiui-color-surface-recessed`, मुख्य कार्यों के लिए `--hobiui-color-brand` और उच्च-प्राथमिकता संकेतों के लिए `--hobiui-color-accent`।
+
+<CodeBlock code={semanticColorExample} label="सिमेंटिक रंग उदाहरण कॉपी करें" />
+
+<h2 id="theme-colors">थीम रंग तालिका</h2>
+
+डिफ़ॉल्ट रूप से सिस्टम रंग योजना लागू होती है (`color-scheme: light dark`)। किसी तत्व पर `data-theme="light"` या `data-theme="dark"` लगाने से सभी `light-dark()` टोकन स्वतः बदल जाते हैं।
+
+<div className="foundation-table-wrap">
+  <table className="foundation-table">
+    <caption className="visually-hidden">लाइट और डार्क थीम में सिमेंटिक रंग मान</caption>
+    <thead><tr><th scope="col">टोकन</th><th scope="col">लाइट</th><th scope="col">डार्क</th><th scope="col">पूर्वावलोकन</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>--hobiui-color-surface-canvas</code></th><td><code>#F6F5F1</code></td><td><code>#0E0E0D</code></td><td><span className="foundation-swatch__color" aria-hidden="true" style={{ backgroundColor: "var(--hobiui-color-surface-canvas)" }} /></td></tr>
+      <tr><th scope="row"><code>--hobiui-color-text-primary</code></th><td><code>#181816</code></td><td><code>#F4F3EE</code></td><td><span className="foundation-swatch__color" aria-hidden="true" style={{ backgroundColor: "var(--hobiui-color-text-primary)" }} /></td></tr>
+      <tr><th scope="row"><code>--hobiui-color-brand</code></th><td><code>#181816</code></td><td><code>#F4F3EE</code></td><td><span className="foundation-swatch__color" aria-hidden="true" style={{ backgroundColor: "var(--hobiui-color-brand)" }} /></td></tr>
+      <tr><th scope="row"><code>--hobiui-color-accent</code></th><td><code>#E5481F</code></td><td><code>#E5481F</code></td><td><span className="foundation-swatch__color" aria-hidden="true" style={{ backgroundColor: "var(--hobiui-color-accent)" }} /></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="color-guidance">उपयोग दिशानिर्देश</h2>
+
+- कॉम्पोनेंट CSS को हमेशा `--hobiui-color-*` सिमेंटिक टोकन से जोड़ें; प्रिमिटिव हेक्स कोड सीधे न लिखें।
+- जहाँ भी `data-theme` बदलें, वहाँ `background` और `color` दोनों एक साथ सेट रखें।
+- स्थिति दिखाने के लिए LED रंगों के साथ स्पष्ट टेक्स्ट या आइकन अवश्य जोड़ें, तथा `forced-colors` मोड की जांच करें।

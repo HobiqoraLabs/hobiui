@@ -1,16 +1,4 @@
-import CodeBlock from "../../components/code-block/CodeBlock";
 import { AccordionPlayground } from "../../components/component-playground/PortalPlaygrounds";
-
-export const accordionExample = `import { Accordion } from "@hobiui/react";
-
-<Accordion
-  exclusive
-  aria-label="Frequently asked questions"
-  items={[
-    { title: "Who can apply?", content: "Any Indian resident above 18 years.", defaultOpen: true },
-    { title: "Is there a fee?", content: "Online submission is free of charge." },
-  ]}
-/>`;
 
 # Accordion
 
@@ -20,6 +8,11 @@ export const accordionExample = `import { Accordion } from "@hobiui/react";
 
 <AccordionPlayground />
 
-<h2 id="usage">Usage</h2>
+<h2 id="props">Props</h2>
 
-<CodeBlock code={accordionExample} />
+`items` accepts `{ id?, title, content, defaultOpen? }[]`. Set `exclusive` to link `<details>` items under a shared generated `name` so opening one item closes the others. Optional `aria-label` labels the wrapper element.
+
+<h2 id="guidance">Guidance</h2>
+
+- Avoid `exclusive` when users may need to compare two disclosure panels side by side.
+- Keep `title` values free of nested heading elements so screen readers announce `<summary>` disclosures accurately.

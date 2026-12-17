@@ -1,32 +1,85 @@
 .hobiui-toast-region {
   position: fixed;
   z-index: var(--hobiui-z-toast, 40);
-  inset-block-end: var(--hobiui-space-4);
+  inset-block-start: var(--hobiui-toast-top, var(--hobiui-space-4));
   inset-inline-end: var(--hobiui-space-4);
   display: grid;
-  gap: var(--hobiui-space-2);
-  width: min(380px, calc(100dvw - 2 * var(--hobiui-space-4)));
+  align-content: start;
+  gap: var(--hobiui-density-gap, var(--hobiui-space-2));
+  width: min(360px, calc(100dvw - 2 * var(--hobiui-space-4)));
   pointer-events: none;
+}
+
+@keyframes hobiui-toast-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hobiui-toast-exit-up {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
 }
 
 .hobiui-toast {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: start;
-  gap: var(--hobiui-space-2);
-  padding: var(--hobiui-space-3) var(--hobiui-space-4);
-  border: 1px solid var(--hobiui-color-border-control);
-  border-inline-start: 4px solid var(--hobiui-color-info);
+  gap: var(--hobiui-space-3);
+  padding: calc(var(--hobiui-density-pad-y, 6px) * 2) var(--hobiui-density-pad-x, var(--hobiui-space-4));
+  --_toast-led: var(--hobiui-color-info);
+  --_toast-border: var(--hobiui-color-info);
+  border: 1.5px solid var(--_toast-border);
   border-radius: var(--hobiui-radius-control);
   background: var(--hobiui-color-surface-elevated);
   color: var(--hobiui-color-text-primary);
-  box-shadow: var(--hobiui-shadow-surface);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--_toast-border) 20%, transparent),
+    0 8px 20px -4px var(--hobiui-shadow-bevel-edge);
   pointer-events: auto;
+  touch-action: pan-y;
+  animation: hobiui-toast-enter var(--hobiui-motion-panel) both;
+  transition: transform var(--hobiui-motion-fast), opacity var(--hobiui-motion-fast);
 }
 
-.hobiui-toast--success { border-inline-start-color: var(--hobiui-color-success); }
-.hobiui-toast--warning { border-inline-start-color: var(--hobiui-color-warning); }
-.hobiui-toast--error { border-inline-start-color: var(--hobiui-color-error); }
+.hobiui-toast[data-exiting="true"] {
+  pointer-events: none;
+  animation: hobiui-toast-exit-up var(--hobiui-motion-panel) forwards;
+}
+
+.hobiui-toast--success {
+  --_toast-led: var(--hobiui-color-led-success);
+  --_toast-border: var(--hobiui-color-success);
+}
+
+.hobiui-toast--warning {
+  --_toast-led: var(--hobiui-color-warning);
+  --_toast-border: var(--hobiui-color-warning);
+}
+
+.hobiui-toast--error {
+  --_toast-led: var(--hobiui-color-led-danger);
+  --_toast-border: var(--hobiui-color-error);
+}
+
+.hobiui-toast__led {
+  width: 6px;
+  height: 6px;
+  margin-block-start: 6px;
+  border-radius: var(--hobiui-radius-pill);
+  background: var(--_toast-led);
+}
 
 .hobiui-toast__content {
   display: grid;
@@ -37,14 +90,15 @@
 .hobiui-toast__title {
   margin: 0;
   color: var(--hobiui-color-text-strong);
-  font-size: var(--hobiui-font-size-sm);
-  font-weight: 700;
+  font-size: calc(var(--hobiui-font-size-sm) * var(--hobiui-indic-optical-scale, 1));
+  font-weight: 650;
   line-height: var(--hobiui-line-height-ui, 1.35);
 }
 
 .hobiui-toast__description {
   margin: 0;
-  font-size: var(--hobiui-font-size-sm);
+  color: var(--hobiui-color-text-secondary);
+  font-size: calc(var(--hobiui-font-size-sm) * var(--hobiui-indic-optical-scale, 1));
   line-height: var(--hobiui-line-height-body, 1.5);
 }
 
@@ -58,7 +112,24 @@
 @media (max-width: 30em) {
   .hobiui-toast-region {
     inset-inline: var(--hobiui-space-3);
-    inset-block-end: var(--hobiui-space-3);
+    inset-block-start: var(--hobiui-space-3);
     width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hobiui-toast,
+  .hobiui-toast[data-exiting="true"] {
+    animation: none;
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .hobiui-toast {
+    border-color: ButtonBorder;
+  }
+  .hobiui-toast__led {
+    background: Highlight;
   }
 }

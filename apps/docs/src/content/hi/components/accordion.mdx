@@ -1,16 +1,4 @@
-import CodeBlock from "../../../components/code-block/CodeBlock";
 import { AccordionPlayground } from "../../../components/component-playground/PortalPlaygrounds";
-
-export const accordionExample = `import { Accordion } from "@hobiui/react";
-
-<Accordion
-  exclusive
-  aria-label="सामान्य प्रश्न"
-  items={[
-    { title: "पात्रता क्या है?", content: "18 वर्ष से अधिक आयु के भारतीय निवासी आवेदन कर सकते हैं।", defaultOpen: true },
-    { title: "क्या कोई शुल्क है?", content: "ऑनलाइन आवेदन निःशुल्क है।" },
-  ]}
-/>`;
 
 # Accordion (अकॉर्डियन)
 
@@ -20,6 +8,11 @@ export const accordionExample = `import { Accordion } from "@hobiui/react";
 
 <AccordionPlayground />
 
-<h2 id="usage">उपयोग</h2>
+<h2 id="props">प्रॉप्स</h2>
 
-<CodeBlock code={accordionExample} label="Accordion उदाहरण कॉपी करें" />
+`items` में `{ id?, title, content, defaultOpen? }[]` स्वीकार किए जाते हैं। `exclusive` सेट करने पर सभी `<details>` एक साझा `name` से जुड़ जाते हैं ताकि एक बार में केवल एक पैनल खुले।
+
+<h2 id="guidance">दिशानिर्देश</h2>
+
+- जब उपयोगकर्ता को दो अनुभागों की तुलना एक साथ करनी हो तो `exclusive` न लगाएं।
+- `summary` शीर्षक के भीतर अलग से `<h1>`–`<h6>` टैग न रखें ताकि स्क्रीन रीडर नियंत्रण सही रूप से पढ़ सकें।

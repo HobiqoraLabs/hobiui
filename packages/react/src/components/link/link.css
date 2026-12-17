@@ -1,28 +1,40 @@
 .hobiui-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.25em;
-  color: var(--hobiui-color-brand);
+  gap: 0.28em;
+  color: var(--hobiui-color-text-primary);
   font-weight: 550;
+  line-height: var(--hobiui-line-height-ui, 1.35);
   text-decoration: underline;
-  text-decoration-thickness: 1px;
+  text-decoration-color: var(--hobiui-color-border-strong);
+  text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
 }
 
+.hobiui-link--signal {
+  color: var(--hobiui-color-accent-text);
+  text-decoration-color: color-mix(in srgb, var(--hobiui-color-accent-text) 56%, transparent);
+}
+
 .hobiui-link--hover {
-  text-decoration: none;
+  text-decoration-line: none;
 }
 
 .hobiui-link--hover:hover {
-  text-decoration: underline;
+  text-decoration-line: underline;
 }
 
 .hobiui-link:hover {
-  color: var(--hobiui-color-brand-hover);
+  color: var(--hobiui-color-accent-text);
+  text-decoration-color: var(--hobiui-color-accent-text);
 }
 
 .hobiui-link:focus-visible {
-  border-radius: 2px;
+  border-radius: var(--hobiui-radius-xs);
   outline: 2px solid var(--hobiui-color-focus);
   outline-offset: 2px;
+}
+
+.hobiui-link__external-icon {
+  flex-shrink: 0;
 }

@@ -2,28 +2,28 @@ import { CheckboxPlayground } from "../../components/component-playground/Compon
 
 # Checkbox
 
-Checkbox is a labeled native checkbox with optional description text. Use it for an independent choice that can be selected alongside other choices.
+`Checkbox` renders a custom hairline square with animated check or indeterminate dash states over a `44px` minimum interactive hit area, backed by native `<input type="checkbox">` semantics.
 
 <h2 id="playground">Playground</h2>
 
-Toggle the checkbox and try its disabled state.
+Toggle `indeterminate`, `invalid`, and `disabled` states or test Hindi wrapping in the preview toolbar.
 
 <CheckboxPlayground />
 
+<h2 id="props">Props</h2>
+
+`label` is required. `description` attaches supporting text via `aria-describedby`, `indeterminate` synchronizes mixed state (`el.indeterminate`), and `invalid` exposes `aria-invalid="true"`. Standard native attributes (`name`, `value`, `checked`, `defaultChecked`, `required`, `disabled`) are forwarded.
+
 <h2 id="usage">Usage</h2>
 
-Provide a concise `label`. Add `description` for supporting information. Use `checked` with `onChange` for a controlled checkbox, or `defaultChecked` for an uncontrolled checkbox.
+Provide a concise `label` and optional `description`. Pass `indeterminate` for mixed parent selection states (`el.indeterminate` is synchronized automatically while keeping native `checked` semantics). Use `checked` + `onChange` for controlled usage, or `defaultChecked` for uncontrolled forms.
 
-<h2 id="groups">Groups</h2>
+<h2 id="groups">Groups & validation</h2>
 
-For related choices, group several Checkbox components inside a `<fieldset>` and provide a `<legend>`. Each checkbox should keep its own distinct `name` or value so the form can identify the selected choices.
-
-<h2 id="validation">Validation</h2>
-
-Use `invalid` to expose an invalid state, then render a visible error message and connect it through `aria-describedby`. Checkbox does not generate validation text for you.
+Wrap related choices inside `<fieldset>` with `<legend>`, giving each `Checkbox` a unique `name` or `value`. Set `invalid` to expose `aria-invalid="true"` alongside an accessible error description.
 
 <h2 id="checkbox-guidance">Guidance</h2>
 
-- Use a checkbox when choices are independent; use Radio when only one choice is allowed.
-- Keep the full label clickable and avoid changing the native checkbox keyboard behavior.
-- Do not use a checkbox for an immediate on/off setting; use Switch for that pattern.
+- Use `Checkbox` for independent multi-select options; use `Radio` when choices are mutually exclusive.
+- Use `Switch` for settings that apply immediately without form submission.
+- Keep the entire row clickable; `Checkbox` preserves full keyboard `Space` activation.

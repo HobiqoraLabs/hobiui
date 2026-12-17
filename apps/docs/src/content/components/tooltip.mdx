@@ -2,21 +2,20 @@ import { TooltipPlayground } from "../../components/component-playground/Compone
 
 # Tooltip
 
-Tooltip adds a short supplemental description to one interactive child. It appears on hover and keyboard focus and connects the text to the child with `aria-describedby`.
+`Tooltip` attaches a concise inverted keycap description to one interactive child trigger, revealing on hover or keyboard focus (`aria-describedby`), optionally paired with a `<kbd>` keyboard `shortcut` chip, and dismissing cleanly on `Escape`.
 
 <h2 id="playground">Playground</h2>
 
-Edit the tooltip text, then hover or focus the Settings button.
+Edit the tooltip copy or toggle the `<kbd>` shortcut chip, then hover or focus the trigger button.
 
 <TooltipPlayground />
 
 <h2 id="usage">Usage</h2>
 
-Pass a short string with `content` and one interactive React element as the child. Tooltip preserves an existing `aria-describedby` value and adds its own description ID.
+Pass a short `content` string, optional `shortcut` keycap text (for example `"⌘,"`), and one interactive React child element. `Tooltip` preserves any existing `aria-describedby` IDs on the trigger.
 
 <h2 id="accessibility">Accessibility</h2>
 
-- Keep essential instructions and actions visible in the page; tooltip text is supplemental.
-- Use a meaningful accessible name on the trigger itself.
-- Keep the description concise and avoid interactive content inside the tooltip.
-- Ensure the trigger has a visible keyboard focus style.
+- Never hide essential instructions or primary actions exclusively inside a tooltip.
+- Keep tooltip content non-interactive and brief.
+- Ensure the wrapped child exposes a clear accessible name and `:focus-visible` indicator.

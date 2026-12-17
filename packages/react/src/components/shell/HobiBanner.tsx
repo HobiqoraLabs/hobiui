@@ -14,6 +14,8 @@ export interface HobiBannerProps {
   statement?: ReactNode;
   /** Optional language switcher options rendered inside the banner. */
   locales?: HobiBannerLocaleOption[];
+  /** Optional controlled active locale code; falls back to active HobiProvider locale. */
+  activeLocale?: string;
   /** Callback when the user selects another language option. */
   onLocaleChange?: (localeCode: string) => void;
   /** Extra controls placed on the end side of the banner (such as a theme toggle). */
@@ -25,12 +27,14 @@ export interface HobiBannerProps {
 export function HobiBanner({
   statement,
   locales,
+  activeLocale,
   onLocaleChange,
   actions,
   className = "",
 }: HobiBannerProps) {
   const { locale, messages } = useHobiLocale();
-  const activeSubtag = getPrimaryLanguageSubtag(locale);
+  const activeSubtag = getPrimaryLanguageSubtag(activeLocale ?? locale);
+  const resolvedActiveLocale = (activeLocale ?? locale).toLowerCase();
 
   return (
     <div className={`hobiui-banner ${className}`.trim()}>
@@ -49,7 +53,7 @@ export function HobiBanner({
                 aria-label={messages.locale.switchLanguage}
               >
                 {locales.map((option) => {
-                  const isActive = option.code.toLowerCase() === locale.toLowerCase()
+                  const isActive = option.code.toLowerCase() === resolvedActiveLocale
                     || getPrimaryLanguageSubtag(option.code) === activeSubtag;
                   return (
                     <button

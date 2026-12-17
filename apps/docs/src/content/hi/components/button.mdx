@@ -1,0 +1,51 @@
+import { ButtonPlayground } from "../../../components/component-playground/ComponentPlayground";
+import CodeBlock from "../../../components/code-block/CodeBlock";
+
+export const buttonExample = `import { Button, ButtonGroup, SplitButton } from "@hobiui/react";
+
+<ButtonGroup>
+  <Button variant="tactile" led="emerald" pressed>
+    सहेजें
+  </Button>
+  <SplitButton
+    variant="signal"
+    label="आवेदन जमा करें"
+    onClick={() => {}}
+    menuLabel="अन्य निर्यात विकल्प"
+    items={[
+      { id: "csv", label: "CSV डाउनलोड करें", onSelect: () => {} },
+      { id: "pdf", label: "PDF डाउनलोड करें", onSelect: () => {} },
+    ]}
+  />
+</ButtonGroup>`;
+
+# बटन (Button)
+
+`Button` किसी कार्य को शुरू करने, फ़ॉर्म जमा करने या महत्वपूर्ण पुष्टि करने के लिए नेटिव `<button>` नियंत्रण है। v1 में यह स्पर्शनीय कीकैप बेवल, `status` मॉर्फिंग (`idle` / `loading` / `success`), `1.2s` `holdToConfirm`, हार्डवेयर LED डॉट, शॉर्टकट चिप और `IconButton`, `ButtonGroup`, `SplitButton` जैसे यौगिक पैटर्न प्रदान करता है।
+
+<h2 id="playground">प्लेग्राउंड</h2>
+
+ऊपर दिए टूलबार से थीम, कॉर्नर त्रिज्या, घनत्व और भाषा बदलकर बटन के सभी रूपों का परीक्षण करें।
+
+<ButtonPlayground />
+
+<h2 id="variants">प्रकार और मुख्य प्रॉप्स</h2>
+
+<div className="foundation-table-wrap">
+  <table className="foundation-table">
+    <caption className="visually-hidden">Button प्रॉप्स, मान और विवरण</caption>
+    <thead><tr><th scope="col">प्रॉप</th><th scope="col">मान</th><th scope="col">डिफ़ॉल्ट</th><th scope="col">उपयोग</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>variant</code></th><td><code>solid</code>, <code>signal</code>, <code>tactile</code>, <code>hairline</code>, <code>ghost</code>, <code>destructive</code></td><td><code>solid</code></td><td>प्राथमिकता और दृश्य महत्व</td></tr>
+      <tr><th scope="row"><code>size</code></th><td><code>sm</code>, <code>md</code>, <code>lg</code></td><td><code>md</code></td><td>नियंत्रण की ऊँचाई व पैडिंग</td></tr>
+      <tr><th scope="row"><code>status</code></th><td><code>idle</code>, <code>loading</code>, <code>success</code></td><td>—</td><td>बिना लेआउट हिले स्थिति बदलाव</td></tr>
+      <tr><th scope="row"><code>holdToConfirm</code></th><td><code>boolean</code></td><td><code>false</code></td><td>1.2 सेकंड दबाए रखने पर पुष्टि (<code>onConfirm</code>)</td></tr>
+      <tr><th scope="row"><code>led</code></th><td><code>boolean</code>, <code>"emerald"</code>, <code>"vermilion"</code></td><td><code>false</code></td><td>6px स्थिति LED सूचक</td></tr>
+      <tr><th scope="row"><code>shortcut</code></th><td><code>string</code></td><td>—</td><td>कीबोर्ड शॉर्टकट <code>&lt;kbd&gt;</code> बैज</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="usage">उपयोग उदाहरण</h2>
+
+<CodeBlock code={buttonExample} label="Button उदाहरण कॉपी करें" />

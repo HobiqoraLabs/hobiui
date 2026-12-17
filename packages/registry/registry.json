@@ -1,14 +1,16 @@
 {
   "$schema": "https://ui.hobiqora.in/schema/registry.json",
   "name": "hobiui",
-  "version": "0.1.1",
+  "version": "1.0.0",
   "components": [
     {
       "name": "hobi-provider",
       "title": "HobiProvider",
       "category": "foundation",
-      "description": "Locale, text direction, and English/Hindi message context for Hobi UI components.",
-      "dependencies": ["react"],
+      "description": "Theme, geometry radius, density, locale, text direction, and English/Hindi message context for Hobi UI components.",
+      "dependencies": [
+        "react"
+      ],
       "files": [
         "packages/react/src/components/provider/HobiProvider.tsx",
         "packages/react/src/components/provider/messages.ts"
@@ -18,8 +20,11 @@
       "name": "dot-grid-mark",
       "title": "DotGridMark",
       "category": "brand",
-      "description": "Signature 8x8 Hobiqora dot-matrix emblem with monochrome and civic accent tones.",
-      "dependencies": ["react", "@hobiui/tokens"],
+      "description": "Signature 8x8 Hobiqora dot-matrix emblem with Obsidian Ink, Vermilion, and Emerald tones.",
+      "dependencies": [
+        "react",
+        "@hobiui/tokens"
+      ],
       "files": [
         "packages/react/src/components/brand/DotGridMark.tsx",
         "packages/react/src/components/brand/brand.css"
@@ -30,7 +35,10 @@
       "title": "PixelDivider",
       "category": "brand",
       "description": "Dotted horizontal separator echoing Hobiqora's pixel motif.",
-      "dependencies": ["react", "@hobiui/tokens"],
+      "dependencies": [
+        "react",
+        "@hobiui/tokens"
+      ],
       "files": [
         "packages/react/src/components/brand/PixelDivider.tsx",
         "packages/react/src/components/brand/brand.css"
@@ -41,7 +49,10 @@
       "title": "InteractivePixels",
       "category": "brand",
       "description": "Pointer-reactive canvas artwork with reduced-motion support.",
-      "dependencies": ["react", "@hobiui/tokens"],
+      "dependencies": [
+        "react",
+        "@hobiui/tokens"
+      ],
       "files": [
         "packages/react/src/components/interactive-pixels/InteractivePixels.tsx"
       ]
@@ -50,13 +61,18 @@
       "name": "hobi-banner",
       "title": "HobiBanner",
       "category": "shell",
-      "description": "Top Hobiqora ecosystem identity bar with optional bilingual language switcher.",
-      "dependencies": ["react", "@hobiui/tokens"],
+      "description": "Top Hobiqora ecosystem identity bar with optional bilingual language switcher and controlled activeLocale.",
+      "dependencies": [
+        "react",
+        "@hobiui/tokens"
+      ],
       "files": [
         "packages/react/src/components/shell/HobiBanner.tsx",
         "packages/react/src/components/shell/shell.css",
         "packages/react/src/components/brand/DotGridMark.tsx",
-        "packages/react/src/components/provider/HobiProvider.tsx"
+        "packages/react/src/components/provider/HobiProvider.tsx",
+        "packages/react/src/components/provider/messages.ts",
+        "packages/react/src/components/brand/brand.css"
       ]
     },
     {
@@ -64,12 +80,17 @@
       "title": "SiteHeader",
       "category": "shell",
       "description": "Standardized site header with skip link, brand lockup, primary navigation, and mobile drawer.",
-      "dependencies": ["react", "@hobiui/tokens"],
+      "dependencies": [
+        "react",
+        "@hobiui/tokens"
+      ],
       "files": [
         "packages/react/src/components/shell/SiteHeader.tsx",
         "packages/react/src/components/shell/shell.css",
         "packages/react/src/components/brand/DotGridMark.tsx",
-        "packages/react/src/components/provider/HobiProvider.tsx"
+        "packages/react/src/components/provider/HobiProvider.tsx",
+        "packages/react/src/components/brand/brand.css",
+        "packages/react/src/components/provider/messages.ts"
       ]
     },
     {
@@ -77,12 +98,16 @@
       "title": "SiteFooter",
       "category": "shell",
       "description": "Institutional footer with brand lockup, grouped link columns, pixel divider, and legal notice.",
-      "dependencies": ["react", "@hobiui/tokens"],
+      "dependencies": [
+        "react",
+        "@hobiui/tokens"
+      ],
       "files": [
         "packages/react/src/components/shell/SiteFooter.tsx",
         "packages/react/src/components/shell/shell.css",
         "packages/react/src/components/brand/DotGridMark.tsx",
-        "packages/react/src/components/brand/PixelDivider.tsx"
+        "packages/react/src/components/brand/PixelDivider.tsx",
+        "packages/react/src/components/brand/brand.css"
       ]
     },
     {
@@ -90,7 +115,10 @@
       "title": "PageContainer",
       "category": "shell",
       "description": "Centered max-width container enforcing consistent Hobiqora page margins.",
-      "dependencies": ["react", "@hobiui/tokens"],
+      "dependencies": [
+        "react",
+        "@hobiui/tokens"
+      ],
       "files": [
         "packages/react/src/components/shell/PageContainer.tsx",
         "packages/react/src/components/shell/shell.css"
@@ -101,7 +129,10 @@
       "title": "PageHeader",
       "category": "shell",
       "description": "Standardized editorial page header with breadcrumb, eyebrow badge, and action slots.",
-      "dependencies": ["react", "@hobiui/tokens"],
+      "dependencies": [
+        "react",
+        "@hobiui/tokens"
+      ],
       "files": [
         "packages/react/src/components/shell/PageHeader.tsx",
         "packages/react/src/components/shell/shell.css"
@@ -111,20 +142,29 @@
       "name": "alert",
       "title": "Alert",
       "category": "feedback",
-      "description": "Semantic notice banner pairing border, icon, and localized dismiss button.",
-      "dependencies": ["react", "@hobiui/tokens"],
+      "description": "Crisp left-rail status banner with square-stroke icon and localized dismiss button.",
+      "dependencies": [
+        "react",
+        "@hobiui/tokens"
+      ],
       "files": [
         "packages/react/src/components/alert/Alert.tsx",
         "packages/react/src/components/alert/alert.css",
-        "packages/react/src/components/button/Button.tsx"
+        "packages/react/src/components/button/Button.tsx",
+        "packages/react/src/components/provider/HobiProvider.tsx",
+        "packages/react/src/components/button/button.css",
+        "packages/react/src/components/provider/messages.ts"
       ]
     },
     {
       "name": "badge",
       "title": "Badge",
       "category": "display",
-      "description": "Compact status or category pill with neutral, brand, saffron accent, and civic green tones.",
-      "dependencies": ["react", "@hobiui/tokens"],
+      "description": "Hardware status tag or category badge with optional LED indicator dot and monospace telemetry mode.",
+      "dependencies": [
+        "react",
+        "@hobiui/tokens"
+      ],
       "files": [
         "packages/react/src/components/badge/Badge.tsx",
         "packages/react/src/components/badge/badge.css"
@@ -135,30 +175,45 @@
       "title": "Breadcrumb",
       "category": "navigation",
       "description": "Ordered breadcrumb navigation with CSS-generated decorative separators.",
-      "dependencies": ["react", "@hobiui/tokens"],
+      "dependencies": [
+        "react",
+        "@hobiui/tokens"
+      ],
       "files": [
         "packages/react/src/components/breadcrumb/Breadcrumb.tsx",
         "packages/react/src/components/breadcrumb/breadcrumb.css",
-        "packages/react/src/components/provider/HobiProvider.tsx"
+        "packages/react/src/components/provider/HobiProvider.tsx",
+        "packages/react/src/components/provider/messages.ts"
       ]
     },
     {
       "name": "button",
       "title": "Button",
       "category": "forms",
-      "description": "Native button with solid, outline, and ghost variants and Devanagari-safe line height.",
-      "dependencies": ["react", "@hobiui/tokens"],
+      "description": "Tactile hardware button with solid, signal, tactile, hairline, ghost, and destructive variants, async morphing, 1.2s hold-to-confirm, LED toggles, and compound patterns.",
+      "dependencies": [
+        "react",
+        "@hobiui/tokens"
+      ],
       "files": [
         "packages/react/src/components/button/Button.tsx",
-        "packages/react/src/components/button/button.css"
+        "packages/react/src/components/button/ButtonPatterns.tsx",
+        "packages/react/src/components/button/button.css",
+        "packages/react/src/components/provider/HobiProvider.tsx",
+        "packages/react/src/components/tooltip/Tooltip.tsx",
+        "packages/react/src/components/provider/messages.ts",
+        "packages/react/src/components/tooltip/tooltip.css"
       ]
     },
     {
       "name": "card",
       "title": "Card",
       "category": "display",
-      "description": "Institutional content container with optional media, header, and footer bands.",
-      "dependencies": ["react", "@hobiui/tokens"],
+      "description": "Editorial article container with default, hairline, subtle, and elevated variants, vertical/horizontal orientation, and media aspect ratios.",
+      "dependencies": [
+        "react",
+        "@hobiui/tokens"
+      ],
       "files": [
         "packages/react/src/components/card/Card.tsx",
         "packages/react/src/components/card/card.css"
@@ -168,8 +223,11 @@
       "name": "checkbox",
       "title": "Checkbox",
       "category": "forms",
-      "description": "Labeled native checkbox with accessible helper description and invalid state.",
-      "dependencies": ["react", "@hobiui/tokens"],
+      "description": "Labeled native checkbox with indeterminate state, helper description, 44px hit target, and invalid state.",
+      "dependencies": [
+        "react",
+        "@hobiui/tokens"
+      ],
       "files": [
         "packages/react/src/components/checkbox/Checkbox.tsx",
         "packages/react/src/components/form-controls.css"
@@ -179,36 +237,49 @@
       "name": "data-table",
       "title": "DataTable",
       "category": "data",
-      "description": "Semantic data table with locale-aware sorting and localized empty state.",
-      "dependencies": ["react", "@hobiui/tokens"],
+      "description": "High-density architectural data table with sticky headers, tabular numerals, filter toolbar, 3-click sorting with status announcements, and keyboard row focus.",
+      "dependencies": [
+        "react",
+        "@hobiui/tokens"
+      ],
       "files": [
         "packages/react/src/components/data-table/DataTable.tsx",
         "packages/react/src/components/data-table/data-table.css",
-        "packages/react/src/components/provider/HobiProvider.tsx"
+        "packages/react/src/components/provider/HobiProvider.tsx",
+        "packages/react/src/components/provider/messages.ts"
       ]
     },
     {
       "name": "dialog",
       "title": "Dialog",
       "category": "overlay",
-      "description": "Controlled modal dialog built on the native dialog element with localized close label.",
-      "dependencies": ["react", "@hobiui/tokens"],
+      "description": "Architectural modal dialog built on native dialog with sm/md/lg sizes, default/danger tones, pinned scrolling, initial focus targeting, and ESC keycap close.",
+      "dependencies": [
+        "react",
+        "@hobiui/tokens"
+      ],
       "files": [
         "packages/react/src/components/dialog/Dialog.tsx",
         "packages/react/src/components/dialog/dialog.css",
         "packages/react/src/components/button/Button.tsx",
-        "packages/react/src/components/provider/HobiProvider.tsx"
+        "packages/react/src/components/provider/HobiProvider.tsx",
+        "packages/react/src/components/button/button.css",
+        "packages/react/src/components/provider/messages.ts"
       ]
     },
     {
       "name": "input",
       "title": "Input",
       "category": "forms",
-      "description": "Native text input styled with semantic tokens and accessible invalid state.",
-      "dependencies": ["react", "@hobiui/tokens"],
+      "description": "Recessed-well text input with optional tabular monospace presets for Aadhaar, PAN, IFSC, PIN, and mobile numbers.",
+      "dependencies": [
+        "react",
+        "@hobiui/tokens"
+      ],
       "files": [
         "packages/react/src/components/input/Input.tsx",
-        "packages/react/src/components/form-controls.css"
+        "packages/react/src/components/form-controls.css",
+        "packages/react/src/utils/indian-inputs.ts"
       ]
     },
     {
@@ -216,11 +287,15 @@
       "title": "Pagination",
       "category": "navigation",
       "description": "Ellipsis-aware page navigation with localized Previous/Next controls.",
-      "dependencies": ["react", "@hobiui/tokens"],
+      "dependencies": [
+        "react",
+        "@hobiui/tokens"
+      ],
       "files": [
         "packages/react/src/components/pagination/Pagination.tsx",
         "packages/react/src/components/pagination/pagination.css",
-        "packages/react/src/components/provider/HobiProvider.tsx"
+        "packages/react/src/components/provider/HobiProvider.tsx",
+        "packages/react/src/components/provider/messages.ts"
       ]
     },
     {
@@ -228,7 +303,10 @@
       "title": "Radio",
       "category": "forms",
       "description": "Labeled native radio control with helper description and invalid state.",
-      "dependencies": ["react", "@hobiui/tokens"],
+      "dependencies": [
+        "react",
+        "@hobiui/tokens"
+      ],
       "files": [
         "packages/react/src/components/radio/Radio.tsx",
         "packages/react/src/components/form-controls.css"
@@ -238,11 +316,17 @@
       "name": "select",
       "title": "Select",
       "category": "forms",
-      "description": "Native select dropdown styled with semantic tokens and invalid state.",
-      "dependencies": ["react", "@hobiui/tokens"],
+      "description": "Recessed-well select dropdown with architectural chevron and optional localized Indian States/UTs preset.",
+      "dependencies": [
+        "react",
+        "@hobiui/tokens"
+      ],
       "files": [
         "packages/react/src/components/select/Select.tsx",
-        "packages/react/src/components/form-controls.css"
+        "packages/react/src/components/form-controls.css",
+        "packages/react/src/utils/indian-states.ts",
+        "packages/react/src/components/provider/HobiProvider.tsx",
+        "packages/react/src/components/provider/messages.ts"
       ]
     },
     {
@@ -250,19 +334,26 @@
       "title": "Steps",
       "category": "navigation",
       "description": "Multi-step portal workflow indicator with current-step ARIA semantics.",
-      "dependencies": ["react", "@hobiui/tokens"],
+      "dependencies": [
+        "react",
+        "@hobiui/tokens"
+      ],
       "files": [
         "packages/react/src/components/steps/Steps.tsx",
         "packages/react/src/components/steps/steps.css",
-        "packages/react/src/components/provider/HobiProvider.tsx"
+        "packages/react/src/components/provider/HobiProvider.tsx",
+        "packages/react/src/components/provider/messages.ts"
       ]
     },
     {
       "name": "switch",
       "title": "Switch",
       "category": "forms",
-      "description": "Native checkbox exposed as an accessible switch with RTL support.",
-      "dependencies": ["react", "@hobiui/tokens"],
+      "description": "Physical rocker-style switch built on a native checkbox with role=switch and RTL support.",
+      "dependencies": [
+        "react",
+        "@hobiui/tokens"
+      ],
       "files": [
         "packages/react/src/components/switch/Switch.tsx",
         "packages/react/src/components/form-controls.css"
@@ -273,19 +364,26 @@
       "title": "Tabs",
       "category": "navigation",
       "description": "Accessible horizontal or vertical tabs with arrow-key navigation.",
-      "dependencies": ["react", "@hobiui/tokens"],
+      "dependencies": [
+        "react",
+        "@hobiui/tokens"
+      ],
       "files": [
         "packages/react/src/components/tabs/Tabs.tsx",
         "packages/react/src/components/tabs/tabs.css",
-        "packages/react/src/components/provider/HobiProvider.tsx"
+        "packages/react/src/components/provider/HobiProvider.tsx",
+        "packages/react/src/components/provider/messages.ts"
       ]
     },
     {
       "name": "tooltip",
       "title": "Tooltip",
       "category": "overlay",
-      "description": "Hover and keyboard-focus tooltip connected via aria-describedby.",
-      "dependencies": ["react", "@hobiui/tokens"],
+      "description": "Low-latency architectural tooltip with top/bottom placement, optional kbd shortcut chip, and Escape dismissal.",
+      "dependencies": [
+        "react",
+        "@hobiui/tokens"
+      ],
       "files": [
         "packages/react/src/components/tooltip/Tooltip.tsx",
         "packages/react/src/components/tooltip/tooltip.css"
@@ -295,8 +393,11 @@
       "name": "textarea",
       "title": "Textarea",
       "category": "forms",
-      "description": "Native multi-line textarea styled with semantic tokens.",
-      "dependencies": ["react", "@hobiui/tokens"],
+      "description": "Native multi-line textarea with sm/md/lg sizing, tabular monospace mode, and field-sizing autoResize support.",
+      "dependencies": [
+        "react",
+        "@hobiui/tokens"
+      ],
       "files": [
         "packages/react/src/components/textarea/Textarea.tsx",
         "packages/react/src/components/form-controls.css"
@@ -306,25 +407,34 @@
       "name": "form-field",
       "title": "FormField",
       "category": "forms",
-      "description": "Field wrapper connecting label, hint, required/optional cue, and error message.",
-      "dependencies": ["react", "@hobiui/tokens"],
+      "description": "Zero-layout-shift field wrapper connecting label, hint, required/optional cue, valid feedback, and error message.",
+      "dependencies": [
+        "react",
+        "@hobiui/tokens"
+      ],
       "files": [
         "packages/react/src/components/form-field/FormField.tsx",
         "packages/react/src/components/form-controls.css",
-        "packages/react/src/components/provider/HobiProvider.tsx"
+        "packages/react/src/components/provider/HobiProvider.tsx",
+        "packages/react/src/components/provider/messages.ts"
       ]
     },
     {
       "name": "file-upload",
       "title": "FileUpload",
       "category": "forms",
-      "description": "Accessible file picker with selected file list and localized removal controls.",
-      "dependencies": ["react", "@hobiui/tokens"],
+      "description": "Drag-and-drop file picker with hairline zone, selected file list, total size telemetry, and localized removal controls.",
+      "dependencies": [
+        "react",
+        "@hobiui/tokens"
+      ],
       "files": [
         "packages/react/src/components/file-upload/FileUpload.tsx",
         "packages/react/src/components/form-controls.css",
         "packages/react/src/components/button/Button.tsx",
-        "packages/react/src/components/provider/HobiProvider.tsx"
+        "packages/react/src/components/provider/HobiProvider.tsx",
+        "packages/react/src/components/button/button.css",
+        "packages/react/src/components/provider/messages.ts"
       ]
     },
     {
@@ -332,7 +442,10 @@
       "title": "Accordion",
       "category": "display",
       "description": "Disclosure accordion built on native details and summary elements.",
-      "dependencies": ["react", "@hobiui/tokens"],
+      "dependencies": [
+        "react",
+        "@hobiui/tokens"
+      ],
       "files": [
         "packages/react/src/components/accordion/Accordion.tsx",
         "packages/react/src/components/accordion/accordion.css"
@@ -343,58 +456,81 @@
       "title": "SummaryList",
       "category": "display",
       "description": "Key-value review rows with localized Change action triggers.",
-      "dependencies": ["react", "@hobiui/tokens"],
+      "dependencies": [
+        "react",
+        "@hobiui/tokens"
+      ],
       "files": [
         "packages/react/src/components/summary-list/SummaryList.tsx",
         "packages/react/src/components/summary-list/summary-list.css",
-        "packages/react/src/components/provider/HobiProvider.tsx"
+        "packages/react/src/components/provider/HobiProvider.tsx",
+        "packages/react/src/components/provider/messages.ts"
       ]
     },
     {
       "name": "side-nav",
       "title": "SideNav",
       "category": "navigation",
-      "description": "Reusable vertical portal navigation with nested sub-links.",
-      "dependencies": ["react", "@hobiui/tokens"],
+      "description": "Reusable vertical portal navigation with 1px hairline nesting, localized landmark labeling, and Vermilion active indicator.",
+      "dependencies": [
+        "react",
+        "@hobiui/tokens"
+      ],
       "files": [
         "packages/react/src/components/side-nav/SideNav.tsx",
-        "packages/react/src/components/side-nav/side-nav.css"
+        "packages/react/src/components/side-nav/side-nav.css",
+        "packages/react/src/components/provider/HobiProvider.tsx",
+        "packages/react/src/components/provider/messages.ts"
       ]
     },
     {
       "name": "link",
       "title": "Link",
       "category": "navigation",
-      "description": "Styled semantic anchor with optional external cue.",
-      "dependencies": ["react", "@hobiui/tokens"],
+      "description": "Styled semantic anchor with underline/tone variants and accessible external new-tab description.",
+      "dependencies": [
+        "react",
+        "@hobiui/tokens"
+      ],
       "files": [
         "packages/react/src/components/link/Link.tsx",
-        "packages/react/src/components/link/link.css"
+        "packages/react/src/components/link/link.css",
+        "packages/react/src/components/provider/HobiProvider.tsx",
+        "packages/react/src/components/provider/messages.ts"
       ]
     },
     {
       "name": "toast",
       "title": "ToastRegion",
       "category": "feedback",
-      "description": "Stackable live-region toast notifications with focus/hover pause.",
-      "dependencies": ["react", "@hobiui/tokens"],
+      "description": "Stackable live-region toast notifications with hardware LED accents, swipe/Escape dismissal, and focus/hover pause.",
+      "dependencies": [
+        "react",
+        "@hobiui/tokens"
+      ],
       "files": [
         "packages/react/src/components/toast/Toast.tsx",
         "packages/react/src/components/toast/toast.css",
         "packages/react/src/components/button/Button.tsx",
-        "packages/react/src/components/provider/HobiProvider.tsx"
+        "packages/react/src/components/provider/HobiProvider.tsx",
+        "packages/react/src/components/button/button.css",
+        "packages/react/src/components/provider/messages.ts"
       ]
     },
     {
       "name": "loading",
-      "title": "Spinner & Skeleton",
+      "title": "Spinner, ProgressBar & Skeleton",
       "category": "feedback",
-      "description": "Accessible loading spinner and reduced-motion content skeleton placeholders.",
-      "dependencies": ["react", "@hobiui/tokens"],
+      "description": "Accessible loading spinner, architectural progress bar with tabular telemetry, and reduced-motion content skeleton placeholders.",
+      "dependencies": [
+        "react",
+        "@hobiui/tokens"
+      ],
       "files": [
         "packages/react/src/components/loading/Loading.tsx",
         "packages/react/src/components/loading/loading.css",
-        "packages/react/src/components/provider/HobiProvider.tsx"
+        "packages/react/src/components/provider/HobiProvider.tsx",
+        "packages/react/src/components/provider/messages.ts"
       ]
     }
   ]

@@ -1,20 +1,20 @@
-import CodeBlock from "../../components/code-block/CodeBlock";
 import { LoadingPlayground } from "../../components/component-playground/PortalPlaygrounds";
 
-export const loadingExample = `import { Skeleton, Spinner } from "@hobiui/react";
+# Spinner, ProgressBar & Skeleton
 
-<Spinner size="md" />
-<Skeleton variant="text" lines={3} />
-<Skeleton variant="block" height="120px" />`;
-
-# Spinner & Skeleton
-
-`Spinner` renders an accessible `role="status"` loading indicator with localized visually-hidden status text (`"Loading..."` / `"लोड हो रहा है..."`). `Skeleton` provides decorative placeholders (`aria-hidden="true"`). Both respect `prefers-reduced-motion: reduce`.
+`Spinner` renders an accessible `role="status"` indicator with localized visually-hidden status text (`"Loading..."` / `"लोड हो रहा है..."`). `ProgressBar` wraps the native `<progress>` element with crisp hairline tracks, Vermilion signal fill (`tone="signal"` or `"brand"`), and `tabular-nums` percentage readout. `Skeleton` renders decorative content placeholders (`aria-hidden="true"`). All respect `prefers-reduced-motion: reduce`.
 
 <h2 id="playground">Playground</h2>
 
 <LoadingPlayground />
 
-<h2 id="usage">Usage</h2>
+<h2 id="props">Props</h2>
 
-<CodeBlock code={loadingExample} />
+- **`Spinner`**: Accepts `size` (`"sm" | "md" | "lg"`) and optional accessible `label` (localized automatically via `HobiProvider`).
+- **`ProgressBar`**: Uses native `<progress>`, supporting determinate `value`, optional `max` (`100`), `tone` (`"brand" | "signal" | "success"`), `label`, and `showValue`. Omit `value` for an animated indeterminate state.
+- **`Skeleton`**: Decorative placeholder (`aria-hidden="true"`) supporting `variant` (`"text" | "block" | "circle"`), `lines`, `width`, and `height`.
+
+<h2 id="guidance">Guidance</h2>
+
+- Use `Skeleton` when page layout geometry is known to avoid layout shifts; use `Spinner` for short indeterminate operations.
+- Always supply a meaningful `label` on `ProgressBar` and `Spinner` so assistive technologies announce context cleanly.

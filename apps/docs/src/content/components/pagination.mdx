@@ -1,13 +1,4 @@
-import CodeBlock from "../../components/code-block/CodeBlock";
 import { PaginationPlayground } from "../../components/component-playground/PortalPlaygrounds";
-
-export const paginationExample = `import { Pagination } from "@hobiui/react";
-
-<Pagination
-  currentPage={page}
-  totalPages={12}
-  onPageChange={(nextPage) => setPage(nextPage)}
-/>`;
 
 # Pagination
 
@@ -17,6 +8,11 @@ export const paginationExample = `import { Pagination } from "@hobiui/react";
 
 <PaginationPlayground />
 
-<h2 id="usage">Usage</h2>
+<h2 id="props">Props</h2>
 
-<CodeBlock code={paginationExample} />
+`currentPage`, `totalPages`, and `onPageChange` are required (`Pagination` returns `null` when `totalPages <= 1`). Optional props include `siblingCount` (default `1`), `previousLabel`, `nextLabel`, and `aria-label`.
+
+<h2 id="guidance">Guidance</h2>
+
+- Preserve localized `Previous` / `Next` labels via `HobiProvider` and disable edge buttons rather than hiding them so keyboard layout stays stable.
+- Keep `siblingCount` at `1` on narrow viewports to minimize wrapping.

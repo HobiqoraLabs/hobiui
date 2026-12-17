@@ -2,17 +2,27 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import {
+  Button,
   DataTable,
   Dialog,
+  FormField,
   HobiProvider,
   INDIAN_STATES_AND_UTS,
+  Input,
+  ProgressBar,
+  Select,
+  SplitButton,
   Tabs,
   formatINR,
+  formatIndianAadhaar,
   formatIndianDate,
   formatIndianMobile,
   formatIndianNumber,
   getIndianRegionName,
+  isValidIndianAadhaar,
+  isValidIndianIfsc,
   isValidIndianMobile,
+  isValidIndianPan,
   isValidIndianPinCode,
   useHobiLocale,
 } from "../index";
@@ -119,6 +129,43 @@ describe("HobiProvider and component localization", () => {
     expect(document.documentElement).toHaveAttribute("lang", "en");
     expect(document.documentElement).not.toHaveAttribute("dir");
   });
+
+  it("exposes theme, radius, and density modes and localizes Wave 1 button & progress labels in Hindi", () => {
+    const { unmount } = render(
+      <HobiProvider
+        locale="hi-IN"
+        theme="dark"
+        radius="architectural"
+        density="compact"
+        syncDocument
+      >
+        <Button status="loading">सहेजें</Button>
+        <Button variant="destructive" holdToConfirm>हटाएं</Button>
+        <SplitButton
+          label="प्रस्तुत करें"
+          onClick={vi.fn()}
+          items={[{ id: "draft", label: "ड्राफ़्ट सहेजें", onSelect: vi.fn() }]}
+        />
+        <ProgressBar value={65} />
+      </HobiProvider>,
+    );
+
+    expect(document.documentElement).toHaveAttribute("data-theme", "dark");
+    expect(document.documentElement).toHaveAttribute("data-radius", "architectural");
+    expect(document.documentElement).toHaveAttribute("data-density", "compact");
+
+    expect(screen.getByRole("button", { name: "लोड हो रहा है..." })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "हटाएं" })).toHaveAccessibleDescription(
+      "पुष्टि के लिए दबाए रखें",
+    );
+    expect(screen.getByRole("button", { name: "अन्य विकल्प" })).toBeInTheDocument();
+    expect(screen.getByRole("progressbar", { name: "प्रगति" })).toBeInTheDocument();
+
+    unmount();
+    expect(document.documentElement).not.toHaveAttribute("data-theme");
+    expect(document.documentElement).not.toHaveAttribute("data-radius");
+    expect(document.documentElement).not.toHaveAttribute("data-density");
+  });
 });
 
 describe("India-first formatting and validation utilities", () => {
@@ -145,6 +192,45 @@ describe("India-first formatting and validation utilities", () => {
     expect(isValidIndianPinCode("110001")).toBe(true);
     expect(isValidIndianPinCode("010001")).toBe(false);
     expect(isValidIndianPinCode("11001")).toBe(false);
+
+    expect(isValidIndianPan("abcde1234f")).toBe(true);
+    expect(isValidIndianPan("12345")).toBe(false);
+    expect(isValidIndianIfsc("SBIN0000691")).toBe(true);
+    expect(isValidIndianIfsc("SBIN1000691")).toBe(false);
+    expect(isValidIndianAadhaar("2345 6789 0123")).toBe(true);
+    expect(isValidIndianAadhaar("1234 5678 9012")).toBe(false);
+    expect(formatIndianAadhaar("234567890123")).toBe("2345 6789 0123");
+    expect(formatIndianAadhaar("234567890123", { masked: true })).toBe("XXXX XXXX 0123");
+  });
+
+  it("renders localized Indian state Select preset and FormField validation in English and Hindi", () => {
+    const { rerender } = render(
+      <HobiProvider locale="en-IN">
+        <FormField label="State" validMessage="Verified">
+          <Select preset="indian-states" placeholder="Choose state" defaultValue="" />
+        </FormField>
+      </HobiProvider>,
+    );
+
+    const enSelect = screen.getByRole("combobox", { name: "State" });
+    expect(within(enSelect).getByRole("option", { name: "Uttar Pradesh" })).toBeInTheDocument();
+    expect(screen.getByText("Verified")).toBeInTheDocument();
+
+    rerender(
+      <HobiProvider locale="hi-IN">
+        <FormField label="राज्य" optional>
+          <Select preset="indian-states" placeholder="राज्य चुनें" defaultValue="" />
+        </FormField>
+        <FormField label="मोबाइल नंबर" required error="अमान्य मोबाइल नंबर">
+          <Input indianFormat="mobile" startAddon="+91" />
+        </FormField>
+      </HobiProvider>,
+    );
+
+    const hiSelect = screen.getByRole("combobox", { name: /राज्य/ });
+    expect(within(hiSelect).getByRole("option", { name: "उत्तर प्रदेश" })).toBeInTheDocument();
+    expect(screen.getByText("(वैकल्पिक)")).toBeInTheDocument();
+    expect(screen.getByRole("alert")).toHaveTextContent("अमान्य मोबाइल नंबर");
   });
 
   it("provides all 36 Indian states and union territories in English and Hindi", () => {
