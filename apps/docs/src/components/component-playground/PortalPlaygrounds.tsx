@@ -418,29 +418,6 @@ export function AccordionPlayground() {
   );
 }
 
-function CardMediaArtwork() {
-  return (
-    <svg
-      viewBox="0 0 320 200"
-      role="img"
-      aria-label="Hobiqora institutional emblem artwork"
-      style={{ background: "var(--hobiui-color-surface-recessed)", color: "var(--hobiui-color-text-primary)" }}
-    >
-      <defs>
-        <pattern id="hobiui-card-dot-grid" width="16" height="16" patternUnits="userSpaceOnUse">
-          <circle cx="2" cy="2" r="1.1" fill="currentColor" opacity="0.18" />
-        </pattern>
-      </defs>
-      <rect width="320" height="200" fill="url(#hobiui-card-dot-grid)" />
-      <rect x="44" y="34" width="232" height="132" fill="none" stroke="currentColor" strokeOpacity="0.22" strokeWidth="1.5" />
-      <path d="M96 154V92c0-35 28-62 64-62s64 27 64 62v62" fill="none" stroke="currentColor" strokeWidth="2.5" />
-      <line x1="80" y1="154" x2="240" y2="154" stroke="currentColor" strokeWidth="2.5" />
-      <circle cx="160" cy="64" r="8" fill="var(--hobiui-color-accent)" />
-      <circle cx="196" cy="98" r="4" fill="var(--hobiui-color-led-success)" />
-    </svg>
-  );
-}
-
 function CardBadgePreviewInner({
   variant,
   orientation,
@@ -468,7 +445,14 @@ function CardBadgePreviewInner({
         orientation={orientation}
         mediaAspect={mediaMode === "none" ? "auto" : mediaMode}
         interactive={interactive}
-        media={mediaMode !== "none" ? <CardMediaArtwork /> : undefined}
+        media={
+          mediaMode !== "none" ? (
+            <img
+              src="/card-stock.jpg"
+              alt={isHi ? "संस्थागत भवन का वास्तुशिल्प दृश्य" : "Sunlit sandstone pavilion architecture"}
+            />
+          ) : undefined
+        }
         title={isHi ? "डिजिटल प्रमाणपत्र" : "Digital Certificate"}
         description={showDescription ? (isHi ? "तत्काल सत्यापन सेवा" : "Instant verification service") : undefined}
         header={
@@ -526,7 +510,7 @@ export function CardBadgePlayground() {
       orientation !== "vertical" ? `  orientation="${orientation}"` : "",
       mediaMode !== "none" && mediaMode !== "landscape" ? `  mediaAspect="${mediaMode}"` : mediaMode === "landscape" ? `  mediaAspect="landscape"` : "",
       interactive ? "  interactive" : "",
-      mediaMode !== "none" ? `  media={<img src="/certificate-banner.svg" alt="${hi ? "सेवा चित्र" : "Service preview"}" />}` : "",
+      mediaMode !== "none" ? `  media={<img src="/card-stock.jpg" alt="${hi ? "सेवा चित्र" : "Sunlit sandstone pavilion architecture"}" />}` : "",
       `  title="${hi ? "डिजिटल प्रमाणपत्र" : "Digital Certificate"}"`,
       showDescription ? `  description="${hi ? "तत्काल सत्यापन सेवा" : "Instant verification service"}"` : "",
       showBadges ? `  header={<Badge variant="civic" dot>${hi ? "सत्यापित" : "Verified"}</Badge>}` : "",
