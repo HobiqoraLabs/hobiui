@@ -2,7 +2,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--hobiui-space-1) var(--hobiui-space-2);
+  gap: var(--hobiui-space-1) var(--hobiui-density-gap, var(--hobiui-space-2));
   margin: 0;
   padding: 0;
   list-style: none;
@@ -13,7 +13,10 @@
 .hobiui-breadcrumb > ol > li {
   display: inline-flex;
   align-items: center;
-  gap: var(--hobiui-space-2);
+  gap: var(--hobiui-density-gap, var(--hobiui-space-2));
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
 }
 
 .hobiui-breadcrumb > ol > li + li::before {
@@ -23,6 +26,7 @@
   content: "/" / "";
 }
 
+.hobiui-breadcrumb .hobiui-breadcrumb__link,
 .hobiui-breadcrumb > ol > li > a {
   display: inline-flex;
   align-items: center;
@@ -35,17 +39,20 @@
   transition: color var(--hobiui-motion-fast), text-decoration-color var(--hobiui-motion-fast);
 }
 
+.hobiui-breadcrumb .hobiui-breadcrumb__link:hover,
 .hobiui-breadcrumb > ol > li > a:hover {
   color: var(--hobiui-color-accent-text);
   text-decoration-color: var(--hobiui-color-accent-text);
 }
 
+.hobiui-breadcrumb .hobiui-breadcrumb__link:focus-visible,
 .hobiui-breadcrumb > ol > li > a:focus-visible {
   border-radius: var(--hobiui-radius-xs);
   outline: 2px solid var(--hobiui-color-focus);
   outline-offset: 2px;
 }
 
+.hobiui-breadcrumb .hobiui-breadcrumb__link[aria-current="page"],
 .hobiui-breadcrumb > ol > li > a[aria-current="page"] {
   color: var(--hobiui-color-text-strong);
   font-weight: 600;
@@ -53,6 +60,7 @@
 }
 
 @media (forced-colors: active) {
+  .hobiui-breadcrumb .hobiui-breadcrumb__link[aria-current="page"],
   .hobiui-breadcrumb > ol > li > a[aria-current="page"] {
     text-decoration: underline;
   }

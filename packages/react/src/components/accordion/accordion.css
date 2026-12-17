@@ -52,14 +52,32 @@
 }
 
 .hobiui-accordion__panel {
-  padding: var(--hobiui-space-1) var(--hobiui-space-2) var(--hobiui-space-4) calc(16px + var(--hobiui-space-4));
+  padding: var(--hobiui-density-gap, var(--hobiui-space-1)) var(--hobiui-space-2) calc(var(--hobiui-density-pad-y, 6px) * 2.5) calc(16px + var(--hobiui-space-4));
   color: var(--hobiui-color-text-primary);
   font-size: calc(var(--hobiui-font-size-md) * var(--hobiui-indic-optical-scale, 1));
   line-height: var(--hobiui-line-height-body, 1.5);
 }
 
+.hobiui-accordion__item::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.hobiui-accordion__item:not([open])::details-content {
+  block-size: 0;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .hobiui-accordion__chevron {
     transition: transform var(--hobiui-motion-fast);
+  }
+
+  .hobiui-accordion__item::details-content {
+    transition:
+      block-size var(--hobiui-motion-panel, 220ms) ease,
+      content-visibility var(--hobiui-motion-panel, 220ms) ease,
+      display var(--hobiui-motion-panel, 220ms) ease;
+    transition-behavior: allow-discrete;
   }
 }

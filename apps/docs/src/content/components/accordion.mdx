@@ -7,3 +7,12 @@ import { AccordionPlayground } from "../../components/component-playground/Porta
 <h2 id="playground">Playground</h2>
 
 <AccordionPlayground />
+
+<h2 id="props">Props</h2>
+
+`items` accepts `{ id?, title, content, defaultOpen? }[]`. Set `exclusive` to link `<details>` items under a shared generated `name` so opening one item closes the others. Optional `aria-label` labels the wrapper element.
+
+<h2 id="guidance">Guidance</h2>
+
+- Avoid `exclusive` when users may need to compare two disclosure panels side by side.
+- Keep `title` values free of nested heading elements so screen readers announce `<summary>` disclosures accurately.

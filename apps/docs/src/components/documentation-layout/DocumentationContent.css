@@ -39,16 +39,16 @@
 .hobiui-docs-page > p { max-width: var(--hobiui-measure, 68ch); margin: 0; font-size: 1rem; text-wrap: pretty; }
 .hobiui-docs-page ul:not([class*="hobiui-"]) { display: grid; gap: 8px; padding-left: 22px; }
 .hobiui-docs-page :not(pre) > code { color: var(--hobiui-color-brand); font-family: var(--hobiui-font-mono); font-size: .9em; }
-.hobiui-docs-page a:not(.hobiui-button) {
+.hobiui-docs-page a:not(.hobiui-button):not([class*="hobiui-"]):not(.component-playground a) {
   color: var(--hobiui-color-accent-text);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
-.hobiui-docs-page a:not(.hobiui-button):hover {
+.hobiui-docs-page a:not(.hobiui-button):not([class*="hobiui-"]):not(.component-playground a):hover {
   color: var(--hobiui-color-text-strong);
 }
-.hobiui-docs-page a:not(.hobiui-button):focus-visible {
+.hobiui-docs-page a:not(.hobiui-button):not([class*="hobiui-"]):not(.component-playground a):focus-visible {
   outline: 2px solid var(--hobiui-color-focus);
   outline-offset: 2px;
   border-radius: var(--hobiui-radius-xs);

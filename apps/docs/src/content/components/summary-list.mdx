@@ -7,3 +7,12 @@ import { SummaryListPlayground } from "../../components/component-playground/Por
 <h2 id="playground">Playground</h2>
 
 <SummaryListPlayground />
+
+<h2 id="props">Props</h2>
+
+`rows` accepts `{ id?, label, value, mono?, actionLabel?, onAction?, actionHref? }[]` and renders semantic `<dl>`, `<dt>`, and `<dd>` elements. `variant` supports `"hairline"` (default) and `"bordered"`. Values with `mono: true` apply monospace `tabular-nums` alignment.
+
+<h2 id="guidance">Guidance</h2>
+
+- Enable `mono` on Aadhaar, PAN, PIN codes, application IDs, currency, and dates for aligned verification.
+- Provide concise `actionLabel` text (defaulting to `"Change"` / `"बदलें"`) when rows link back to earlier steps.

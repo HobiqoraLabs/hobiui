@@ -409,24 +409,26 @@ export default function HobiUiShell() {
             </button>
             <div className="hobiui-lang-switch" role="group" aria-label={t.languageSwitchLabel}>
               <LanguageIndicIcon size={16} className="hobiui-lang-switch__icon" aria-hidden="true" />
-              <button
-                type="button"
-                lang="en"
-                aria-pressed={lang === "en"}
-                className="hobiui-lang-switch__btn"
-                onClick={() => switchLanguage("en")}
-              >
-                EN
-              </button>
-              <button
-                type="button"
-                lang="hi"
-                aria-pressed={lang === "hi"}
-                className="hobiui-lang-switch__btn"
-                onClick={() => switchLanguage("hi")}
-              >
-                हिं
-              </button>
+              <div className="hobiui-lang-switch__group">
+                <button
+                  type="button"
+                  lang="en"
+                  aria-pressed={lang === "en"}
+                  className="hobiui-lang-switch__btn"
+                  onClick={() => switchLanguage("en")}
+                >
+                  EN
+                </button>
+                <button
+                  type="button"
+                  lang="hi"
+                  aria-pressed={lang === "hi"}
+                  className="hobiui-lang-switch__btn"
+                  onClick={() => switchLanguage("hi")}
+                >
+                  हिं
+                </button>
+              </div>
             </div>
             <button
               className="hobiui-theme-toggle"

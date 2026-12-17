@@ -337,40 +337,80 @@ export function FormFieldPlayground() {
   );
 }
 
-export function AccordionPlayground() {
-  const [exclusive, setExclusive] = useState(true);
+function AccordionPreviewInner({
+  exclusive,
+  firstOpen,
+}: {
+  exclusive: boolean;
+  firstOpen: boolean;
+}) {
   const { locale } = useHobiLocale();
   const isHi = locale.startsWith("hi");
-  const code = `import { Accordion } from "@hobiui/react";\n\n<Accordion\n  ${exclusive ? "exclusive\n  " : ""}items={[\n    { title: "Eligibility", content: "Open to Indian residents.", defaultOpen: true },\n    { title: "Processing time", content: "Typically 7 working days." },\n  ]}\n/>`;
+
+  return (
+    <div style={{ width: "100%" }}>
+      <Accordion
+        key={`${exclusive}-${firstOpen}`}
+        exclusive={exclusive}
+        items={[
+          {
+            title: isHi ? "पात्रता क्या है?" : "Who is eligible?",
+            content: isHi ? "सभी भारतीय निवासी ऑनलाइन आवेदन कर सकते हैं।" : "All Indian residents can apply online.",
+            defaultOpen: firstOpen,
+          },
+          {
+            title: isHi ? "प्रक्रिया में कितना समय लगता है?" : "How long does processing take?",
+            content: isHi ? "सामान्यतः 7 कार्य दिवस।" : "Typically 7 working days.",
+          },
+        ]}
+      />
+    </div>
+  );
+}
+
+export function AccordionPlayground() {
+  const [exclusive, setExclusive] = useState(true);
+  const [firstOpen, setFirstOpen] = useState(true);
+  const { locale } = useHobiLocale();
+  const isHi = locale.startsWith("hi");
+
+  const code = ({ lang }: { lang: "en" | "hi" }) => {
+    const hi = lang === "hi";
+    return `import { Accordion } from "@hobiui/react";
+
+<Accordion${exclusive ? "\n  exclusive" : ""}
+  items={[
+    {
+      title: "${hi ? "पात्रता क्या है?" : "Who is eligible?"}",
+      content: "${hi ? "सभी भारतीय निवासी ऑनलाइन आवेदन कर सकते हैं।" : "All Indian residents can apply online."}",${firstOpen ? "\n      defaultOpen: true," : ""}
+    },
+    {
+      title: "${hi ? "प्रक्रिया में कितना समय लगता है?" : "How long does processing take?"}",
+      content: "${hi ? "सामान्यतः 7 कार्य दिवस।" : "Typically 7 working days."}",
+    },
+  ]}
+/>`;
+  };
 
   return (
     <ComponentPlayground
       title="Accordion"
-      description={isHi ? "नेटिव details/summary आधारित अनुभाग।" : "Native details/summary disclosure group."}
+      description={isHi ? "नेटिव details/summary आधारित अनुभाग।" : "Native details/summary disclosure group with smooth panel transitions."}
       code={code}
       controls={(
-        <label className="component-playground__toggle">
-          <input type="checkbox" checked={exclusive} onChange={(e) => setExclusive(e.currentTarget.checked)} />
-          <span>{isHi ? "एक समय में एक खुला (Exclusive)" : "Exclusive"}</span>
-        </label>
+        <>
+          <label className="component-playground__toggle">
+            <input type="checkbox" checked={exclusive} onChange={(e) => setExclusive(e.currentTarget.checked)} />
+            <span>{isHi ? "एक समय में एक खुला (Exclusive)" : "Exclusive"}</span>
+          </label>
+          <label className="component-playground__toggle">
+            <input type="checkbox" checked={firstOpen} onChange={(e) => setFirstOpen(e.currentTarget.checked)} />
+            <span>{isHi ? "पहला अनुभाग खुला" : "First item open"}</span>
+          </label>
+        </>
       )}
     >
-      <div style={{ width: "100%" }}>
-        <Accordion
-          exclusive={exclusive}
-          items={[
-            {
-              title: isHi ? "पात्रता क्या है?" : "Who is eligible?",
-              content: isHi ? "सभी भारतीय निवासी ऑनलाइन आवेदन कर सकते हैं।" : "All Indian residents can apply online.",
-              defaultOpen: true,
-            },
-            {
-              title: isHi ? "प्रक्रिया में कितना समय लगता है?" : "How long does processing take?",
-              content: isHi ? "सामान्यतः 7 कार्य दिवस।" : "Typically 7 working days.",
-            },
-          ]}
-        />
-      </div>
+      <AccordionPreviewInner exclusive={exclusive} firstOpen={firstOpen} />
     </ComponentPlayground>
   );
 }
@@ -418,8 +458,13 @@ export function CardBadgePlayground() {
   );
 }
 
-export function BreadcrumbPlayground() {
-  const [depth, setDepth] = useState("3");
+function BreadcrumbPreviewInner({
+  depth,
+  onSelectDepth,
+}: {
+  depth: number;
+  onSelectDepth: (nextDepth: number) => void;
+}) {
   const { locale } = useHobiLocale();
   const isHi = locale.startsWith("hi");
 
@@ -429,13 +474,49 @@ export function BreadcrumbPlayground() {
     { label: isHi ? "प्रमाणपत्र" : "Certificates", href: "#certificates" },
     { label: isHi ? "निवास प्रमाण" : "Domicile Record", href: "#domicile" },
   ];
-  const visibleItems = allItems.slice(0, Number(depth));
-  const code = `import { Breadcrumb } from "@hobiui/react";\n\n<Breadcrumb\n  items={[\n${visibleItems.map((item) => `    { label: "${item.label}", href: "${item.href}" },`).join("\n")}\n  ]}\n/>`;
+  const visibleItems = allItems.slice(0, depth);
+
+  return (
+    <div style={{ width: "100%" }}>
+      <Breadcrumb
+        items={visibleItems.map((item, idx) => ({
+          ...item,
+          onClick: () => {
+            if (idx < visibleItems.length - 1) onSelectDepth(idx + 1);
+          },
+        }))}
+      />
+    </div>
+  );
+}
+
+export function BreadcrumbPlayground() {
+  const [depth, setDepth] = useState("3");
+  const { locale } = useHobiLocale();
+  const isHi = locale.startsWith("hi");
+
+  const code = ({ lang }: { lang: "en" | "hi" }) => {
+    const hi = lang === "hi";
+    const items = [
+      { label: hi ? "मुख्य पृष्ठ" : "Home", href: "#home" },
+      { label: hi ? "नागरिक सेवाएं" : "Citizen Services", href: "#services" },
+      { label: hi ? "प्रमाणपत्र" : "Certificates", href: "#certificates" },
+      { label: hi ? "निवास प्रमाण" : "Domicile Record", href: "#domicile" },
+    ].slice(0, Number(depth));
+
+    return `import { Breadcrumb } from "@hobiui/react";
+
+<Breadcrumb
+  items={[
+${items.map((item) => `    { label: "${item.label}", href: "${item.href}" },`).join("\n")}
+  ]}
+/>`;
+  };
 
   return (
     <ComponentPlayground
       title="Breadcrumb"
-      description={isHi ? "पदानुक्रम स्तर की संख्या बदलें।" : "Adjust trail depth to preview hierarchy levels."}
+      description={isHi ? "पदानुक्रम स्तर बदलें या किसी पूर्वज लिंक पर क्लिक करें।" : "Adjust trail depth or click an ancestor link."}
       code={code}
       controls={(
         <label className="component-playground__field">
@@ -448,10 +529,32 @@ export function BreadcrumbPlayground() {
         </label>
       )}
     >
-      <div style={{ width: "100%" }}>
-        <Breadcrumb items={visibleItems.map((item) => ({ ...item, onClick: () => undefined }))} />
-      </div>
+      <BreadcrumbPreviewInner
+        depth={Number(depth)}
+        onSelectDepth={(nextDepth) => setDepth(String(Math.max(2, nextDepth)))}
+      />
     </ComponentPlayground>
+  );
+}
+
+function PaginationPreviewInner({
+  currentPage,
+  totalPages,
+  siblingCount,
+  onPageChange,
+}: {
+  currentPage: number;
+  totalPages: number;
+  siblingCount: number;
+  onPageChange: (nextPage: number) => void;
+}) {
+  return (
+    <Pagination
+      currentPage={currentPage}
+      totalPages={totalPages}
+      siblingCount={siblingCount}
+      onPageChange={onPageChange}
+    />
   );
 }
 
@@ -465,12 +568,19 @@ export function PaginationPlayground() {
   const siblings = Number(siblingCount);
   const clampedPage = Math.min(page, total);
 
-  const code = `import { Pagination } from "@hobiui/react";\n\n<Pagination\n  currentPage={${clampedPage}}\n  totalPages={${total}}\n  siblingCount={${siblings}}\n  onPageChange={setPage}\n/>`;
+  const code = `import { Pagination } from "@hobiui/react";
+
+<Pagination
+  currentPage={${clampedPage}}
+  totalPages={${total}}
+  siblingCount={${siblings}}
+  onPageChange={setPage}
+/>`;
 
   return (
     <ComponentPlayground
       title="Pagination"
-      description={isHi ? "पृष्ठ बदलें और कुल पृष्ठ/एलिप्सिस समायोजित करें।" : "Navigate pages and adjust totalPages or siblingCount."}
+      description={isHi ? "पृष्ठ बदलें और कुल पृष्ठ या एलिप्सिस समायोजित करें।" : "Navigate pages and adjust totalPages or siblingCount."}
       code={code}
       controls={(
         <>
@@ -485,6 +595,7 @@ export function PaginationPlayground() {
           <label className="component-playground__field">
             <span>{isHi ? "निकटवर्ती पृष्ठ" : "Sibling count"}</span>
             <select value={siblingCount} onChange={(e) => setSiblingCount(e.currentTarget.value)}>
+              <option value="0">0</option>
               <option value="1">1</option>
               <option value="2">2</option>
             </select>
@@ -492,7 +603,7 @@ export function PaginationPlayground() {
         </>
       )}
     >
-      <Pagination
+      <PaginationPreviewInner
         currentPage={clampedPage}
         totalPages={total}
         siblingCount={siblings}
@@ -551,27 +662,116 @@ export function StepsPlayground() {
   );
 }
 
-export function SummaryListPlayground() {
+function SummaryListPreviewInner({
+  variant,
+  monoPin,
+  showActions,
+}: {
+  variant: "hairline" | "bordered";
+  monoPin: boolean;
+  showActions: boolean;
+}) {
   const { locale } = useHobiLocale();
   const isHi = locale.startsWith("hi");
-  const code = `import { SummaryList } from "@hobiui/react";\n\n<SummaryList\n  rows={[\n    { label: "Applicant", value: "Aarav Sharma", onAction: () => {} },\n    { label: "State", value: "Uttar Pradesh" },\n  ]}\n/>`;
+  const [altApplicant, setAltApplicant] = useState(false);
+  const [altState, setAltState] = useState(false);
+  const [lastUpdated, setLastUpdated] = useState<string | null>(null);
+
+  const applicantName = altApplicant
+    ? (isHi ? "मीरा नायर" : "Meera Nair")
+    : (isHi ? "आरव शर्मा" : "Aarav Sharma");
+  const stateName = altState
+    ? (isHi ? "महाराष्ट्र" : "Maharashtra")
+    : (isHi ? "उत्तर प्रदेश" : "Uttar Pradesh");
+
+  return (
+    <div style={{ display: "grid", gap: "10px", width: "100%" }}>
+      <SummaryList
+        variant={variant}
+        rows={[
+          {
+            label: isHi ? "आवेदक" : "Applicant",
+            value: applicantName,
+            onAction: showActions
+              ? () => {
+                  setAltApplicant((prev) => !prev);
+                  setLastUpdated(isHi ? "आवेदक अपडेट किया गया" : "Updated Applicant");
+                }
+              : undefined,
+          },
+          {
+            label: isHi ? "राज्य" : "State",
+            value: stateName,
+            onAction: showActions
+              ? () => {
+                  setAltState((prev) => !prev);
+                  setLastUpdated(isHi ? "राज्य अपडेट किया गया" : "Updated State");
+                }
+              : undefined,
+          },
+          {
+            label: isHi ? "पिन कोड" : "PIN Code",
+            value: altState ? "400001" : "226001",
+            mono: monoPin,
+          },
+        ]}
+      />
+      {lastUpdated && (
+        <span className="component-playground__control-note" role="status">
+          {lastUpdated}
+        </span>
+      )}
+    </div>
+  );
+}
+
+export function SummaryListPlayground() {
+  const [variant, setVariant] = useState<"hairline" | "bordered">("hairline");
+  const [monoPin, setMonoPin] = useState(true);
+  const [showActions, setShowActions] = useState(true);
+  const { locale } = useHobiLocale();
+  const isHi = locale.startsWith("hi");
+
+  const code = ({ lang }: { lang: "en" | "hi" }) => {
+    const hi = lang === "hi";
+    const actionProp = showActions ? ", onAction: () => {}" : "";
+    return `import { SummaryList } from "@hobiui/react";
+
+<SummaryList${variant !== "hairline" ? `\n  variant="${variant}"` : ""}
+  rows={[
+    { label: "${hi ? "आवेदक" : "Applicant"}", value: "${hi ? "आरव शर्मा" : "Aarav Sharma"}"${actionProp} },
+    { label: "${hi ? "राज्य" : "State"}", value: "${hi ? "उत्तर प्रदेश" : "Uttar Pradesh"}"${actionProp} },
+    { label: "${hi ? "पिन कोड" : "PIN Code"}", value: "226001"${monoPin ? ", mono: true" : ""} },
+  ]}
+/>`;
+  };
 
   return (
     <ComponentPlayground
       title="SummaryList"
-      description={isHi ? "अंतिम सबमिशन से पहले विवरण जांचें।" : "Review submitted details with inline edit triggers."}
+      description={isHi ? "विवरण जांचें, बॉर्डर रूप बदलें या “बदलें” बटन पर क्लिक करें।" : "Review structured rows, toggle variant or monospace PIN, and trigger Change actions."}
       code={code}
-      controls={<span className="component-playground__control-note">{isHi ? "पंक्तियाँ समीक्षा के लिए हैं।" : "Structured key-value rows."}</span>}
+      controls={(
+        <>
+          <label className="component-playground__field">
+            <span>{isHi ? "रूप" : "Variant"}</span>
+            <select value={variant} onChange={(e) => setVariant(e.currentTarget.value as "hairline" | "bordered")}>
+              <option value="hairline">hairline</option>
+              <option value="bordered">bordered</option>
+            </select>
+          </label>
+          <label className="component-playground__toggle">
+            <input type="checkbox" checked={monoPin} onChange={(e) => setMonoPin(e.currentTarget.checked)} />
+            <span>{isHi ? "मोनोस्पेस पिन" : "Mono PIN"}</span>
+          </label>
+          <label className="component-playground__toggle">
+            <input type="checkbox" checked={showActions} onChange={(e) => setShowActions(e.currentTarget.checked)} />
+            <span>{isHi ? "बदलें बटन दिखाएं" : "Show actions"}</span>
+          </label>
+        </>
+      )}
     >
-      <div style={{ width: "100%" }}>
-        <SummaryList
-          rows={[
-            { label: isHi ? "आवेदक" : "Applicant", value: isHi ? "आरव शर्मा" : "Aarav Sharma", onAction: () => undefined },
-            { label: isHi ? "राज्य" : "State", value: isHi ? "उत्तर प्रदेश" : "Uttar Pradesh", onAction: () => undefined },
-            { label: isHi ? "पिन कोड" : "PIN Code", value: "226001" },
-          ]}
-        />
-      </div>
+      <SummaryListPreviewInner variant={variant} monoPin={monoPin} showActions={showActions} />
     </ComponentPlayground>
   );
 }

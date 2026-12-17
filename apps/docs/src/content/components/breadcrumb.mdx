@@ -7,3 +7,12 @@ import { BreadcrumbPlayground } from "../../components/component-playground/Port
 <h2 id="playground">Playground</h2>
 
 <BreadcrumbPlayground />
+
+<h2 id="props">Props</h2>
+
+`items` accepts `{ label, href, onClick? }[]` and marks the final item as the current page via `aria-current="page"`. Optional `aria-label` overrides the localized default (`"Breadcrumb"` / `"ब्रेडक्रंब"`).
+
+<h2 id="guidance">Guidance</h2>
+
+- Use `Breadcrumb` for hierarchical page location; use [Tabs](?page=tabs) to switch views within the same page.
+- Keep the final current-page item visible and never truncate it.
