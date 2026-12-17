@@ -188,7 +188,7 @@ describe("Content, navigation, and feedback components", () => {
       </HobiProvider>,
     );
 
-    expect(screen.getByText("आवेदन सारांश").closest("section")).toHaveClass("hobiui-card--hairline");
+    expect(screen.getByText("आवेदन सारांश").closest("article")).toHaveClass("hobiui-card--hairline");
     expect(screen.getByText("₹1,45,000.00")).toHaveClass("hobiui-summary-list__value--mono");
     expect(screen.getByText("02")).toBeInTheDocument();
     expect(screen.getByText("03")).toBeInTheDocument();

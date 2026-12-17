@@ -2,9 +2,13 @@ import type { HTMLAttributes, ReactNode } from "react";
 import "./card.css";
 
 export type CardVariant = "default" | "subtle" | "elevated" | "hairline";
+export type CardOrientation = "vertical" | "horizontal";
+export type CardMediaAspect = "auto" | "landscape" | "portrait" | "square";
 
 export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
   variant?: CardVariant;
+  orientation?: CardOrientation;
+  mediaAspect?: CardMediaAspect;
   interactive?: boolean;
   title?: ReactNode;
   description?: ReactNode;
@@ -14,9 +18,11 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
   children?: ReactNode;
 }
 
-/** Editorial structural container with hairline borders and optional media/header/footer bands. */
+/** Editorial structural container with hairline borders, container-responsive orientation, and optional media/header/footer bands. */
 export function Card({
   variant = "default",
+  orientation = "vertical",
+  mediaAspect = "auto",
   interactive = false,
   title,
   description,
@@ -30,24 +36,39 @@ export function Card({
   const classes = [
     "hobiui-card",
     variant !== "default" ? `hobiui-card--${variant}` : "",
+    orientation === "horizontal" ? "hobiui-card--horizontal" : "",
     interactive ? "hobiui-card--interactive" : "",
     className,
   ]
     .filter(Boolean)
     .join(" ");
 
+  const hasHeader = Boolean(header || title || description);
+  const hasMain = Boolean(hasHeader || children || footer);
+
   return (
-    <section {...props} className={classes}>
-      {media && <div className="hobiui-card__media">{media}</div>}
-      {(header || title || description) && (
-        <header className="hobiui-card__header">
-          {header}
-          {title && <h3 className="hobiui-card__title">{title}</h3>}
-          {description && <p className="hobiui-card__description">{description}</p>}
-        </header>
-      )}
-      {children && <div className="hobiui-card__body">{children}</div>}
-      {footer && <footer className="hobiui-card__footer">{footer}</footer>}
-    </section>
+    <article
+      {...props}
+      className={classes}
+      data-orientation={orientation}
+      data-media-aspect={media ? mediaAspect : undefined}
+    >
+      <div className="hobiui-card__frame">
+        {media && <div className="hobiui-card__media">{media}</div>}
+        {hasMain && (
+          <div className="hobiui-card__main">
+            {hasHeader && (
+              <header className="hobiui-card__header">
+                {header}
+                {title && <h3 className="hobiui-card__title">{title}</h3>}
+                {description && <p className="hobiui-card__description">{description}</p>}
+              </header>
+            )}
+            {children && <div className="hobiui-card__body">{children}</div>}
+            {footer && <footer className="hobiui-card__footer">{footer}</footer>}
+          </div>
+        )}
+      </div>
+    </article>
   );
 }

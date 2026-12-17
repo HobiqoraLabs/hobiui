@@ -4,12 +4,29 @@
   max-height: min(740px, calc(100dvh - 32px));
   margin: auto;
   padding: 0;
-  overflow: auto;
   border: 1px solid var(--hobiui-color-border-strong);
   border-radius: var(--hobiui-radius-control);
   background: var(--hobiui-color-surface-elevated);
   color: var(--hobiui-color-text-primary);
   box-shadow: var(--hobiui-shadow-panel);
+}
+
+.hobiui-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.hobiui-dialog--sm {
+  width: min(400px, calc(100vw - 32px));
+}
+
+.hobiui-dialog--lg {
+  width: min(720px, calc(100vw - 32px));
+}
+
+.hobiui-dialog--danger {
+  box-shadow: inset 0 3px 0 0 var(--hobiui-color-error), var(--hobiui-shadow-panel);
 }
 
 .hobiui-dialog:modal {
@@ -25,10 +42,11 @@
 
 .hobiui-dialog__header {
   display: flex;
+  flex: 0 0 auto;
   align-items: flex-start;
   justify-content: space-between;
   gap: var(--hobiui-space-4);
-  padding: var(--hobiui-space-5) var(--hobiui-space-6);
+  padding: calc(var(--hobiui-density-pad-y, 6px) * 3) calc(var(--hobiui-density-pad-x, 16px) * 1.4);
   border-bottom: 1px solid var(--hobiui-color-border-hairline);
 }
 
@@ -47,7 +65,7 @@
 
 .hobiui-dialog__heading p {
   margin: 4px 0 0;
-  color: var(--hobiui-color-text-muted);
+  color: var(--hobiui-color-text-secondary);
   font-size: calc(var(--hobiui-font-size-sm) * var(--hobiui-indic-optical-scale, 1));
   line-height: var(--hobiui-line-height-body, 1.5);
 }
@@ -69,17 +87,22 @@
 }
 
 .hobiui-dialog__body {
-  padding: var(--hobiui-space-5) var(--hobiui-space-6);
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: calc(var(--hobiui-density-pad-y, 6px) * 3) calc(var(--hobiui-density-pad-x, 16px) * 1.4);
   font-size: calc(var(--hobiui-font-size-md) * var(--hobiui-indic-optical-scale, 1));
   line-height: var(--hobiui-line-height-body, 1.5);
 }
 
 .hobiui-dialog__footer {
   display: flex;
+  flex: 0 0 auto;
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: var(--hobiui-space-2);
-  padding: var(--hobiui-space-4) var(--hobiui-space-6);
+  padding: calc(var(--hobiui-density-pad-y, 6px) * 2.5) calc(var(--hobiui-density-pad-x, 16px) * 1.4);
   border-top: 1px solid var(--hobiui-color-border-hairline);
   background: var(--hobiui-color-surface-recessed);
 }

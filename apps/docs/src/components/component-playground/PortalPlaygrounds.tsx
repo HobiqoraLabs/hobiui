@@ -28,6 +28,9 @@ import {
   Textarea,
   ToastRegion,
   type AlertVariant,
+  type CardMediaAspect,
+  type CardOrientation,
+  type CardVariant,
   type SpinnerSize,
   type TextareaSize,
   type ToastItem,
@@ -415,45 +418,199 @@ export function AccordionPlayground() {
   );
 }
 
+function CardMediaArtwork() {
+  return (
+    <svg
+      viewBox="0 0 320 200"
+      role="img"
+      aria-label="Hobiqora institutional emblem artwork"
+      style={{ background: "var(--hobiui-color-surface-recessed)", color: "var(--hobiui-color-text-primary)" }}
+    >
+      <defs>
+        <pattern id="hobiui-card-dot-grid" width="16" height="16" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1.1" fill="currentColor" opacity="0.18" />
+        </pattern>
+      </defs>
+      <rect width="320" height="200" fill="url(#hobiui-card-dot-grid)" />
+      <rect x="44" y="34" width="232" height="132" fill="none" stroke="currentColor" strokeOpacity="0.22" strokeWidth="1.5" />
+      <path d="M96 154V92c0-35 28-62 64-62s64 27 64 62v62" fill="none" stroke="currentColor" strokeWidth="2.5" />
+      <line x1="80" y1="154" x2="240" y2="154" stroke="currentColor" strokeWidth="2.5" />
+      <circle cx="160" cy="64" r="8" fill="var(--hobiui-color-accent)" />
+      <circle cx="196" cy="98" r="4" fill="var(--hobiui-color-led-success)" />
+    </svg>
+  );
+}
+
+function CardBadgePreviewInner({
+  variant,
+  orientation,
+  mediaMode,
+  showBadges,
+  showDescription,
+  showFooter,
+  interactive,
+}: {
+  variant: CardVariant;
+  orientation: CardOrientation;
+  mediaMode: "none" | Exclude<CardMediaAspect, "auto">;
+  showBadges: boolean;
+  showDescription: boolean;
+  showFooter: boolean;
+  interactive: boolean;
+}) {
+  const { locale } = useHobiLocale();
+  const isHi = locale.startsWith("hi");
+
+  return (
+    <div style={orientation === "vertical" && mediaMode === "portrait" ? { width: "100%", maxWidth: "360px" } : { width: "100%" }}>
+      <Card
+        variant={variant}
+        orientation={orientation}
+        mediaAspect={mediaMode === "none" ? "auto" : mediaMode}
+        interactive={interactive}
+        media={mediaMode !== "none" ? <CardMediaArtwork /> : undefined}
+        title={isHi ? "डिजिटल प्रमाणपत्र" : "Digital Certificate"}
+        description={showDescription ? (isHi ? "तत्काल सत्यापन सेवा" : "Instant verification service") : undefined}
+        header={
+          showBadges ? (
+            <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+              <Badge variant="civic" dot>
+                <CitizenServicesIcon size={13} aria-hidden="true" />
+                {isHi ? "सत्यापित" : "Verified"}
+              </Badge>
+              <Badge variant="accent">
+                <RupeeIcon size={13} aria-hidden="true" />
+                {isHi ? "निःशुल्क" : "Free"}
+              </Badge>
+              <Badge variant="neutral" mono>
+                DOC-v1
+              </Badge>
+            </div>
+          ) : undefined
+        }
+        footer={
+          showFooter ? (
+            <>
+              <Button variant="signal" size="sm">
+                {isHi ? "आवेदन करें" : "Apply now"}
+              </Button>
+              <Button variant="hairline" size="sm">
+                {isHi ? "विवरण" : "Details"}
+              </Button>
+            </>
+          ) : undefined
+        }
+      >
+        {isHi ? "अपने प्रमाणपत्र सुरक्षित रूप से डाउनलोड करें।" : "Download digitally signed citizen records."}
+      </Card>
+    </div>
+  );
+}
+
 export function CardBadgePlayground() {
   const { locale } = useHobiLocale();
   const isHi = locale.startsWith("hi");
-  const code = `import { Badge, Button, Card } from "@hobiui/react";\n\n<Card\n  title="Digital Certificate"\n  description="Instant verification"\n  header={<Badge variant="civic">Verified</Badge>}\n  footer={<Button size="sm">Apply</Button>}\n>\n  Download digitally signed documents.\n</Card>`;
+  const [variant, setVariant] = useState<CardVariant>("default");
+  const [orientation, setOrientation] = useState<CardOrientation>("vertical");
+  const [mediaMode, setMediaMode] = useState<"none" | Exclude<CardMediaAspect, "auto">>("landscape");
+  const [showBadges, setShowBadges] = useState(true);
+  const [showDescription, setShowDescription] = useState(true);
+  const [showFooter, setShowFooter] = useState(true);
+  const [interactive, setInteractive] = useState(true);
+
+  const code = ({ lang }: { lang: "en" | "hi" }) => {
+    const hi = lang === "hi";
+    const imports = [showBadges ? "Badge" : "", showFooter ? "Button" : "", "Card"].filter(Boolean).join(", ");
+    const props = [
+      variant !== "default" ? `  variant="${variant}"` : "",
+      orientation !== "vertical" ? `  orientation="${orientation}"` : "",
+      mediaMode !== "none" && mediaMode !== "landscape" ? `  mediaAspect="${mediaMode}"` : mediaMode === "landscape" ? `  mediaAspect="landscape"` : "",
+      interactive ? "  interactive" : "",
+      mediaMode !== "none" ? `  media={<img src="/certificate-banner.svg" alt="${hi ? "सेवा चित्र" : "Service preview"}" />}` : "",
+      `  title="${hi ? "डिजिटल प्रमाणपत्र" : "Digital Certificate"}"`,
+      showDescription ? `  description="${hi ? "तत्काल सत्यापन सेवा" : "Instant verification service"}"` : "",
+      showBadges ? `  header={<Badge variant="civic" dot>${hi ? "सत्यापित" : "Verified"}</Badge>}` : "",
+      showFooter ? `  footer={<Button size="sm">${hi ? "आवेदन करें" : "Apply now"}</Button>}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    return `import { ${imports} } from "@hobiui/react";
+
+<Card
+${props}
+>
+  ${hi ? "अपने प्रमाणपत्र सुरक्षित रूप से डाउनलोड करें।" : "Download digitally signed citizen records."}
+</Card>`;
+  };
 
   return (
     <ComponentPlayground
       title={isHi ? "Card व Badge" : "Card & Badge"}
-      description={isHi ? "विभिन्न बैज रंगों के साथ कार्ड।" : "Institutional card with semantic civic and saffron badges."}
+      description={
+        isHi
+          ? "वर्टिकल या हॉरिज़ॉन्टल लेआउट, मीडिया अनुपात, वैकल्पिक विवरण और एक्शन बटन संयोजित करें।"
+          : "Compose vertical or horizontal frames with optional media ratios, badges, descriptions, and footer actions."
+      }
       code={code}
       controls={(
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
-          <Badge variant="neutral">neutral</Badge>
-          <Badge variant="brand">brand</Badge>
-          <Badge variant="accent">accent</Badge>
-          <Badge variant="civic">civic</Badge>
-        </div>
+        <>
+          <label className="component-playground__field">
+            <span>{isHi ? "वेरिएंट" : "Variant"}</span>
+            <select value={variant} onChange={(e) => setVariant(e.currentTarget.value as CardVariant)}>
+              <option value="default">default</option>
+              <option value="subtle">subtle</option>
+              <option value="elevated">elevated</option>
+              <option value="hairline">hairline</option>
+            </select>
+          </label>
+          <label className="component-playground__field">
+            <span>{isHi ? "अभिविन्यास" : "Orientation"}</span>
+            <select value={orientation} onChange={(e) => setOrientation(e.currentTarget.value as CardOrientation)}>
+              <option value="vertical">{isHi ? "vertical (पोर्ट्रेट)" : "vertical"}</option>
+              <option value="horizontal">{isHi ? "horizontal (लैंडस्केप)" : "horizontal"}</option>
+            </select>
+          </label>
+          <label className="component-playground__field">
+            <span>{isHi ? "मीडिया अनुपात" : "Media"}</span>
+            <select
+              value={mediaMode}
+              onChange={(e) => setMediaMode(e.currentTarget.value as "none" | Exclude<CardMediaAspect, "auto">)}
+            >
+              <option value="landscape">{isHi ? "landscape (16:9)" : "landscape (16:9)"}</option>
+              <option value="portrait">{isHi ? "portrait (4:5)" : "portrait (4:5)"}</option>
+              <option value="square">{isHi ? "square (1:1)" : "square (1:1)"}</option>
+              <option value="none">{isHi ? "कोई मीडिया नहीं (none)" : "none (text only)"}</option>
+            </select>
+          </label>
+          <label className="component-playground__toggle">
+            <input type="checkbox" checked={showBadges} onChange={(e) => setShowBadges(e.currentTarget.checked)} />
+            <span>{isHi ? "हेडर बैज दिखाएं" : "Show header badges"}</span>
+          </label>
+          <label className="component-playground__toggle">
+            <input type="checkbox" checked={showDescription} onChange={(e) => setShowDescription(e.currentTarget.checked)} />
+            <span>{isHi ? "विवरण दिखाएं" : "Show description"}</span>
+          </label>
+          <label className="component-playground__toggle">
+            <input type="checkbox" checked={showFooter} onChange={(e) => setShowFooter(e.currentTarget.checked)} />
+            <span>{isHi ? "एक्शन बटन दिखाएं" : "Show action buttons"}</span>
+          </label>
+          <label className="component-playground__toggle">
+            <input type="checkbox" checked={interactive} onChange={(e) => setInteractive(e.currentTarget.checked)} />
+            <span>{isHi ? "इंटरैक्टिव होवर" : "Interactive hover"}</span>
+          </label>
+        </>
       )}
     >
-      <Card
-        interactive
-        title={isHi ? "डिजिटल प्रमाणपत्र" : "Digital Certificate"}
-        description={isHi ? "तत्काल सत्यापन सेवा" : "Instant verification service"}
-        header={
-          <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
-            <Badge variant="civic">
-              <CitizenServicesIcon size={13} aria-hidden="true" />
-              {isHi ? "सत्यापित" : "Verified"}
-            </Badge>
-            <Badge variant="accent">
-              <RupeeIcon size={13} aria-hidden="true" />
-              {isHi ? "निःशुल्क" : "Free"}
-            </Badge>
-          </div>
-        }
-        footer={<Button size="sm">{isHi ? "आवेदन करें" : "Apply now"}</Button>}
-      >
-        {isHi ? "अपने प्रमाणपत्र सुरक्षित रूप से डाउनलोड करें।" : "Download digitally signed citizen records."}
-      </Card>
+      <CardBadgePreviewInner
+        variant={variant}
+        orientation={orientation}
+        mediaMode={mediaMode}
+        showBadges={showBadges}
+        showDescription={showDescription}
+        showFooter={showFooter}
+        interactive={interactive}
+      />
     </ComponentPlayground>
   );
 }

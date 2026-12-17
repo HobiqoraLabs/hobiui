@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { CheckIcon, SearchIcon } from "../../../icons/src";
 import { Badge } from "../components/badge/Badge";
 import { Button } from "../components/button/Button";
+import { Card } from "../components/card/Card";
 import { ButtonGroup, IconButton, SplitButton } from "../components/button/ButtonPatterns";
 import { Checkbox } from "../components/checkbox/Checkbox";
 import { DataTable } from "../components/data-table/DataTable";
@@ -473,5 +474,57 @@ describe("Dialog and Tooltip", () => {
 
     rerender(<Spinner label="Saving draft" />);
     expect(screen.getByRole("status", { name: "Saving draft" })).toBeInTheDocument();
+  });
+
+  it("supports Card orientation, mediaAspect, and optional slots on an article root", () => {
+    const { container, rerender } = render(
+      <Card
+        orientation="horizontal"
+        mediaAspect="portrait"
+        media={<img src="/demo.png" alt="Demo" />}
+        title="Records Portal"
+        description="Official archive"
+      />,
+    );
+
+    const article = container.querySelector("article.hobiui-card");
+    expect(article).toBeInTheDocument();
+    expect(article).toHaveClass("hobiui-card--horizontal");
+    expect(article).toHaveAttribute("data-orientation", "horizontal");
+    expect(article).toHaveAttribute("data-media-aspect", "portrait");
+    expect(article?.querySelector(".hobiui-card__media")).toBeInTheDocument();
+    expect(article?.querySelector(".hobiui-card__body")).not.toBeInTheDocument();
+    expect(article?.querySelector(".hobiui-card__footer")).not.toBeInTheDocument();
+
+    rerender(<Card title="Text only" />);
+    expect(article?.querySelector(".hobiui-card__media")).not.toBeInTheDocument();
+    expect(article).not.toHaveAttribute("data-media-aspect");
+  });
+
+  it("forwards Dialog size, tone, closedby attributes, and data-autofocus initial focus", () => {
+    render(
+      <Dialog
+        open
+        size="sm"
+        tone="danger"
+        closeOnBackdrop
+        title="Delete workspace"
+        onOpenChange={vi.fn()}
+        footer={
+          <Button variant="hairline" data-autofocus="true">
+            Keep safe
+          </Button>
+        }
+      >
+        <p>Permanent action.</p>
+      </Dialog>,
+    );
+
+    const dialog = screen.getByRole("dialog", { name: "Delete workspace" });
+    expect(dialog).toHaveClass("hobiui-dialog--sm", "hobiui-dialog--danger");
+    expect(dialog).toHaveAttribute("data-size", "sm");
+    expect(dialog).toHaveAttribute("data-tone", "danger");
+    expect(dialog).toHaveAttribute("closedby", "any");
+    expect(screen.getByRole("button", { name: "Keep safe" })).toHaveFocus();
   });
 });

@@ -15,6 +15,8 @@ import {
   type ButtonStatus,
   type ButtonVariant,
   type DataTableColumn,
+  type DialogSize,
+  type DialogTone,
   type HobiDensityMode,
   type HobiRadiusMode,
   type IndianInputFormat,
@@ -605,39 +607,324 @@ export function InputPlayground() {
   );
 }
 
-function DialogPreviewInner({ showDescription }: { showDescription: boolean }) {
+type DialogScenario = "notice" | "signup" | "review";
+
+function DialogPreviewInner({
+  scenario,
+  size,
+  tone,
+  showDescription,
+  closeOnBackdrop,
+  closeOnEscape,
+}: {
+  scenario: DialogScenario;
+  size: DialogSize;
+  tone: DialogTone;
+  showDescription: boolean;
+  closeOnBackdrop: boolean;
+  closeOnEscape: boolean;
+}) {
   const { locale } = useHobiLocale();
   const isHi = locale.startsWith("hi");
   const [open, setOpen] = useState(false);
+  const [lastOutcome, setLastOutcome] = useState<string | null>(null);
+  const [fullName, setFullName] = useState("");
+  const [mobile, setMobile] = useState("");
+  const formId = "playground-dialog-signup-form";
+
+  const copy = {
+    notice: {
+      trigger: isHi ? "महत्वपूर्ण पुष्टि खोलें" : "Open confirmation",
+      title: isHi ? "एक्सेस टोकन रद्द करें?" : "Revoke workspace token?",
+      desc: isHi ? "यह क्रिया तुरंत सभी सक्रिय एकीकरण रोक देगी।" : "This immediately disconnects active webhooks and CLI sessions.",
+      body: isHi
+        ? "टोकन रद्द होने के बाद आपकी टीम को परिनियोजन जारी रखने के लिए नया टोकन बनाना होगा।"
+        : "Once revoked, linked CI pipelines will fail until a replacement token is issued.",
+      cancel: isHi ? "रद्द करें" : "Keep active",
+      confirm: isHi ? "टोकन रद्द करें" : "Revoke token",
+    },
+    signup: {
+      trigger: isHi ? "साइन-अप फ़ॉर्म खोलें" : "Open sign-up dialog",
+      title: isHi ? "सदस्य खाता पंजीकरण" : "Create workspace account",
+      desc: isHi ? "साइन-अप पूरा करने के लिए विवरण दर्ज करें।" : "Enter member details to provision portal access.",
+      cancel: isHi ? "रद्द करें" : "Cancel",
+      confirm: isHi ? "पंजीकरण जमा करें" : "Submit registration",
+    },
+    review: {
+      trigger: isHi ? "लंबा समीक्षा डायलॉग खोलें" : "Open detailed review",
+      title: isHi ? "अनुपालन और डेटा नीति समीक्षा" : "Compliance & Data Policy Review",
+      desc: isHi ? "स्थिर हेडर व फ़ुटर के साथ स्क्रॉल करने योग्य सामग्री।" : "Scrollable multi-section dialog with pinned header and footer.",
+      cancel: isHi ? "बंद करें" : "Close",
+      confirm: isHi ? "स्वीकार करें व आगे बढ़ें" : "Accept & continue",
+    },
+  }[scenario];
 
   return (
-    <>
-      <Button onClick={() => setOpen(true)}>{isHi ? "डायलॉग खोलें" : "Open dialog"}</Button>
+    <div style={{ display: "grid", justifyItems: "center", gap: "8px" }}>
+      <Button variant={tone === "danger" ? "signal" : "tactile"} onClick={() => setOpen(true)}>
+        {copy.trigger}
+      </Button>
+      {lastOutcome && (
+        <span className="component-playground__control-note" role="status">
+          {lastOutcome}
+        </span>
+      )}
       <Dialog
         open={open}
         onOpenChange={setOpen}
-        title={isHi ? "परिवर्तन की समीक्षा करें" : "Review changes"}
-        description={showDescription ? (isHi ? "आगे बढ़ने से पहले विवरण जांच लें।" : "Check the details before continuing.") : undefined}
-        footer={<Button variant="hairline" onClick={() => setOpen(false)}>{isHi ? "बंद करें" : "Close"}</Button>}
+        size={size}
+        tone={tone}
+        closeOnBackdrop={closeOnBackdrop}
+        closeOnEscape={closeOnEscape}
+        title={copy.title}
+        description={showDescription ? copy.desc : undefined}
+        footer={
+          scenario === "signup" ? (
+            <>
+              <Button variant="hairline" onClick={() => setOpen(false)}>
+                {copy.cancel}
+              </Button>
+              <Button form={formId} type="submit" variant={tone === "danger" ? "signal" : "solid"}>
+                {copy.confirm}
+              </Button>
+            </>
+          ) : (
+            <>
+              <Button
+                variant="hairline"
+                autoFocus={tone === "danger"}
+                data-autofocus={tone === "danger" ? "true" : undefined}
+                onClick={() => setOpen(false)}
+              >
+                {copy.cancel}
+              </Button>
+              <Button
+                variant={tone === "danger" ? "signal" : "solid"}
+                onClick={() => {
+                  setLastOutcome(isHi ? `${copy.title} — स्वीकृत` : `${copy.title} — confirmed`);
+                  setOpen(false);
+                }}
+              >
+                {copy.confirm}
+              </Button>
+            </>
+          )
+        }
       >
-        {isHi ? "सहेजने के बाद आपकी पोर्टल सेटिंग्स तुरंत लागू हो जाएंगी।" : "Changes to your settings will be applied after you save."}
+        {scenario === "notice" && <p style={{ margin: 0 }}>{copy.body}</p>}
+        {scenario === "signup" && (
+          <form
+            id={formId}
+            style={{ display: "grid", gap: "12px" }}
+            onSubmit={(event) => {
+              event.preventDefault();
+              setLastOutcome(
+                isHi
+                  ? `पंजीकरण प्राप्त: ${fullName || "अतिथि"}`
+                  : `Registration submitted for ${fullName || "Member"}`,
+              );
+              setFullName("");
+              setMobile("");
+              setOpen(false);
+            }}
+          >
+            <label style={{ display: "grid", gap: "4px", fontSize: "0.875rem", fontWeight: 600 }}>
+              <span>{isHi ? "पूरा नाम" : "Full name"}</span>
+              <Input
+                autoFocus
+                data-autofocus="true"
+                required
+                placeholder={isHi ? "अमन सिंह" : "Ananya Sharma"}
+                value={fullName}
+                onChange={(e) => setFullName(e.currentTarget.value)}
+              />
+            </label>
+            <label style={{ display: "grid", gap: "4px", fontSize: "0.875rem", fontWeight: 600 }}>
+              <span>{isHi ? "मोबाइल नंबर" : "Mobile number"}</span>
+              <Input
+                indianFormat="mobile"
+                required
+                placeholder="+91 98765 43210"
+                value={mobile}
+                onChange={(e) => setMobile(e.currentTarget.value)}
+              />
+            </label>
+            <Checkbox label={isHi ? "मैं सेवा की शर्तों से सहमत हूँ।" : "I confirm the member directory policy."} defaultChecked />
+          </form>
+        )}
+        {scenario === "review" && (
+          <div style={{ display: "grid", gap: "12px" }}>
+            <p style={{ margin: 0 }}>
+              {isHi
+                ? "1. ऑडिट लॉग और रिकॉर्ड प्रतिधारण: सभी अनुमोदन अनुरोध समय-चिह्न और विभाग कोड के साथ सुरक्षित रखे जाते हैं।"
+                : "1. Audit Retention: Every approval event is recorded with timestamp, actor ID, and workspace jurisdiction."}
+            </p>
+            <p style={{ margin: 0 }}>
+              {isHi
+                ? "2. डेटा निवास: सभी नागरिक व संस्थागत दस्तावेज़ एन्क्रिप्टेड क्षेत्रीय संग्रहण में ही रहते हैं।"
+                : "2. Data Residency: Uploaded verification artifacts remain inside encrypted regional storage clusters."}
+            </p>
+            <p style={{ margin: 0 }}>
+              {isHi
+                ? "3. अभिगम नियंत्रण: संवेदनशील संचालन के लिए दोहरी स्वीकृति और स्पष्ट ESC/फ़ॉर्म रद्दीकरण नियम लागू हैं।"
+                : "3. Access Controls: Privileged updates enforce session validation, safe cancel focus, and explicit confirmation."}
+            </p>
+            <p style={{ margin: 0 }}>
+              {isHi
+                ? "4. निरंतर निगरानी: लंबी सामग्री होने पर भी ऊपरी शीर्षक और निचले एक्शन बटन हमेशा दृश्यमान रहते हैं।"
+                : "4. Scroll Containment: Even with lengthy checklists, header ESC control and footer actions stay pinned in view."}
+            </p>
+            <Checkbox label={isHi ? "मैंने उपरोक्त सभी नीति बिंदु पढ़ लिए हैं।" : "I have reviewed all compliance sections."} />
+          </div>
+        )}
       </Dialog>
-    </>
+    </div>
   );
 }
 
 export function DialogPlayground() {
+  const { locale } = useHobiLocale();
+  const isHi = locale.startsWith("hi");
+  const [scenario, setScenario] = useState<DialogScenario>("signup");
+  const [size, setSize] = useState<DialogSize>("md");
+  const [tone, setTone] = useState<DialogTone>("default");
   const [showDescription, setShowDescription] = useState(true);
-  const code = `import { useState } from "react";\nimport { Button, Dialog } from "@hobiui/react";\n\nfunction DialogExample() {\n  const [open, setOpen] = useState(false);\n\n  return (\n    <>\n      <Button onClick={() => setOpen(true)}>Open dialog</Button>\n      <Dialog\n        open={open}\n        onOpenChange={setOpen}\n        title="Review changes"${showDescription ? '\n        description="Check the details before continuing."' : ""}\n        footer={<Button variant="hairline" onClick={() => setOpen(false)}>Close</Button>}\n      >\n        Changes to your settings will be applied after you save.\n      </Dialog>\n    </>\n  );\n}`;
+  const [closeOnBackdrop, setCloseOnBackdrop] = useState(false);
+  const [closeOnEscape, setCloseOnEscape] = useState(true);
+
+  const handleScenarioChange = (next: DialogScenario) => {
+    setScenario(next);
+    if (next === "notice") {
+      setSize("sm");
+      setTone("danger");
+    } else if (next === "signup") {
+      setSize("md");
+      setTone("default");
+    } else {
+      setSize("lg");
+      setTone("default");
+    }
+  };
+
+  const code = ({ lang }: { lang: PreviewLang }) => {
+    const hi = lang === "hi";
+    const extraProps = [
+      size !== "md" ? `\n        size="${size}"` : "",
+      tone !== "default" ? `\n        tone="${tone}"` : "",
+      closeOnBackdrop ? "\n        closeOnBackdrop" : "",
+      !closeOnEscape ? "\n        closeOnEscape={false}" : "",
+    ].join("");
+
+    if (scenario === "signup") {
+      return `import { useState } from "react";
+import { Button, Dialog, Input } from "@hobiui/react";
+
+function SignupDialogExample() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>${hi ? "साइन-अप फ़ॉर्म खोलें" : "Open sign-up dialog"}</Button>
+      <Dialog
+        open={open}
+        onOpenChange={setOpen}${extraProps}
+        title="${hi ? "सदस्य खाता पंजीकरण" : "Create workspace account"}"${showDescription ? `\n        description="${hi ? "साइन-अप पूरा करने के लिए विवरण दर्ज करें।" : "Enter member details to provision portal access."}"` : ""}
+        footer={
+          <>
+            <Button variant="hairline" onClick={() => setOpen(false)}>${hi ? "रद्द करें" : "Cancel"}</Button>
+            <Button form="signup-form" type="submit">${hi ? "पंजीकरण जमा करें" : "Submit registration"}</Button>
+          </>
+        }
+      >
+        <form id="signup-form" onSubmit={(e) => { e.preventDefault(); setOpen(false); }}>
+          <Input autoFocus required placeholder="${hi ? "पूरा नाम" : "Full name"}" />
+        </form>
+      </Dialog>
+    </>
+  );
+}`;
+    }
+
+    const title = scenario === "notice"
+      ? (hi ? "एक्सेस टोकन रद्द करें?" : "Revoke workspace token?")
+      : (hi ? "अनुपालन और डेटा नीति समीक्षा" : "Compliance & Data Policy Review");
+    const desc = scenario === "notice"
+      ? (hi ? "यह क्रिया तुरंत सभी सक्रिय एकीकरण रोक देगी।" : "This immediately disconnects active webhooks and CLI sessions.")
+      : (hi ? "स्थिर हेडर व फ़ुटर के साथ स्क्रॉल करने योग्य सामग्री।" : "Scrollable multi-section dialog with pinned header and footer.");
+    const bodyText = scenario === "notice"
+      ? (hi ? "टोकन रद्द होने के बाद आपकी टीम को नया टोकन बनाना होगा।" : "Linked CI pipelines will fail until a replacement token is issued.")
+      : (hi ? "समीक्षा के बाद नीचे दिए गए बटन से पुष्टि करें।" : "Review every policy section before accepting.");
+
+    return `import { useState } from "react";
+import { Button, Dialog } from "@hobiui/react";
+
+function DialogExample() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>${hi ? "डायलॉग खोलें" : "Open dialog"}</Button>
+      <Dialog
+        open={open}
+        onOpenChange={setOpen}${extraProps}
+        title="${title}"${showDescription ? `\n        description="${desc}"` : ""}
+        footer={
+          <>
+            <Button variant="hairline" onClick={() => setOpen(false)}>${hi ? "रद्द करें" : "Cancel"}</Button>
+            <Button variant="${tone === "danger" ? "signal" : "solid"}" onClick={() => setOpen(false)}>${hi ? "पुष्टि करें" : "Confirm"}</Button>
+          </>
+        }
+      >
+        ${bodyText}
+      </Dialog>
+    </>
+  );
+}`;
+  };
 
   return (
     <ComponentPlayground
       title="Dialog"
-      description="Native top-layer modal with ESC keycap trigger, backdrop pointer guard, and scroll containment."
+      description={
+        isHi
+          ? "आकार (sm/md/lg), टोन, स्थिर हेडर/फ़ुटर और साइन-अप व चेतावनी परिदृश्य जांचें।"
+          : "Native top-layer modal supporting size presets, danger tone, pinned scrolling, sign-up forms, and ESC/backdrop rules."
+      }
       code={code}
-      controls={<ToggleControl label="Show description" checked={showDescription} onChange={setShowDescription} />}
+      controls={(
+        <>
+          <SelectControl
+            label={isHi ? "परिदृश्य (Scenario)" : "Scenario"}
+            value={scenario}
+            options={["signup", "notice", "review"]}
+            onChange={(v) => handleScenarioChange(v as DialogScenario)}
+          />
+          <SelectControl
+            label={isHi ? "आकार (Size)" : "Size"}
+            value={size}
+            options={["sm", "md", "lg"]}
+            onChange={(v) => setSize(v as DialogSize)}
+          />
+          <SelectControl
+            label={isHi ? "टोन (Tone)" : "Tone"}
+            value={tone}
+            options={["default", "danger"]}
+            onChange={(v) => setTone(v as DialogTone)}
+          />
+          <ToggleControl label={isHi ? "विवरण दिखाएं" : "Show description"} checked={showDescription} onChange={setShowDescription} />
+          <ToggleControl label={isHi ? "बैकड्रॉप क्लिक से बंद" : "Close on backdrop"} checked={closeOnBackdrop} onChange={setCloseOnBackdrop} />
+          <ToggleControl label={isHi ? "Escape से बंद" : "Close on Escape"} checked={closeOnEscape} onChange={setCloseOnEscape} />
+        </>
+      )}
     >
-      <DialogPreviewInner showDescription={showDescription} />
+      <DialogPreviewInner
+        scenario={scenario}
+        size={size}
+        tone={tone}
+        showDescription={showDescription}
+        closeOnBackdrop={closeOnBackdrop}
+        closeOnEscape={closeOnEscape}
+      />
     </ComponentPlayground>
   );
 }

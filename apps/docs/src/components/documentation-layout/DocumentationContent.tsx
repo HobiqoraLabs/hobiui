@@ -39,7 +39,9 @@ export function DocumentationOutline({
 
   useEffect(() => {
     const article = document.querySelector(".hobiui-docs-page");
-    const headingElements = Array.from(article?.querySelectorAll<HTMLHeadingElement>("h2[id]") ?? []);
+    const headingElements = Array.from(
+      article?.querySelectorAll<HTMLHeadingElement>("h2[id]") ?? [],
+    ).filter((heading) => !heading.closest(".component-playground__preview, dialog"));
     const nextHeadings = headingElements.map((heading) => ({
       id: heading.id,
       label: heading.textContent?.trim() ?? heading.id,

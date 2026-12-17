@@ -6,10 +6,14 @@ import {
   type KeyboardEvent,
   type PointerEvent,
   type ReactNode,
+  type RefObject,
 } from "react";
 import { Button } from "../button/Button";
 import { useHobiLocale } from "../provider/HobiProvider";
 import "./dialog.css";
+
+export type DialogSize = "sm" | "md" | "lg";
+export type DialogTone = "default" | "danger";
 
 export interface DialogProps
   extends Omit<
@@ -20,6 +24,9 @@ export interface DialogProps
   title: ReactNode;
   description?: ReactNode;
   footer?: ReactNode;
+  size?: DialogSize;
+  tone?: DialogTone;
+  initialFocusRef?: RefObject<HTMLElement | null>;
   closeLabel?: string;
   closeOnEscape?: boolean;
   closeOnBackdrop?: boolean;
@@ -33,6 +40,9 @@ export function Dialog({
   title,
   description,
   footer,
+  size = "md",
+  tone = "default",
+  initialFocusRef,
   closeLabel,
   closeOnEscape = true,
   closeOnBackdrop = false,
@@ -52,9 +62,15 @@ export function Dialog({
     const dialog = dialogRef.current;
     if (!dialog) return;
 
-    if (open && !dialog.open) dialog.showModal();
+    if (open && !dialog.open) {
+      dialog.showModal();
+      const target =
+        initialFocusRef?.current ??
+        dialog.querySelector<HTMLElement>("[autofocus], [data-autofocus]");
+      target?.focus();
+    }
     if (!open && dialog.open) dialog.close();
-  }, [open]);
+  }, [initialFocusRef, open]);
 
   const isOutsideDialog = (event: PointerEvent<HTMLDialogElement>, dialog: HTMLDialogElement) => {
     const rect = dialog.getBoundingClientRect();
@@ -81,7 +97,7 @@ export function Dialog({
     }
     const outside = event.target === event.currentTarget && isOutsideDialog(event, event.currentTarget);
     pressedOutsideRef.current = false;
-    if (outside) dialogRef.current?.close();
+    if (outside && dialogRef.current?.open) dialogRef.current.close();
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDialogElement>) => {
@@ -96,17 +112,34 @@ export function Dialog({
     }
   };
 
+  const classes = [
+    "hobiui-dialog",
+    size !== "md" ? `hobiui-dialog--${size}` : "",
+    tone === "danger" ? "hobiui-dialog--danger" : "",
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  const closedBy = closeOnBackdrop ? "any" : closeOnEscape ? "closerequest" : "none";
+
   return (
     <dialog
       {...props}
+      {...({ closedby: closedBy } as Record<string, string>)}
       ref={dialogRef}
-      className={`hobiui-dialog ${className}`.trim()}
+      className={classes}
+      data-size={size}
+      data-tone={tone}
       aria-labelledby={titleId}
       aria-describedby={description ? descriptionId : undefined}
       onCancel={(event) => {
         if (!closeOnEscape) event.preventDefault();
       }}
-      onClose={() => onOpenChange(false)}
+      onClose={() => {
+        if (dialogRef.current) dialogRef.current.returnValue = "";
+        onOpenChange(false);
+      }}
       onKeyDown={handleKeyDown}
       onPointerDown={handlePointerDown}
       onPointerUp={handlePointerUp}

@@ -2,18 +2,24 @@ import { DialogPlayground } from "../../components/component-playground/Componen
 
 # Dialog
 
-`Dialog` renders an accessible top-layer modal backed by the native HTML `<dialog>` element (`showModal()`), pairing an `ESC` hardware keycap close control with `overscroll-behavior: contain` and a two-phase pointerdown/pointerup backdrop guard.
+`Dialog` renders an accessible top-layer modal backed by the native HTML `<dialog>` element (`showModal()`), supporting `sm`/`md`/`lg` widths, `default`/`danger` tones, a pinned header and footer around a scrollable body, `ESC` hardware keycap dismissal, and a two-phase backdrop pointer guard with progressive `closedby` support.
 
 <h2 id="playground">Playground</h2>
 
-Open the dialog, test closing via `Escape` or the `ESC` keycap button, and toggle description visibility.
+Switch scenarios between sign-up forms, destructive confirmation notices, and multi-section reviews, or test `size`, `tone`, `closeOnBackdrop`, and `closeOnEscape`.
 
 <DialogPlayground />
 
-<h2 id="controlled-state">Controlled state</h2>
+<h2 id="props">Props</h2>
 
-Control visibility with `open` and `onOpenChange`. Provide a clear `title` for the dialog's accessible name; `description` connects via `aria-describedby`. Place confirmation actions inside `footer` (using `<Button variant="hairline">` or `<Button variant="signal">`).
+`Dialog` accepts `open`, `onOpenChange`, `title`, `description`, `footer`, `size` (`"sm" | "md" | "lg"`), `tone` (`"default" | "danger"`), `closeLabel`, `closeOnEscape`, and `closeOnBackdrop`. Native `<dialog>` attributes are forwarded directly.
 
 <h2 id="dismissal">Dismissal behavior</h2>
 
-`Escape` closes the dialog by default unless `closeOnEscape={false}` is set. Set `closeOnBackdrop` to allow clicking outside the modal frame to close it (the two-phase `pointerdown` + `click` check prevents accidental closes when dragging text selections outward). Focus automatically returns to the invoking trigger on close.
+`Escape` closes the dialog by default unless `closeOnEscape={false}` is set. Enable `closeOnBackdrop` to allow clicking outside the frame to dismiss (guarded by pointerdown/pointerup bounds checking so outward text selection drags do not accidentally close). On close, native browser focus automatically returns to the invoking trigger.
+
+<h2 id="guidance">Guidance</h2>
+
+- Use `size="sm"` with `tone="danger"` and `autoFocus` on the safe cancel button for irreversible confirmations.
+- Connect a `<form id="...">` inside `children` to a `type="submit"` `<Button form="...">` inside `footer` so primary actions remain pinned on long forms.
+- Avoid `closeOnBackdrop` when unsaved form edits could be discarded accidentally.

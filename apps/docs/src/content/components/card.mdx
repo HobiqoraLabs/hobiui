@@ -2,8 +2,24 @@ import { CardBadgePlayground } from "../../components/component-playground/Porta
 
 # Card & Badge
 
-`Card` groups structured content inside `default`, `hairline`, `subtle`, or `elevated` architectural frames with optional media, header, and footer bands. `Badge` provides high-contrast status and category tags (`neutral`, `info`, `success`, `warning`, `error`, `accent`, `civic`) with optional `6px` `dot` hardware LEDs and `mono` telemetry typography.
+`Card` groups related content inside `default`, `subtle`, `elevated`, or `hairline` frames with container-aware `vertical` or `horizontal` layouts and optional `media`, `header`, `title`, `description`, `children`, and `footer` slots. `Badge` pairs semantic telemetry labels (`neutral`, `brand`, `accent`, `civic`, `info`, `success`, `warning`, `error`) with optional `dot` indicators and `mono` typography.
 
 <h2 id="playground">Playground</h2>
 
+Toggle media aspect ratios, orientation, badges, description, and action buttons to see how `Card` adapts automatically without reserving empty space when slots are omitted.
+
 <CardBadgePlayground />
+
+<h2 id="composition">Composition patterns</h2>
+
+All card slots are independent—omit `media` for text-only cards, omit `description` or `children` for compact summary cards, or pass action buttons inside `footer`. When `orientation="horizontal"` is set, `@container` rules automatically switch cards with media into a split layout above `20rem` and collapse back cleanly on narrow columns.
+
+<h2 id="props">Props</h2>
+
+`Card` supports `variant` (`"default" | "subtle" | "elevated" | "hairline"`), `orientation` (`"vertical" | "horizontal"`), `mediaAspect` (`"auto" | "landscape" | "portrait" | "square"`), `interactive`, `media`, `header`, `title`, `description`, `footer`, and standard `<article>` HTML attributes. `Badge` accepts `variant`, `dot`, `mono`, and `shape`.
+
+<h2 id="guidance">Guidance</h2>
+
+- Keep interactive buttons inside `footer` instead of wrapping the entire card in a `<button>`.
+- Pair `mediaAspect="portrait"` (`4:5`) or `"landscape"` (`16:9`) with descriptive `alt` text on images (`alt=""` for decorative artwork).
+- Density tokens scale card padding automatically between `comfortable` and `compact` modes.

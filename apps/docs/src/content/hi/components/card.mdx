@@ -2,8 +2,24 @@ import { CardBadgePlayground } from "../../../components/component-playground/Po
 
 # Card व Badge
 
-`Card` संबंधित जानकारी को व्यवस्थित (`default`, `hairline`, `subtle`, `elevated`) फ्रेम में प्रस्तुत करता है। `Badge` श्रेणी व स्थिति दिखाने के लिए वर्मिलियन (`accent`), एमराल्ड (`civic`) व हार्डवेयर LED डॉट सहित कई विकल्प देता है।
+`Card` संबंधित सामग्री को `default`, `subtle`, `elevated`, या `hairline` फ्रेम में प्रस्तुत करता है। इसमें कंटेनर-आधारित `vertical` व `horizontal` लेआउट तथा वैकल्पिक `media`, `header`, `title`, `description`, `children` और `footer` स्लॉट मिलते हैं। `Badge` स्थिति व टैग के लिए `dot` संकेतक व `mono` टाइपोग्राफी देता है।
 
 <h2 id="playground">प्लेग्राउंड</h2>
 
+मीडिया अनुपात, अभिविन्यास, बैज, विवरण और एक्शन बटन को चालू/बंद करके देखें कि स्लॉट न होने पर भी `Card` बिना खाली जगह छोड़े कैसे ढलता है।
+
 <CardBadgePlayground />
+
+<h2 id="composition">संयोजन पैटर्न</h2>
+
+सभी कार्ड स्लॉट वैकल्पिक हैं—केवल टेक्स्ट कार्ड के लिए `media` हटाएं, संक्षिप्त कार्ड के लिए `description` या `children` छोड़ें, और प्राथमिक एक्शन बटन `footer` में रखें। `orientation="horizontal"` रखने पर `@container` नियम `20rem` से चौड़े कंटेनर में मीडिया को साइड कॉलम में रखते हैं और छोटे कंटेनर में स्वतः वर्टिकल कर देते हैं।
+
+<h2 id="props">प्रॉप्स</h2>
+
+`Card` में `variant` (`"default" | "subtle" | "elevated" | "hairline"`), `orientation` (`"vertical" | "horizontal"`), `mediaAspect` (`"auto" | "landscape" | "portrait" | "square"`), `interactive`, `media`, `header`, `title`, `description`, `footer` और मानक `<article>` HTML एट्रिब्यूट उपलब्ध हैं। `Badge` में `variant`, `dot`, `mono` और `shape` प्रॉप्स मिलते हैं।
+
+<h2 id="guidance">उपयोग नियम</h2>
+
+- पूरे कार्ड को `<button>` में लपेटने के बजाय इंटरैक्टिव एक्शन बटन `footer` में रखें।
+- चित्रों के साथ सार्थक `alt` टेक्स्ट दें (और सजावटी ग्राफ़िक के लिए `alt=""` रखें)।
+- `comfortable` और `compact` डेंसिटी मोड के बीच कार्ड की पैडिंग स्वतः टोकन से समायोजित होती है।
