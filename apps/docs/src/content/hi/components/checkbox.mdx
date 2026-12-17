@@ -6,9 +6,13 @@ import { CheckboxPlayground } from "../../../components/component-playground/Com
 
 <h2 id="playground">प्लेग्राउंड</h2>
 
-प्रीव्यू में `indeterminate` और `disabled` स्थितियों को बदलकर देखें।
+प्रीव्यू में `indeterminate`, `invalid` और `disabled` स्थितियों को बदलकर देखें।
 
 <CheckboxPlayground />
+
+<h2 id="props">प्रॉप्स</h2>
+
+`label` आवश्यक है। `description` सहायक पाठ जोड़ता है, `indeterminate` मिश्रित चयन स्थिति (`el.indeterminate`) सिंक करता है, और `invalid` त्रुटि के लिए `aria-invalid="true"` सेट करता है। सभी नेटिव `<input type="checkbox">` एट्रीब्यूट (`checked`, `defaultChecked`, `disabled`, `required`) सीधे आगे भेजे जाते हैं।
 
 <h2 id="usage">उपयोग और समूह</h2>
 

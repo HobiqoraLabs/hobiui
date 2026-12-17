@@ -289,6 +289,59 @@
   background: var(--hobiui-color-brand);
   color: var(--hobiui-color-on-brand);
 }
+
+@supports (anchor-name: --a) and (position-anchor: --a) and (anchor-scope: all) {
+  .hobiui-lang-switch {
+    position: relative;
+    isolation: isolate;
+    anchor-scope: --active-seg;
+  }
+
+  .hobiui-lang-switch__icon,
+  .hobiui-lang-switch__btn {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hobiui-lang-switch__btn[aria-pressed="true"] {
+    anchor-name: --active-seg;
+    background: transparent;
+  }
+
+  .hobiui-lang-switch:has(> .hobiui-lang-switch__btn[aria-pressed="true"])::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+    position-anchor: --active-seg;
+    inset-block-start: anchor(self-start);
+    inset-block-end: anchor(self-end);
+    inset-inline-start: anchor(self-start);
+    inset-inline-end: anchor(self-end);
+    border-radius: calc(var(--hobiui-radius-control) - 2px);
+    background: var(--hobiui-color-brand);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hobiui-lang-switch::before {
+      transition: inset 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hobiui-lang-switch__btn {
+      transition: color 120ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .hobiui-lang-switch:has(> .hobiui-lang-switch__btn[aria-pressed="true"])::before {
+      background: Highlight;
+    }
+
+    .hobiui-lang-switch__btn[aria-pressed="true"] {
+      color: HighlightText;
+    }
+  }
+}
 .hobiui-lang-switch__btn:focus-visible {
   outline: 2px solid var(--hobiui-color-focus);
   outline-offset: 2px;

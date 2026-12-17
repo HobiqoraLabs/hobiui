@@ -14,6 +14,10 @@ import { SwitchPlayground } from "../../../components/component-playground/Compo
 
 स्पष्ट `label` और वैकल्पिक `description` प्रदान करें। सामान्य सेटिंग्स के लिए डिफ़ॉल्ट `tone="brand"` और विशेष/सक्रिय चेतावनी वाले विकल्पों के लिए `tone="signal"` का उपयोग करें। नियंत्रित उपयोग के लिए `checked` और `onChange`, या अनियंत्रित उपयोग के लिए `defaultChecked` पास करें।
 
+<h2 id="props">प्रॉप्स</h2>
+
+`label` आवश्यक है। `description` सहायक विवरण जोड़ता है, `tone` (`"brand" | "signal"`) ट्रैक का रंग बदलता है, और `invalid` त्रुटि बॉर्डर व `aria-invalid="true"` सेट करता है।
+
 <h2 id="guidance">दिशानिर्देश</h2>
 
 - लेबल हमेशा उस सुविधा के नाम पर रखें जिसे स्विच नियंत्रित करता है (जैसे “ईमेल सूचनाएं”)।

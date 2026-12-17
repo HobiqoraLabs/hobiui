@@ -17,6 +17,7 @@ export function Radio({
   ...props
 }: RadioProps) {
   const descriptionId = useId();
+  const isInvalid = Boolean(invalid || props["aria-invalid"] === true || props["aria-invalid"] === "true");
   const describedBy = [props["aria-describedby"], description ? descriptionId : undefined]
     .filter(Boolean)
     .join(" ") || undefined;
@@ -25,7 +26,7 @@ export function Radio({
     <label
       className={`hobiui-choice ${className}`.trim()}
       data-disabled={props.disabled || undefined}
-      data-invalid={invalid || undefined}
+      data-invalid={isInvalid || undefined}
     >
       <input
         {...props}

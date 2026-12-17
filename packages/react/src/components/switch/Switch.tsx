@@ -4,6 +4,7 @@ import "../form-controls.css";
 export interface SwitchProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"> {
   label: ReactNode;
   description?: ReactNode;
+  invalid?: boolean;
   /** Active track tone: monochrome Obsidian Ink ("brand") or International Vermilion ("signal"). */
   tone?: "brand" | "signal";
 }
@@ -12,11 +13,13 @@ export interface SwitchProps extends Omit<InputHTMLAttributes<HTMLInputElement>,
 export function Switch({
   label,
   description,
+  invalid,
   tone = "brand",
   className = "",
   ...props
 }: SwitchProps) {
   const descriptionId = useId();
+  const isInvalid = Boolean(invalid || props["aria-invalid"] === true || props["aria-invalid"] === "true");
   const describedBy = [props["aria-describedby"], description ? descriptionId : undefined]
     .filter(Boolean)
     .join(" ") || undefined;
@@ -30,12 +33,17 @@ export function Switch({
     .join(" ");
 
   return (
-    <label className={classes} data-disabled={props.disabled || undefined}>
+    <label
+      className={classes}
+      data-disabled={props.disabled || undefined}
+      data-invalid={isInvalid || undefined}
+    >
       <input
         {...props}
         className="hobiui-switch__input"
         type="checkbox"
         role="switch"
+        aria-invalid={invalid ? true : props["aria-invalid"]}
         aria-describedby={describedBy}
       />
       <span className="hobiui-choice__content">

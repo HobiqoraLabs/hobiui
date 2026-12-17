@@ -14,6 +14,10 @@ Switch between `brand` and `signal` tones and preview both Light/Dark modes and 
 
 Provide a clear `label` and optional `description`. Set `tone="brand" | "signal"` and use `checked` + `onChange` (or `defaultChecked`) to manage state. Native checkbox attributes (`name`, `value`, `disabled`, `required`) are forwarded.
 
+<h2 id="props">Props</h2>
+
+`label` is required. `description` adds accessible helper text, `tone` switches between `"brand"` and `"signal"`, and `invalid` exposes `aria-invalid="true"` with error border styling.
+
 <h2 id="switch-guidance">Guidance</h2>
 
 - Label the switch by the immediate capability it toggles (for example, “Email notifications”).

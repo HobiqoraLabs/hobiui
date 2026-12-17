@@ -20,6 +20,7 @@ export function Checkbox({
 }: CheckboxProps) {
   const inputRef = useRef<HTMLInputElement | null>(null);
   const descriptionId = useId();
+  const isInvalid = Boolean(invalid || props["aria-invalid"] === true || props["aria-invalid"] === "true");
   const describedBy = [props["aria-describedby"], description ? descriptionId : undefined]
     .filter(Boolean)
     .join(" ") || undefined;
@@ -34,7 +35,7 @@ export function Checkbox({
     <label
       className={`hobiui-choice ${className}`.trim()}
       data-disabled={props.disabled || undefined}
-      data-invalid={invalid || undefined}
+      data-invalid={isInvalid || undefined}
     >
       <input
         {...props}

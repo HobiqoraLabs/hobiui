@@ -30,7 +30,7 @@ interface ComponentPlaygroundProps {
   title: string;
   description: string;
   controls: ReactNode;
-  code: string;
+  code: string | ((ctx: { lang: PreviewLang }) => string);
   tokenSummary?: string[];
   children: ReactNode;
 }
@@ -190,6 +190,7 @@ function ComponentPlayground({
   const previewLocale = previewLang === "hi" ? "hi-IN" : "en-IN";
   const isOuterHi = outerLang === "hi";
   const tokenCode = formatTokenSnippet(previewTheme, previewRadius, previewDensity, previewLang, tokenSummary);
+  const resolvedCode = typeof code === "function" ? code({ lang: previewLang }) : code;
 
   return (
     <section className="component-playground" aria-label={`${title} playground`}>
@@ -337,7 +338,7 @@ function ComponentPlayground({
           </div>
         </div>
         <CodeBlock
-          code={inspectorTab === "tokens" ? tokenCode : code}
+          code={inspectorTab === "tokens" ? tokenCode : resolvedCode}
           label={inspectorTab === "tokens" ? "Copy active CSS tokens" : "Copy React example"}
         />
       </div>
@@ -643,22 +644,21 @@ export function DialogPlayground() {
 
 function SelectPreviewInner({
   preset,
+  value,
+  onValueChange,
   size,
   invalid,
   disabled,
 }: {
   preset: "custom" | "indian-states";
+  value: string;
+  onValueChange: (value: string) => void;
   size: "sm" | "md" | "lg";
   invalid: boolean;
   disabled: boolean;
 }) {
   const { locale } = useHobiLocale();
   const isHi = locale.startsWith("hi");
-  const [value, setValue] = useState(preset === "indian-states" ? "DL" : "docs");
-
-  useEffect(() => {
-    setValue(preset === "indian-states" ? "DL" : "docs");
-  }, [preset]);
 
   return (
     <div className="component-playground__input-demo">
@@ -673,7 +673,7 @@ function SelectPreviewInner({
           invalid={invalid}
           value={value}
           disabled={disabled}
-          onChange={(event) => setValue(event.currentTarget.value)}
+          onChange={(event) => onValueChange(event.currentTarget.value)}
         />
       ) : (
         <Select
@@ -682,7 +682,7 @@ function SelectPreviewInner({
           invalid={invalid}
           value={value}
           disabled={disabled}
-          onChange={(event) => setValue(event.currentTarget.value)}
+          onChange={(event) => onValueChange(event.currentTarget.value)}
         >
           <option value="docs">{isHi ? "दस्तावेज़" : "Documentation"}</option>
           <option value="design">{isHi ? "डिज़ाइन प्रणाली" : "Design systems"}</option>
@@ -695,14 +695,24 @@ function SelectPreviewInner({
 
 export function SelectPlayground() {
   const [preset, setPreset] = useState<"custom" | "indian-states">("indian-states");
+  const [value, setValue] = useState("DL");
   const [size, setSize] = useState<"sm" | "md" | "lg">("md");
   const [invalid, setInvalid] = useState(false);
   const [disabled, setDisabled] = useState(false);
 
+  const handlePresetChange = (nextPreset: "custom" | "indian-states") => {
+    setPreset(nextPreset);
+    setValue(nextPreset === "indian-states" ? "DL" : "docs");
+  };
+
   const sharedProps = `${size !== "md" ? ` size="${size}"` : ""}${invalid ? " invalid" : ""}${disabled ? " disabled" : ""}`;
-  const code = preset === "indian-states"
-    ? `import { Select } from "@hobiui/react";\n\n<Select id="state-select" preset="indian-states" defaultValue="DL"${sharedProps} />`
-    : `import { Select } from "@hobiui/react";\n\n<Select id="team-select" defaultValue="docs"${sharedProps}>\n  <option value="docs">Documentation</option>\n  <option value="design">Design systems</option>\n  <option value="platform">Platform</option>\n</Select>`;
+  const code = ({ lang }: { lang: PreviewLang }) => {
+    const isHi = lang === "hi";
+    if (preset === "indian-states") {
+      return `import { Select } from "@hobiui/react";\n\n<Select id="state-select" preset="indian-states" defaultValue="${value}"${sharedProps} />`;
+    }
+    return `import { Select } from "@hobiui/react";\n\n<Select id="team-select" defaultValue="${value}"${sharedProps}>\n  <option value="docs">${isHi ? "दस्तावेज़" : "Documentation"}</option>\n  <option value="design">${isHi ? "डिज़ाइन प्रणाली" : "Design systems"}</option>\n  <option value="platform">${isHi ? "प्लेटफ़ॉर्म" : "Platform"}</option>\n</Select>`;
+  };
 
   return (
     <ComponentPlayground
@@ -715,7 +725,7 @@ export function SelectPlayground() {
             label="Mode"
             value={preset}
             options={["indian-states", "custom"]}
-            onChange={(v) => setPreset(v as "custom" | "indian-states")}
+            onChange={(v) => handlePresetChange(v as "custom" | "indian-states")}
           />
           <SelectControl
             label="Size"
@@ -728,15 +738,33 @@ export function SelectPlayground() {
         </>
       )}
     >
-      <SelectPreviewInner preset={preset} size={size} invalid={invalid} disabled={disabled} />
+      <SelectPreviewInner
+        preset={preset}
+        value={value}
+        onValueChange={setValue}
+        size={size}
+        invalid={invalid}
+        disabled={disabled}
+      />
     </ComponentPlayground>
   );
 }
 
-function CheckboxPreviewInner({ indeterminate, disabled }: { indeterminate: boolean; disabled: boolean }) {
+function CheckboxPreviewInner({
+  checked,
+  onCheckedChange,
+  indeterminate,
+  invalid,
+  disabled,
+}: {
+  checked: boolean;
+  onCheckedChange: (checked: boolean) => void;
+  indeterminate: boolean;
+  invalid: boolean;
+  disabled: boolean;
+}) {
   const { locale } = useHobiLocale();
   const isHi = locale.startsWith("hi");
-  const [checked, setChecked] = useState(true);
 
   return (
     <Checkbox
@@ -744,39 +772,63 @@ function CheckboxPreviewInner({ indeterminate, disabled }: { indeterminate: bool
       description={isHi ? "आप इस प्राथमिकता को बाद में कभी भी बदल सकते हैं।" : "You can change this preference later."}
       checked={checked}
       indeterminate={indeterminate}
+      invalid={invalid}
       disabled={disabled}
-      onChange={(event) => setChecked(event.currentTarget.checked)}
+      onChange={(event) => onCheckedChange(event.currentTarget.checked)}
     />
   );
 }
 
 export function CheckboxPlayground() {
+  const [checked, setChecked] = useState(true);
   const [indeterminate, setIndeterminate] = useState(false);
+  const [invalid, setInvalid] = useState(false);
   const [disabled, setDisabled] = useState(false);
 
-  const code = `import { Checkbox } from "@hobiui/react";\n\n<Checkbox\n  label="Send me service updates"\n  description="You can change this preference later."\n  defaultChecked${indeterminate ? "\n  indeterminate" : ""}${disabled ? "\n  disabled" : ""}\n/>`;
+  const code = ({ lang }: { lang: PreviewLang }) => {
+    const isHi = lang === "hi";
+    return `import { Checkbox } from "@hobiui/react";\n\n<Checkbox\n  label="${isHi ? "सेवा संबंधी ईमेल अपडेट भेजें" : "Send me service updates"}"\n  description="${isHi ? "आप इस प्राथमिकता को बाद में कभी भी बदल सकते हैं।" : "You can change this preference later."}"${checked ? "\n  defaultChecked" : ""}${indeterminate ? "\n  indeterminate" : ""}${invalid ? "\n  invalid" : ""}${disabled ? "\n  disabled" : ""}\n/>`;
+  };
 
   return (
     <ComponentPlayground
       title="Checkbox"
-      description="Custom hairline checkmark with true indeterminate state and 44px touch target."
+      description="Custom hairline checkmark with true indeterminate state, validation styling, and density-aware hit target."
       code={code}
       controls={(
         <>
           <ToggleControl label="Indeterminate" checked={indeterminate} onChange={setIndeterminate} />
+          <ToggleControl label="Invalid" checked={invalid} onChange={setInvalid} />
           <ToggleControl label="Disabled" checked={disabled} onChange={setDisabled} />
         </>
       )}
     >
-      <CheckboxPreviewInner indeterminate={indeterminate} disabled={disabled} />
+      <CheckboxPreviewInner
+        checked={checked}
+        onCheckedChange={setChecked}
+        indeterminate={indeterminate}
+        invalid={invalid}
+        disabled={disabled}
+      />
     </ComponentPlayground>
   );
 }
 
-function RadioPreviewInner() {
+function RadioPreviewInner({
+  plan,
+  onPlanChange,
+  showDescription,
+  invalid,
+  disabled,
+}: {
+  plan: "standard" | "team";
+  onPlanChange: (plan: "standard" | "team") => void;
+  showDescription: boolean;
+  invalid: boolean;
+  disabled: boolean;
+}) {
   const { locale } = useHobiLocale();
   const isHi = locale.startsWith("hi");
-  const [plan, setPlan] = useState("standard");
 
   return (
     <fieldset className="component-playground__radio-group">
@@ -785,72 +837,129 @@ function RadioPreviewInner() {
         name="plan"
         value="standard"
         label={isHi ? "मानक (Standard)" : "Standard"}
-        description={isHi ? "व्यक्तिगत पोर्टल परियोजनाओं के लिए।" : "For individual projects."}
+        description={showDescription ? (isHi ? "व्यक्तिगत पोर्टल परियोजनाओं के लिए।" : "For individual projects.") : undefined}
+        invalid={invalid}
+        disabled={disabled}
         checked={plan === "standard"}
-        onChange={() => setPlan("standard")}
+        onChange={() => onPlanChange("standard")}
       />
       <Radio
         name="plan"
         value="team"
         label={isHi ? "टीम (Team)" : "Team"}
-        description={isHi ? "साझा कार्यक्षेत्रों के लिए।" : "For shared workspaces."}
+        description={showDescription ? (isHi ? "साझा कार्यक्षेत्रों के लिए।" : "For shared workspaces.") : undefined}
+        invalid={invalid}
+        disabled={disabled}
         checked={plan === "team"}
-        onChange={() => setPlan("team")}
+        onChange={() => onPlanChange("team")}
       />
     </fieldset>
   );
 }
 
 export function RadioPlayground() {
-  const code = `import { Radio } from "@hobiui/react";\n\n<fieldset>\n  <legend>Plan</legend>\n  <Radio name="plan" value="standard" label="Standard" defaultChecked />\n  <Radio name="plan" value="team" label="Team" />\n</fieldset>`;
+  const [plan, setPlan] = useState<"standard" | "team">("standard");
+  const [showDescription, setShowDescription] = useState(true);
+  const [invalid, setInvalid] = useState(false);
+  const [disabled, setDisabled] = useState(false);
+
+  const code = ({ lang }: { lang: PreviewLang }) => {
+    const isHi = lang === "hi";
+    const extraProps = `${invalid ? " invalid" : ""}${disabled ? " disabled" : ""}`;
+    const stdDesc = showDescription ? ` description="${isHi ? "व्यक्तिगत पोर्टल परियोजनाओं के लिए।" : "For individual projects."}"` : "";
+    const teamDesc = showDescription ? ` description="${isHi ? "साझा कार्यक्षेत्रों के लिए।" : "For shared workspaces."}"` : "";
+    return `import { Radio } from "@hobiui/react";\n\n<fieldset>\n  <legend>${isHi ? "सदस्यता योजना" : "Plan"}</legend>\n  <Radio name="plan" value="standard" label="${isHi ? "मानक (Standard)" : "Standard"}"${stdDesc}${plan === "standard" ? " defaultChecked" : ""}${extraProps} />\n  <Radio name="plan" value="team" label="${isHi ? "टीम (Team)" : "Team"}"${teamDesc}${plan === "team" ? " defaultChecked" : ""}${extraProps} />\n</fieldset>`;
+  };
 
   return (
     <ComponentPlayground
       title="Radio group"
-      description="Exclusive single choice with tactile 44px row hit targets."
+      description="Exclusive single choice with hardware dial geometry, invalid/disabled states, and density-aware hit targets."
       code={code}
-      controls={<span className="component-playground__control-note">Select an option directly inside the preview.</span>}
+      controls={(
+        <>
+          <ToggleControl label="Show description" checked={showDescription} onChange={setShowDescription} />
+          <ToggleControl label="Invalid" checked={invalid} onChange={setInvalid} />
+          <ToggleControl label="Disabled" checked={disabled} onChange={setDisabled} />
+        </>
+      )}
     >
-      <RadioPreviewInner />
+      <RadioPreviewInner
+        plan={plan}
+        onPlanChange={setPlan}
+        showDescription={showDescription}
+        invalid={invalid}
+        disabled={disabled}
+      />
     </ComponentPlayground>
   );
 }
 
-function SwitchPreviewInner({ tone }: { tone: "brand" | "signal" }) {
+function SwitchPreviewInner({
+  enabled,
+  onEnabledChange,
+  tone,
+  invalid,
+  disabled,
+}: {
+  enabled: boolean;
+  onEnabledChange: (enabled: boolean) => void;
+  tone: "brand" | "signal";
+  invalid: boolean;
+  disabled: boolean;
+}) {
   const { locale } = useHobiLocale();
   const isHi = locale.startsWith("hi");
-  const [enabled, setEnabled] = useState(true);
 
   return (
     <Switch
       label={isHi ? "ईमेल और SMS सूचनाएं" : "Email notifications"}
       description={isHi ? "आवेदन स्थिति की त्वरित जानकारी प्राप्त करें।" : "Receive important account updates."}
       tone={tone}
+      invalid={invalid}
+      disabled={disabled}
       checked={enabled}
-      onChange={(event) => setEnabled(event.currentTarget.checked)}
+      onChange={(event) => onEnabledChange(event.currentTarget.checked)}
     />
   );
 }
 
 export function SwitchPlayground() {
+  const [enabled, setEnabled] = useState(true);
   const [tone, setTone] = useState<"brand" | "signal">("brand");
-  const code = `import { Switch } from "@hobiui/react";\n\n<Switch\n  label="Email notifications"\n  description="Receive important account updates."${tone === "signal" ? '\n  tone="signal"' : ""}\n  defaultChecked\n/>`;
+  const [invalid, setInvalid] = useState(false);
+  const [disabled, setDisabled] = useState(false);
+
+  const code = ({ lang }: { lang: PreviewLang }) => {
+    const isHi = lang === "hi";
+    return `import { Switch } from "@hobiui/react";\n\n<Switch\n  label="${isHi ? "ईमेल और SMS सूचनाएं" : "Email notifications"}"\n  description="${isHi ? "आवेदन स्थिति की त्वरित जानकारी प्राप्त करें।" : "Receive important account updates."}"${tone === "signal" ? '\n  tone="signal"' : ""}${enabled ? "\n  defaultChecked" : ""}${invalid ? "\n  invalid" : ""}${disabled ? "\n  disabled" : ""}\n/>`;
+  };
 
   return (
     <ComponentPlayground
       title="Switch"
-      description="Physical rocker toggle with role=switch and Obsidian or Vermilion active tone."
+      description="Physical rocker toggle with role=switch, Obsidian or Vermilion active tone, and invalid/disabled states."
       code={code}
       controls={(
-        <SelectControl
-          label="Tone"
-          value={tone}
-          options={["brand", "signal"]}
-          onChange={(v) => setTone(v as "brand" | "signal")}
-        />
+        <>
+          <SelectControl
+            label="Tone"
+            value={tone}
+            options={["brand", "signal"]}
+            onChange={(v) => setTone(v as "brand" | "signal")}
+          />
+          <ToggleControl label="Invalid" checked={invalid} onChange={setInvalid} />
+          <ToggleControl label="Disabled" checked={disabled} onChange={setDisabled} />
+        </>
       )}
     >
-      <SwitchPreviewInner tone={tone} />
+      <SwitchPreviewInner
+        enabled={enabled}
+        onEnabledChange={setEnabled}
+        tone={tone}
+        invalid={invalid}
+        disabled={disabled}
+      />
     </ComponentPlayground>
   );
 }

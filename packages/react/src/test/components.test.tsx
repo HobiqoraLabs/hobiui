@@ -231,6 +231,26 @@ describe("form controls", () => {
     expect(select).toHaveValue("components");
   });
 
+  it("propagates invalid and aria-invalid states on Checkbox, Radio, and Switch", () => {
+    render(
+      <>
+        <Checkbox label="Confirm consent" aria-invalid="true" />
+        <Radio name="tier" value="standard" label="Standard tier" aria-invalid="true" />
+        <Switch label="High contrast" invalid />
+      </>,
+    );
+
+    const consent = screen.getByRole("checkbox", { name: "Confirm consent" });
+    expect(consent.closest("label")).toHaveAttribute("data-invalid", "true");
+
+    const tier = screen.getByRole("radio", { name: "Standard tier" });
+    expect(tier.closest("label")).toHaveAttribute("data-invalid", "true");
+
+    const contrastSwitch = screen.getByRole("switch", { name: "High contrast" });
+    expect(contrastSwitch).toHaveAttribute("aria-invalid", "true");
+    expect(contrastSwitch.closest("label")).toHaveAttribute("data-invalid", "true");
+  });
+
   it("applies tabular-nums Indian input formatting presets and checkbox indeterminate state", () => {
     render(
       <>
