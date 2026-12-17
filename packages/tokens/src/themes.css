@@ -1,12 +1,12 @@
-:root {
+:where(:root) {
   color-scheme: light dark;
 }
 
-:root:has(> head > meta[name="color-scheme"][content="light"]) {
+:root:where(:has(> head > meta[name="color-scheme"][content="light"])) {
   color-scheme: light;
 }
 
-:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+:root:where(:has(> head > meta[name="color-scheme"][content="dark"])) {
   color-scheme: dark;
 }
 

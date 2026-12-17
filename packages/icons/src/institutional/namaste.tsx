@@ -3,8 +3,29 @@ import { createIcon } from "../create-icon";
 export const NamasteIcon = createIcon(
   "NamasteIcon",
   <>
-    <path d="M12 4.5v11.5" />
-    <path d="M10.5 5.5C9 7.2 8 9.6 7.8 12.2l-2.3 2a1.8 1.8 0 0 0 0 2.6l2 1.8a2.2 2.2 0 0 0 3-.1l1.5-1.5" />
-    <path d="M13.5 5.5c1.5 1.7 2.5 4.1 2.7 6.7l2.3 2a1.8 1.8 0 0 1 0 2.6l-2 1.8a2.2 2.2 0 0 1-3-.1L12 17" />
+    <path fill="none" d="M12 4v12.5" />
+    <path
+      fill="none"
+      d="M12 4c-1.8 2-3.1 4.9-3.5 8.1l-2.5 2.5a1.8 1.8 0 0 0 .2 2.7l1.6 1.2a2 2 0 0 0 2.7-.3L12 16.5"
+    />
+    <path
+      fill="none"
+      d="M12 4c1.8 2 3.1 4.9 3.5 8.1l2.5 2.5a1.8 1.8 0 0 1-.2 2.7l-1.6 1.2a2 2 0 0 1-2.7-.3L12 16.5"
+    />
   </>,
+  (maskId) => (
+    <>
+      <defs>
+        <mask id={maskId}>
+          <rect x="0" y="0" width="24" height="24" fill="white" />
+          <path d="M12 4.5v12.2" fill="none" stroke="black" strokeWidth={1.7} strokeLinecap="square" />
+        </mask>
+      </defs>
+      <path
+        fill="currentColor"
+        mask={`url(#${maskId})`}
+        d="M12 4c-1.8 2-3.1 4.9-3.5 8.1l-2.5 2.5a1.8 1.8 0 0 0 .2 2.7l1.6 1.2a2 2 0 0 0 2.7-.3L12 16.5l1.5 1.7a2 2 0 0 0 2.7.3l1.6-1.2a1.8 1.8 0 0 0 .2-2.7l-2.5-2.5C15.1 8.9 13.8 6 12 4Z"
+      />
+    </>
+  ),
 );

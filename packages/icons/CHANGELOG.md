@@ -1,5 +1,15 @@
 # @hobiui/icons
 
+## 1.0.0
+
+### Major Changes
+
+- Release Hobi UI v1.0.0:
+  
+  - **@hobiui/tokens**: Three-tier Obsidian Ink + International Vermilion token system over Warm Bone / Deep Graphite with `light-dark()`, `data-radius`, `data-density`, Devanagari typography overrides, `forced-colors`, and fixed `color-scheme` specificity.
+  - **@hobiui/icons**: 55 tree-shakeable 24×24 SVG icons with `active` / `variant="filled"` state support, React 18/19 `forwardRef` forwarding, and `"use client"` bundle directives.
+  - **@hobiui/react**: Accessible, bilingual (`en-IN` / `hi-IN`) React 18/19 components, Hobiqora ecosystem shell, India-first formatters/validators, self-contained copy-paste registry, clean `.d.ts` declarations (CSS side-effect imports stripped), and `"use client"` bundle directives.
+
 ## 0.2.0
 
 ### Minor Changes

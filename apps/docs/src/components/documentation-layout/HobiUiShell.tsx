@@ -38,13 +38,13 @@ interface DocsVersionOption {
 
 const CURRENT_DOCS_VERSION = reactPkg.version;
 
-const DOCS_VERSIONS: DocsVersionOption[] = [
+const HISTORICAL_DOCS_VERSIONS: DocsVersionOption[] = [
   {
-    id: CURRENT_DOCS_VERSION,
-    label: `v${CURRENT_DOCS_VERSION}`,
-    summary: "Current docs & packages (@hobiui/react, icons, tokens)",
-    summaryHi: "वर्तमान दस्तावेज़ और पैकेज (@hobiui/react, icons, tokens)",
-    isCurrent: true,
+    id: "0.2.0",
+    label: "v0.2.0",
+    summary: "Ecosystem shell, bilingual Hindi UI, and portal components",
+    summaryHi: "इकोसिस्टम शेल, द्विभाषी हिन्दी UI और पोर्टल कॉम्पोनेंट्स",
+    href: "https://www.npmjs.com/package/@hobiui/react/v/0.2.0",
   },
   {
     id: "0.1.0",
@@ -53,6 +53,17 @@ const DOCS_VERSIONS: DocsVersionOption[] = [
     summaryHi: "npm और GitHub पर प्रारंभिक रिलीज़",
     href: "https://www.npmjs.com/package/@hobiui/react/v/0.1.0",
   },
+];
+
+const DOCS_VERSIONS: DocsVersionOption[] = [
+  {
+    id: CURRENT_DOCS_VERSION,
+    label: `v${CURRENT_DOCS_VERSION}`,
+    summary: "Current docs & packages (@hobiui/react, icons, tokens)",
+    summaryHi: "वर्तमान दस्तावेज़ और पैकेज (@hobiui/react, icons, tokens)",
+    isCurrent: true,
+  },
+  ...HISTORICAL_DOCS_VERSIONS.filter((entry) => entry.id !== CURRENT_DOCS_VERSION),
 ];
 
 const PACKAGE_VERSIONS = [

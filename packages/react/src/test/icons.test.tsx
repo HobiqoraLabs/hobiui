@@ -54,7 +54,9 @@ describe("Icon system", () => {
 
   it("renders every exported icon with consistent v1 stroke and a11y defaults", () => {
     const iconEntries = Object.entries(AllIcons).filter(
-      ([name, value]) => name.endsWith("Icon") && typeof value === "function",
+      ([name, value]) =>
+        name.endsWith("Icon") &&
+        (typeof value === "function" || (typeof value === "object" && value !== null)),
     ) as Array<[string, React.ComponentType<AllIcons.IconProps>]>;
 
     expect(iconEntries.length).toBeGreaterThanOrEqual(55);
@@ -76,7 +78,41 @@ describe("Icon system", () => {
       expect(svg).toHaveAttribute("aria-hidden", "true");
       expect(svg).toHaveAttribute("stroke-width", "1.75");
       expect(svg).toHaveAttribute("stroke-linecap", "square");
+      expect(svg).not.toHaveAttribute("data-active");
     }
+  });
+
+  it("renders active (filled) state cleanly with unique mask IDs across all icons", () => {
+    const iconEntries = Object.entries(AllIcons).filter(
+      ([name, value]) =>
+        name.endsWith("Icon") &&
+        (typeof value === "function" || (typeof value === "object" && value !== null)),
+    ) as Array<[string, React.ComponentType<AllIcons.IconProps>]>;
+
+    const { container } = render(
+      <div>
+        {iconEntries.map(([name, Icon]) => (
+          <Icon key={name} size={20} active />
+        ))}
+      </div>,
+    );
+
+    const svgs = container.querySelectorAll("svg");
+    expect(svgs).toHaveLength(iconEntries.length);
+    for (const svg of svgs) {
+      expect(svg).toHaveAttribute("data-active", "true");
+      expect(svg).toHaveAttribute("viewBox", "0 0 24 24");
+    }
+
+    const maskIds = Array.from(container.querySelectorAll("mask")).map((m) => m.id);
+    expect(maskIds.length).toBeGreaterThan(0);
+    expect(new Set(maskIds).size).toBe(maskIds.length);
+  });
+
+  it("supports variant='filled' as equivalent to active", () => {
+    const { container } = render(<AshokaChakraIcon variant="filled" />);
+    const svg = container.querySelector("svg");
+    expect(svg).toHaveAttribute("data-active", "true");
   });
 
   it("exposes accessible img semantics without aria-hidden when a title is provided", () => {

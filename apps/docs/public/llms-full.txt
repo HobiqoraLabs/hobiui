@@ -120,7 +120,7 @@ export function HobiqoraLayout({ locale, onLocaleChange, children }) {
 - Architectural palette (`light-dark()`):
   - Light canvas Warm Bone `#F6F5F1` (`--hobiui-color-surface-canvas`), Dark canvas Deep Graphite `#0E0E0D`
   - Brand ink Obsidian `#181816` (light) / Warm Bone `#F4F3EE` (dark) (`--hobiui-color-brand`)
-  - Accent International Vermilion `#E5481F` (light) / `#F05B32` (dark) (`--hobiui-color-accent`)
+  - Accent International Vermilion `#E5481F` (`--hobiui-color-accent`, dark hover `#EE5B33`)
   - Hardware LEDs: `--hobiui-color-led-success`, `--hobiui-color-led-signal`, `--hobiui-color-led-danger`
 - Modes on `:root` or subtree: `data-theme="light" | "dark"`, `data-radius="precision" | "architectural"`, `data-density="comfortable" | "compact"`, plus `@media (forced-colors: active)` and `@media (prefers-reduced-motion: reduce)`.
 - Devanagari typography: `:where(:lang(hi), :lang(mr), :lang(ne), :lang(sa))` raises `--hobiui-line-height-ui` and `--hobiui-line-height-body`, sets `--hobiui-indic-optical-scale: 1.06`, and locks `--hobiui-letter-spacing-heading: 0em` so the *shirorekha* is preserved.

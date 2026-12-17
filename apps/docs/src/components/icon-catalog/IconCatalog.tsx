@@ -117,7 +117,11 @@ export function IconCatalog({ locale }: { locale?: "en" | "hi" }) {
 
   const allIcons = useMemo<IconEntry[]>(() => {
     return Object.entries(HobiIcons)
-      .filter(([name, value]) => name.endsWith("Icon") && typeof value === "function")
+      .filter(
+        ([name, value]) =>
+          name.endsWith("Icon") &&
+          (typeof value === "function" || (typeof value === "object" && value !== null)),
+      )
       .map(([exportName, Component]) => ({
         exportName,
         label: toHumanLabel(exportName),

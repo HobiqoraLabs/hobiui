@@ -10,22 +10,20 @@ function ActionBar({ isFavorite, onToggle }) {
         variant="tactile"
         pressed={isFavorite}
         led={isFavorite ? "emerald" : false}
-        aria-pressed={isFavorite}
         onClick={onToggle}
       >
         Save to favorites
       </Button>
       <SplitButton
         variant="signal"
+        label="Submit application"
         onClick={() => {}}
-        secondaryLabel="More export actions"
-        secondaryItems={[
+        menuLabel="More export actions"
+        items={[
           { id: "csv", label: "Export CSV", onSelect: () => {} },
           { id: "pdf", label: "Download PDF", onSelect: () => {} },
         ]}
-      >
-        Submit application
-      </SplitButton>
+      />
     </ButtonGroup>
   );
 }`;

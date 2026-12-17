@@ -1,10 +1,11 @@
 import {
+  forwardRef,
   useCallback,
   useEffect,
   useId,
   useRef,
   useState,
-  type ComponentPropsWithRef,
+  type ButtonHTMLAttributes,
   type CSSProperties,
   type KeyboardEvent,
   type MouseEvent,
@@ -26,7 +27,7 @@ export type ButtonSize = "sm" | "md" | "lg";
 export type ButtonStatus = "idle" | "loading" | "success";
 export type ButtonLedColor = "emerald" | "vermilion";
 
-export interface ButtonProps extends ComponentPropsWithRef<"button"> {
+export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
   size?: ButtonSize;
   /** Visual active / latched state. */
@@ -59,38 +60,40 @@ export interface ButtonProps extends ComponentPropsWithRef<"button"> {
  * Tactile hardware-inspired button supporting 5 core variants + destructive,
  * zero-layout-shift async morphing, 1.2s hold-to-confirm safety, and LED latching toggles.
  */
-export function Button({
-  className = "",
-  variant = "solid",
-  size = "md",
-  active = false,
-  pressed,
-  led = false,
-  status,
-  loading,
-  loadingLabel,
-  successLabel,
-  shortcut,
-  holdToConfirm = false,
-  holdDuration = 1200,
-  onConfirm,
-  holdHint,
-  type = "button",
-  disabled,
-  onClick,
-  onPointerDown,
-  onPointerUp,
-  onPointerLeave,
-  onPointerCancel,
-  onKeyDown,
-  onKeyUp,
-  onBlur,
-  children,
-  style,
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
+  {
+    className = "",
+    variant = "solid",
+    size = "md",
+    active = false,
+    pressed,
+    led = false,
+    status,
+    loading,
+    loadingLabel,
+    successLabel,
+    shortcut,
+    holdToConfirm = false,
+    holdDuration = 1200,
+    onConfirm,
+    holdHint,
+    type = "button",
+    disabled,
+    onClick,
+    onPointerDown,
+    onPointerUp,
+    onPointerLeave,
+    onPointerCancel,
+    onKeyDown,
+    onKeyUp,
+    onBlur,
+    children,
+    style,
+    "aria-describedby": ariaDescribedBy,
+    ...props
+  },
   ref,
-  "aria-describedby": ariaDescribedBy,
-  ...props
-}: ButtonProps) {
+) {
   const { messages } = useHobiLocale();
   const holdHintId = useId();
   const [holding, setHolding] = useState(false);
@@ -286,10 +289,10 @@ export function Button({
         )}
       </button>
       {holdToConfirm && (
-        <span id={holdHintId} className="hobiui-spinner__visually-hidden">
+        <span id={holdHintId} className="hobiui-button__visually-hidden">
           {resolvedHoldHint}
         </span>
       )}
     </>
   );
-}
+});

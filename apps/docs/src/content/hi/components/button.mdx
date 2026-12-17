@@ -4,20 +4,19 @@ import CodeBlock from "../../../components/code-block/CodeBlock";
 export const buttonExample = `import { Button, ButtonGroup, SplitButton } from "@hobiui/react";
 
 <ButtonGroup>
-  <Button variant="tactile" led="emerald" pressed aria-pressed>
+  <Button variant="tactile" led="emerald" pressed>
     सहेजें
   </Button>
   <SplitButton
     variant="signal"
+    label="आवेदन जमा करें"
     onClick={() => {}}
-    secondaryLabel="अन्य निर्यात विकल्प"
-    secondaryItems={[
+    menuLabel="अन्य निर्यात विकल्प"
+    items={[
       { id: "csv", label: "CSV डाउनलोड करें", onSelect: () => {} },
       { id: "pdf", label: "PDF डाउनलोड करें", onSelect: () => {} },
     ]}
-  >
-    आवेदन जमा करें
-  </SplitButton>
+  />
 </ButtonGroup>`;
 
 # बटन (Button)

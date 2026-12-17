@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   Button,
   Checkbox,
@@ -22,8 +22,17 @@ import {
   type IndianInputFormat,
   useHobiLocale,
 } from "@hobiui/react";
+import registryManifest from "../../../../../packages/registry/registry.json";
 import CodeBlock from "../code-block/CodeBlock";
 import "./ComponentPlayground.css";
+
+const rawComponentSources = import.meta.glob(
+  [
+    "../../../../../packages/react/src/components/**/*.{ts,tsx,css}",
+    "../../../../../packages/react/src/utils/**/*.ts",
+  ],
+  { query: "?raw", import: "default" },
+) as Record<string, () => Promise<string>>;
 
 type PreviewTheme = "light" | "dark";
 type PreviewLang = "en" | "hi";
@@ -33,6 +42,7 @@ interface ComponentPlaygroundProps {
   description: string;
   controls: ReactNode;
   code: string | ((ctx: { lang: PreviewLang }) => string);
+  registryComponent?: string | string[];
   tokenSummary?: string[];
   stacked?: boolean;
   children: ReactNode;
@@ -105,6 +115,7 @@ function ComponentPlayground({
   description,
   controls,
   code,
+  registryComponent,
   tokenSummary,
   stacked = false,
   children,
@@ -116,8 +127,51 @@ function ComponentPlayground({
   const [previewRadius, setPreviewRadius] = useState<HobiRadiusMode>("precision");
   const [previewDensity, setPreviewDensity] = useState<HobiDensityMode>("comfortable");
   const [previewLang, setPreviewLang] = useState<PreviewLang>(outerLang);
-  const [inspectorTab, setInspectorTab] = useState<"code" | "tokens">("code");
+  const [inspectorTab, setInspectorTab] = useState<"code" | "tokens" | "source">("code");
+  const [selectedSourceFile, setSelectedSourceFile] = useState<string>("");
+  const [loadedSourceCode, setLoadedSourceCode] = useState<string>("");
   const toolbarRef = useRef<HTMLDivElement | null>(null);
+
+  const registryFiles = useMemo(() => {
+    if (!registryComponent) return [] as string[];
+    const targets = Array.isArray(registryComponent) ? registryComponent : [registryComponent];
+    const files: string[] = [];
+    const seen = new Set<string>();
+    for (const targetName of targets) {
+      const entry = registryManifest.components.find((item) => item.name === targetName);
+      if (!entry) continue;
+      for (const file of entry.files) {
+        if (!seen.has(file)) {
+          seen.add(file);
+          files.push(file);
+        }
+      }
+    }
+    return files;
+  }, [registryComponent]);
+
+  useEffect(() => {
+    if (registryFiles.length > 0 && !registryFiles.includes(selectedSourceFile)) {
+      setSelectedSourceFile(registryFiles[0]);
+    }
+  }, [registryFiles, selectedSourceFile]);
+
+  useEffect(() => {
+    if (inspectorTab !== "source" || !selectedSourceFile) return;
+    const globKey = selectedSourceFile.replace(/^packages\/react\/src\//, "../../../../../packages/react/src/");
+    const loader = rawComponentSources[globKey];
+    if (!loader) {
+      setLoadedSourceCode(`// Source file unavailable: ${selectedSourceFile}`);
+      return;
+    }
+    let cancelled = false;
+    void loader().then((content) => {
+      if (!cancelled) setLoadedSourceCode(content);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [inspectorTab, selectedSourceFile]);
 
   useEffect(() => {
     setPreviewLang(outerLang);
@@ -342,11 +396,56 @@ function ComponentPlayground({
             >
               Live Tokens
             </button>
+            {registryFiles.length > 0 && (
+              <button
+                type="button"
+                aria-pressed={inspectorTab === "source"}
+                onClick={() => setInspectorTab("source")}
+              >
+                {isOuterHi ? "कॉपी-पेस्ट स्रोत" : "Copy Source"}
+              </button>
+            )}
           </div>
+          {inspectorTab === "source" && registryFiles.length > 0 && (
+            <span className="component-playground__source-note">
+              {isOuterHi ? "आवश्यक पैकेज: @hobiui/tokens" : "Requires @hobiui/tokens"}
+            </span>
+          )}
         </div>
+        {inspectorTab === "source" && registryFiles.length > 0 && (
+          <div className="component-playground__source-files" role="group" aria-label="Component source files">
+            {registryFiles.map((file) => {
+              const shortName = file.replace(/^packages\/react\/src\/(?:components\/[^/]+\/)?/, "");
+              return (
+                <button
+                  key={file}
+                  type="button"
+                  className="component-playground__source-file"
+                  aria-pressed={selectedSourceFile === file}
+                  title={file}
+                  onClick={() => setSelectedSourceFile(file)}
+                >
+                  {shortName}
+                </button>
+              );
+            })}
+          </div>
+        )}
         <CodeBlock
-          code={inspectorTab === "tokens" ? tokenCode : resolvedCode}
-          label={inspectorTab === "tokens" ? "Copy active CSS tokens" : "Copy React example"}
+          code={
+            inspectorTab === "tokens"
+              ? tokenCode
+              : inspectorTab === "source"
+                ? (loadedSourceCode || "// Loading source...")
+                : resolvedCode
+          }
+          label={
+            inspectorTab === "tokens"
+              ? "Copy active CSS tokens"
+              : inspectorTab === "source"
+                ? `Copy ${selectedSourceFile.split("/").pop() ?? "source"}`
+                : "Copy React example"
+          }
         />
       </div>
     </section>
@@ -466,6 +565,7 @@ export function ButtonPlayground() {
   return (
     <ComponentPlayground
       title="Button"
+      registryComponent="button"
       description="Tactile keycaps with Obsidian, Vermilion signal, status morphing, hold-to-confirm, LED, and shortcut chips."
       code={code}
       tokenSummary={[
@@ -575,6 +675,7 @@ export function InputPlayground() {
   return (
     <ComponentPlayground
       title="Input"
+      registryComponent="input"
       description="Recessed control well with Indian identifier formatting (Aadhaar, PAN, IFSC, PIN, Mobile) and tabular figures."
       code={code}
       tokenSummary={[
@@ -890,6 +991,7 @@ function DialogExample() {
   return (
     <ComponentPlayground
       title="Dialog"
+      registryComponent="dialog"
       description={
         isHi
           ? "आकार (sm/md/lg), टोन, स्थिर हेडर/फ़ुटर और साइन-अप व चेतावनी परिदृश्य जांचें।"
@@ -1009,6 +1111,7 @@ export function SelectPlayground() {
   return (
     <ComponentPlayground
       title="Select"
+      registryComponent="select"
       description="Native select control with branded top-layer picker and localized 36 Indian States & Union Territories preset."
       code={code}
       controls={(
@@ -1085,6 +1188,7 @@ export function CheckboxPlayground() {
   return (
     <ComponentPlayground
       title="Checkbox"
+      registryComponent="checkbox"
       description="Custom hairline checkmark with true indeterminate state, validation styling, and density-aware hit target."
       code={code}
       controls={(
@@ -1166,6 +1270,7 @@ export function RadioPlayground() {
   return (
     <ComponentPlayground
       title="Radio group"
+      registryComponent="radio"
       description="Exclusive single choice with hardware dial geometry, invalid/disabled states, and density-aware hit targets."
       code={code}
       controls={(
@@ -1230,6 +1335,7 @@ export function SwitchPlayground() {
   return (
     <ComponentPlayground
       title="Switch"
+      registryComponent="switch"
       description="Physical rocker toggle with role=switch, Obsidian or Vermilion active tone, and invalid/disabled states."
       code={code}
       controls={(
@@ -1314,6 +1420,7 @@ export function TabsPlayground() {
   return (
     <ComponentPlayground
       title="Tabs"
+      registryComponent="tabs"
       description="Sliding 2px International Vermilion active indicator, roving arrow-key navigation, and adaptive mobile orientation."
       code={code}
       controls={(
@@ -1376,6 +1483,7 @@ export function TooltipPlayground() {
   return (
     <ComponentPlayground
       title="Tooltip"
+      registryComponent="tooltip"
       description="Inverted keycap tooltip with optional shortcut hint, placement, and Escape dismissal."
       code={code}
       controls={(
@@ -1502,6 +1610,7 @@ export function DataTablePlayground() {
   return (
     <ComponentPlayground
       title="Data table"
+      registryComponent="data-table"
       description="1px hairline grid with sortable columns, numeric tabular-nums alignment, loading state, and live filtering."
       code={code}
       controls={(

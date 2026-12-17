@@ -355,6 +355,41 @@
   margin-top: 0;
 }
 
+.component-playground__source-note {
+  color: var(--hobiui-color-text-muted);
+  font-family: var(--hobiui-font-mono);
+  font-size: .72rem;
+}
+
+.component-playground__source-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.component-playground__source-file {
+  padding: 3px 8px;
+  border: 1px solid var(--hobiui-color-border-hairline);
+  border-radius: var(--hobiui-radius-sm);
+  background: var(--hobiui-color-surface-recessed);
+  color: var(--hobiui-color-text-secondary);
+  font-family: var(--hobiui-font-mono);
+  font-size: .72rem;
+  cursor: pointer;
+}
+
+.component-playground__source-file[aria-pressed="true"] {
+  border-color: var(--hobiui-color-brand-edge);
+  background: var(--hobiui-color-brand);
+  color: var(--hobiui-color-on-brand);
+}
+
+.component-playground__source-file:focus-visible {
+  outline: 2px solid var(--hobiui-color-focus);
+  outline-offset: 2px;
+}
+
 @media (forced-colors: active) {
   .component-playground,
   .component-playground__toolbar-group,

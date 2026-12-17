@@ -31,8 +31,16 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Lint and typecheck
+        run: npm run lint
+
       - name: Run component tests
         run: npm test
 
       - name: Build packages and documentation
         run: npm run build
+
+      - name: Verify starter example and packed tarballs
+        run: |
+          npm run verify:starter
+          npm run verify:packages

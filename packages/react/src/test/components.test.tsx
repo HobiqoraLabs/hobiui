@@ -1,3 +1,4 @@
+import { createRef } from "react";
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
@@ -167,6 +168,20 @@ describe("Button", () => {
     expect(screen.getByText("v1.0.0")).toBeInTheDocument();
     expect(screen.getByRole("progressbar", { name: "Upload" })).toHaveAttribute("value", "42");
     expect(screen.getByText("42%")).toBeInTheDocument();
+  });
+
+  it("forwards refs on Button and icons for React 18/19 compatibility", () => {
+    const buttonRef = createRef<HTMLButtonElement>();
+    const iconRef = createRef<SVGSVGElement>();
+    render(
+      <Button ref={buttonRef}>
+        <SearchIcon ref={iconRef} />
+        Ref check
+      </Button>,
+    );
+
+    expect(buttonRef.current).toBeInstanceOf(HTMLButtonElement);
+    expect(iconRef.current).toBeInstanceOf(SVGSVGElement);
   });
 });
 

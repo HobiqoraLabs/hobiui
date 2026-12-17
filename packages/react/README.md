@@ -32,7 +32,7 @@ export function Example() {
 
 ## Key Exports
 
-- **Provider & Locale**: `HobiProvider`, `useHobiLocale`, `useHobiMessages`
+- **Provider & Locale**: `HobiProvider`, `useHobiLocale`, `DEFAULT_MESSAGES_EN`, `DEFAULT_MESSAGES_HI`
 - **Actions & Forms**: `Button`, `IconButton`, `ButtonGroup`, `SplitButton`, `FormField`, `Input`, `Textarea`, `Select` (`preset="indian-states"`), `Checkbox`, `Radio`, `Switch`, `FileUpload`
 - **Data & Navigation**: `DataTable`, `Tabs`, `Steps`, `Pagination`, `Breadcrumb`, `SideNav`, `Link`, `Card`, `Accordion`, `SummaryList`
 - **Feedback & Shell**: `Alert`, `ToastRegion`, `Dialog`, `Tooltip`, `Badge`, `Spinner`, `ProgressBar`, `Skeleton`, `HobiBanner`, `SiteHeader`, `SiteFooter`, `PageContainer`, `PageHeader`, `DotGridMark`, `PixelDivider`, `InteractivePixels`

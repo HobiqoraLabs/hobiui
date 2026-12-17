@@ -101,6 +101,7 @@ export function AlertPlayground() {
   return (
     <ComponentPlayground
       title={isHi ? "Alert उदाहरण" : "Alert"}
+      registryComponent="alert"
       description={isHi ? "स्थिति के अनुसार प्रकार, शीर्षक और बंद करने योग्य विकल्प बदलें।" : "Switch semantic notice variants, optional title, and dismissible state."}
       code={code}
       controls={(
@@ -285,6 +286,7 @@ export function FormFieldPlayground() {
   return (
     <ComponentPlayground
       title={isHi ? "FormField व Textarea" : "FormField & Textarea"}
+      registryComponent={["form-field", "textarea"]}
       description={isHi ? "गलत या मान्य पिन कोड लिखें, या स्थिति व आकार बदलकर देखें।" : "Type a PIN or switch validation state, size, and textarea auto-resize."}
       code={code}
       controls={(
@@ -400,6 +402,7 @@ export function AccordionPlayground() {
   return (
     <ComponentPlayground
       title="Accordion"
+      registryComponent="accordion"
       description={isHi ? "नेटिव details/summary आधारित अनुभाग।" : "Native details/summary disclosure group with smooth panel transitions."}
       code={code}
       controls={(
@@ -533,6 +536,7 @@ ${props}
   return (
     <ComponentPlayground
       title={isHi ? "Card व Badge" : "Card & Badge"}
+      registryComponent={["card", "badge"]}
       description={
         isHi
           ? "वर्टिकल या हॉरिज़ॉन्टल लेआउट, मीडिया अनुपात, वैकल्पिक विवरण और एक्शन बटन संयोजित करें।"
@@ -659,6 +663,7 @@ ${items.map((item) => `    { label: "${item.label}", href: "${item.href}" },`).j
   return (
     <ComponentPlayground
       title="Breadcrumb"
+      registryComponent="breadcrumb"
       description={isHi ? "पदानुक्रम स्तर बदलें या किसी पूर्वज लिंक पर क्लिक करें।" : "Adjust trail depth or click an ancestor link."}
       code={code}
       controls={(
@@ -723,6 +728,7 @@ export function PaginationPlayground() {
   return (
     <ComponentPlayground
       title="Pagination"
+      registryComponent="pagination"
       description={isHi ? "पृष्ठ बदलें और कुल पृष्ठ या एलिप्सिस समायोजित करें।" : "Navigate pages and adjust totalPages or siblingCount."}
       code={code}
       controls={(
@@ -811,6 +817,7 @@ export function StepsPlayground() {
   return (
     <ComponentPlayground
       title="Steps"
+      registryComponent="steps"
       description={isHi ? "दिशा बदलें या पूर्ण किए गए चरण पर क्लिक करें।" : "Switch orientation, active step, or click back onto a completed step."}
       code={code}
       controls={(
@@ -934,6 +941,7 @@ export function SummaryListPlayground() {
   return (
     <ComponentPlayground
       title="SummaryList"
+      registryComponent="summary-list"
       description={isHi ? "विवरण जांचें, बॉर्डर रूप बदलें या “बदलें” बटन पर क्लिक करें।" : "Review structured rows, toggle variant or monospace PIN, and trigger Change actions."}
       code={code}
       controls={(
@@ -1039,6 +1047,7 @@ export function ToastPlayground() {
   return (
     <ComponentPlayground
       title="Toast"
+      registryComponent="toast"
       description={isHi ? "प्रकार व अवधि चुनें और लाइव टोस्ट सूचना ट्रिगर करें।" : "Choose a variant and duration, then trigger a live notification."}
       code={code}
       controls={(
@@ -1136,6 +1145,7 @@ ${skeletonLine}`;
   return (
     <ComponentPlayground
       title={isHi ? "Spinner, ProgressBar व Skeleton" : "Spinner, ProgressBar & Skeleton"}
+      registryComponent="loading"
       description={isHi ? "स्पिनर आकार, प्रगति बार और स्केलेटन रूप बदलें।" : "Adjust spinner size, progress value/tone, and skeleton variant."}
       code={code}
       controls={(
@@ -1255,6 +1265,7 @@ export function HobiBannerPlayground() {
     <ComponentPlayground
       stacked
       title="HobiBanner"
+      registryComponent="hobi-banner"
       description={isHi ? "पहचान पट्टी में द्विभाषी स्विचर और सक्रिय भाषा नियंत्रण जांचें।" : "Test the institutional identity strip, active language pill, and optional switcher."}
       code={code}
       controls={(
@@ -1394,6 +1405,7 @@ ${showBanner ? "<HobiBanner />\n" : ""}<SiteHeader
     <ComponentPlayground
       stacked
       title={isHi ? "Hobiqora शेल पूर्वावलोकन" : "Hobiqora Shell Preview"}
+      registryComponent={["site-header", "site-footer", "page-container", "page-header"]}
       description={isHi ? "बैनर, हेडर नेविगेशन, स्किप-लिंक, पेज शीर्षक, विभाजक और फ़ुटर संरचना।" : "Full-width banner, responsive SiteHeader, skip navigation, PageHeader, PixelDivider, and SiteFooter."}
       code={code}
       controls={(
@@ -1500,6 +1512,7 @@ export function FileUploadPlayground() {
   return (
     <ComponentPlayground
       title="FileUpload"
+      registryComponent="file-upload"
       description={isHi ? "फ़ाइल प्रकार/आकार सत्यापन, एकाधिक अपलोड और हटाने का नियंत्रण।" : "Accessible file selector with type and max-size validation, file list, and removal."}
       code={code}
       controls={(
@@ -1644,6 +1657,7 @@ export function SideNavLinkPlayground() {
   return (
     <ComponentPlayground
       title={isHi ? "SideNav व Link" : "SideNav & Link"}
+      registryComponent={["side-nav", "link"]}
       description={
         isHi
           ? "अनुभाग लिंक पर क्लिक कर सक्रिय सूचक बदलें तथा अंडरलाइन, टोन व बाहरी लिंक संकेत परीक्षण करें।"
@@ -1751,6 +1765,7 @@ export function BrandMarksPlayground() {
   return (
     <ComponentPlayground
       title={isHi ? "ब्रांड चिह्न व पिक्सेल" : "Brand marks & pixels"}
+      registryComponent={["dot-grid-mark", "pixel-divider", "interactive-pixels"]}
       description={
         isHi
           ? "DotGridMark टोन/आकार, PixelDivider और इंटरैक्टिव पिक्सेल कला का परीक्षण करें।"

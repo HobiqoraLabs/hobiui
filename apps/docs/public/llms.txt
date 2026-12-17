@@ -10,7 +10,7 @@
 ## Packages
 
 - `@hobiui/react` (`https://www.npmjs.com/package/@hobiui/react`) — Accessible React 18/19 components, `HobiProvider` (`locale`, `theme`, `radius`, `density`), Hobiqora ecosystem shell (`HobiBanner`, `SiteHeader`, `SiteFooter`, `PageContainer`, `PageHeader`, `SideNav`, `Link`), brand marks (`DotGridMark`, `PixelDivider`, `InteractivePixels`), and India-first formatting/validation helpers (`formatINR`, `Aadhaar`, `PAN`, `IFSC`, `PIN`, `Mobile`, 36 States/UTs).
-- `@hobiui/tokens` (`https://www.npmjs.com/package/@hobiui/tokens`) — Three-tier CSS design tokens anchored in Obsidian Ink (`#181816` / `#F4F3EE`) + International Vermilion (`#E5481F` / `#F05B32`) over Warm Bone (`#F6F5F1`) and Deep Graphite (`#0E0E0D`), powered by `light-dark()`, dual geometry modes (`precision` / `architectural`), density modes (`comfortable` / `compact`), `forced-colors`, and Devanagari-safe `:lang(hi)` typography rules.
+- `@hobiui/tokens` (`https://www.npmjs.com/package/@hobiui/tokens`) — Three-tier CSS design tokens anchored in Obsidian Ink (`#181816` / `#F4F3EE`) + International Vermilion (`#E5481F`, dark hover `#EE5B33`) over Warm Bone (`#F6F5F1`) and Deep Graphite (`#0E0E0D`), powered by `light-dark()`, dual geometry modes (`precision` / `architectural`), density modes (`comfortable` / `compact`), `forced-colors`, and Devanagari-safe `:lang(hi)` typography rules.
 - `@hobiui/icons` (`https://www.npmjs.com/package/@hobiui/icons`) — 55 tree-shakeable 24×24 SVG icons (`1.75px` square stroke, miter join, `active` and `strokeWidth` props) across Core UI, Navigation, Forms, Feedback, and Indian Institutional sets.
 
 ## Key Documentation Pages
