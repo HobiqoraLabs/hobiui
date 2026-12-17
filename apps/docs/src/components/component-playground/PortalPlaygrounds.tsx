@@ -29,6 +29,7 @@ import {
   ToastRegion,
   type AlertVariant,
   type SpinnerSize,
+  type TextareaSize,
   type ToastItem,
   type ToastVariant,
   useHobiLocale,
@@ -65,47 +66,200 @@ export function AlertPlayground() {
   );
 }
 
+type FormFieldPreviewState = "interactive" | "error" | "valid" | "disabled" | "readonly";
+
+function FormFieldPreviewInner({
+  mode,
+  size,
+  autoResize,
+  tabularNums,
+  requiredPin,
+  reserveSpace,
+  pin,
+  address,
+  onPinChange,
+  onAddressChange,
+}: {
+  mode: FormFieldPreviewState;
+  size: TextareaSize;
+  autoResize: boolean;
+  tabularNums: boolean;
+  requiredPin: boolean;
+  reserveSpace: boolean;
+  pin: string;
+  address: string;
+  onPinChange: (value: string) => void;
+  onAddressChange: (value: string) => void;
+}) {
+  const { locale } = useHobiLocale();
+  const isHi = locale.startsWith("hi");
+  const [pinTouched, setPinTouched] = useState(false);
+
+  const interactiveError =
+    pin.length > 0 && !/^[1-9][0-9]{5}$/.test(pin)
+      ? isHi
+        ? "कृपया 6 अंकों का मान्य पिन कोड लिखें।"
+        : "Enter a valid 6-digit PIN code."
+      : requiredPin && pinTouched && pin.length === 0
+        ? isHi
+          ? "पिन कोड आवश्यक है।"
+          : "PIN code is required."
+        : undefined;
+
+  const pinError =
+    mode === "error"
+      ? isHi
+        ? "कृपया 6 अंकों का मान्य पिन कोड लिखें।"
+        : "Enter a valid 6-digit PIN code."
+      : mode === "interactive"
+        ? interactiveError
+        : undefined;
+
+  const pinValidMessage =
+    mode === "valid" || (mode === "interactive" && /^[1-9][0-9]{5}$/.test(pin))
+      ? isHi
+        ? "मान्य पिन कोड"
+        : "Valid PIN code"
+      : undefined;
+
+  const addressError =
+    mode === "error"
+      ? isHi
+        ? "पता खाली नहीं छोड़ा जा सकता।"
+        : "Street address cannot be blank."
+      : undefined;
+
+  const isDisabled = mode === "disabled";
+  const isReadOnly = mode === "readonly";
+  const displayedPin = (mode === "valid" || isReadOnly) && !pin ? "110001" : pin;
+
+  return (
+    <div style={{ display: "grid", gap: "16px", width: "100%" }}>
+      <FormField
+        key={`${mode}-${requiredPin}`}
+        label={isHi ? "पिन कोड" : "PIN Code"}
+        hint={isHi ? "6 अंकों का भारतीय डाक कोड" : "6-digit Indian postal code"}
+        error={pinError}
+        validMessage={pinValidMessage}
+        required={requiredPin}
+        optional={!requiredPin}
+        reserveStatusSpace={reserveSpace}
+      >
+        <Input
+          startAddon="IN"
+          indianFormat="pin"
+          size={size}
+          disabled={isDisabled}
+          readOnly={isReadOnly}
+          value={displayedPin}
+          onChange={(e) => onPinChange(e.currentTarget.value)}
+          onBlur={() => setPinTouched(true)}
+          placeholder="110001"
+        />
+      </FormField>
+      <FormField
+        key={`addr-${mode}`}
+        label={isHi ? "पूरा पता" : "Street address"}
+        error={addressError}
+        optional
+        reserveStatusSpace={reserveSpace}
+      >
+        <Textarea
+          size={size}
+          autoResize={autoResize}
+          tabularNums={tabularNums}
+          disabled={isDisabled}
+          readOnly={isReadOnly}
+          value={isReadOnly && !address ? (isHi ? "12 जनपथ रोड, नई दिल्ली" : "12 Janpath Road, New Delhi") : address}
+          onChange={(e) => onAddressChange(e.currentTarget.value)}
+          placeholder={isHi ? "मकान संख्या, गली, शहर" : "House no., street, locality"}
+        />
+      </FormField>
+    </div>
+  );
+}
+
 export function FormFieldPlayground() {
   const [pin, setPin] = useState("");
   const [address, setAddress] = useState("");
+  const [mode, setMode] = useState<FormFieldPreviewState>("interactive");
+  const [size, setSize] = useState<TextareaSize>("md");
+  const [autoResize, setAutoResize] = useState(false);
+  const [tabularNums, setTabularNums] = useState(false);
+  const [requiredPin, setRequiredPin] = useState(true);
+  const [reserveSpace, setReserveSpace] = useState(true);
   const { locale } = useHobiLocale();
   const isHi = locale.startsWith("hi");
-  const error = pin.length > 0 && !/^[1-9][0-9]{5}$/.test(pin)
-    ? (isHi ? "कृपया 6 अंकों का मान्य पिन कोड लिखें।" : "Enter a valid 6-digit PIN code.")
-    : undefined;
 
-  const code = `import { FormField, Input, Textarea } from "@hobiui/react";\n\n<FormField label="PIN Code" hint="6 digits" required>\n  <Input startAddon="IN" placeholder="110001" />\n</FormField>\n<FormField label="Address" optional>\n  <Textarea placeholder="Street and locality" />\n</FormField>`;
+  const code = `import { FormField, Input, Textarea } from "@hobiui/react";
+
+<FormField
+  label="PIN Code"
+  hint="6-digit Indian postal code"${mode === "error" ? '\n  error="Enter a valid 6-digit PIN code."' : ""}${mode === "valid" ? '\n  validMessage="Valid PIN code"' : ""}${requiredPin ? "\n  required" : "\n  optional"}${!reserveSpace ? "\n  reserveStatusSpace={false}" : ""}
+>
+  <Input startAddon="IN" indianFormat="pin"${size !== "md" ? ` size="${size}"` : ""}${mode === "disabled" ? " disabled" : ""}${mode === "readonly" ? " readOnly" : ""} placeholder="110001" />
+</FormField>
+
+<FormField label="Street address" optional${mode === "error" ? ' error="Street address cannot be blank."' : ""}${!reserveSpace ? " reserveStatusSpace={false}" : ""}>
+  <Textarea${size !== "md" ? ` size="${size}"` : ""}${autoResize ? " autoResize" : ""}${tabularNums ? " tabularNums" : ""}${mode === "disabled" ? " disabled" : ""}${mode === "readonly" ? " readOnly" : ""} placeholder="House no., street, locality" />
+</FormField>`;
 
   return (
     <ComponentPlayground
       title={isHi ? "FormField व Textarea" : "FormField & Textarea"}
-      description={isHi ? "गलत पिन कोड लिखकर त्रुटि स्थिति देखें।" : "Type an invalid PIN to preview accessible error wiring."}
+      description={isHi ? "गलत या मान्य पिन कोड लिखें, या स्थिति व आकार बदलकर देखें।" : "Type a PIN or switch validation state, size, and textarea auto-resize."}
       code={code}
-      controls={<span className="component-playground__control-note">{isHi ? "फ़ॉर्म में टाइप करें।" : "Type in the fields to test."}</span>}
+      controls={(
+        <>
+          <label className="component-playground__field">
+            <span>{isHi ? "स्थिति" : "State"}</span>
+            <select value={mode} onChange={(e) => setMode(e.currentTarget.value as FormFieldPreviewState)}>
+              <option value="interactive">{isHi ? "इंटरैक्टिव" : "Interactive"}</option>
+              <option value="error">{isHi ? "त्रुटि (Error)" : "Error"}</option>
+              <option value="valid">{isHi ? "मान्य (Valid)" : "Valid"}</option>
+              <option value="disabled">{isHi ? "अक्षम (Disabled)" : "Disabled"}</option>
+              <option value="readonly">{isHi ? "केवल पढ़ने योग्य" : "Read-only"}</option>
+            </select>
+          </label>
+          <label className="component-playground__field">
+            <span>{isHi ? "आकार" : "Size"}</span>
+            <select value={size} onChange={(e) => setSize(e.currentTarget.value as TextareaSize)}>
+              <option value="sm">sm</option>
+              <option value="md">md</option>
+              <option value="lg">lg</option>
+            </select>
+          </label>
+          <label className="component-playground__toggle">
+            <input type="checkbox" checked={requiredPin} onChange={(e) => setRequiredPin(e.currentTarget.checked)} />
+            <span>{isHi ? "आवश्यक चिह्न (*)" : "Required"}</span>
+          </label>
+          <label className="component-playground__toggle">
+            <input type="checkbox" checked={autoResize} onChange={(e) => setAutoResize(e.currentTarget.checked)} />
+            <span>{isHi ? "ऑटो-रीसाइज़" : "Auto-resize"}</span>
+          </label>
+          <label className="component-playground__toggle">
+            <input type="checkbox" checked={tabularNums} onChange={(e) => setTabularNums(e.currentTarget.checked)} />
+            <span>{isHi ? "मोनोस्पेस (Tabular)" : "Tabular"}</span>
+          </label>
+          <label className="component-playground__toggle">
+            <input type="checkbox" checked={reserveSpace} onChange={(e) => setReserveSpace(e.currentTarget.checked)} />
+            <span>{isHi ? "स्थिति स्थान आरक्षित" : "Reserve slot"}</span>
+          </label>
+        </>
+      )}
     >
-      <div style={{ display: "grid", gap: "16px", width: "100%" }}>
-        <FormField
-          label={isHi ? "पिन कोड" : "PIN Code"}
-          hint={isHi ? "6 अंकों का भारतीय डाक कोड" : "6-digit Indian postal code"}
-          error={error}
-          required
-        >
-          <Input
-            startAddon="IN"
-            inputMode="numeric"
-            value={pin}
-            onChange={(e) => setPin(e.currentTarget.value)}
-            placeholder="110001"
-          />
-        </FormField>
-        <FormField label={isHi ? "पूरा पता" : "Street address"} optional>
-          <Textarea
-            value={address}
-            onChange={(e) => setAddress(e.currentTarget.value)}
-            placeholder={isHi ? "मकान संख्या, गली, शहर" : "House no., street, locality"}
-          />
-        </FormField>
-      </div>
+      <FormFieldPreviewInner
+        mode={mode}
+        size={size}
+        autoResize={autoResize}
+        tabularNums={tabularNums}
+        requiredPin={requiredPin}
+        reserveSpace={reserveSpace}
+        pin={pin}
+        address={address}
+        onPinChange={setPin}
+        onAddressChange={setAddress}
+      />
     </ComponentPlayground>
   );
 }

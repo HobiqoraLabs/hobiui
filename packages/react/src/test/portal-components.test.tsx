@@ -55,6 +55,29 @@ describe("Extended portal form components", () => {
     expect(screen.getByText("(optional)")).toBeInTheDocument();
   });
 
+  it("supports Textarea size, autoResize, tabularNums, and FormField validMessage / required aria-invalid baseline", () => {
+    const { container } = render(
+      <>
+        <FormField label="PIN Code" required validMessage="Verified PIN">
+          <Input defaultValue="110001" />
+        </FormField>
+        <FormField label="Notes" optional reserveStatusSpace={false}>
+          <Textarea size="sm" autoResize tabularNums rows={2} placeholder="Structured notes" />
+        </FormField>
+      </>,
+    );
+
+    const pinInput = screen.getByRole("textbox", { name: /PIN Code/ });
+    expect(pinInput).toHaveAttribute("aria-invalid", "false");
+    expect(pinInput).toHaveAttribute("required");
+    expect(screen.getByText("Verified PIN")).toBeInTheDocument();
+
+    const notes = screen.getByRole("textbox", { name: /Notes/ });
+    expect(notes).toHaveClass("hobiui-textarea--sm", "hobiui-textarea--auto", "hobiui-input--tabular");
+    expect(notes).toHaveAttribute("rows", "2");
+    expect(container.querySelectorAll(".hobiui-field__status-slot")).toHaveLength(1);
+  });
+
   it("handles FileUpload selection and removal with localized labels", async () => {
     const user = userEvent.setup();
     const onFilesChange = vi.fn();

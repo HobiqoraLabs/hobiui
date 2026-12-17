@@ -86,7 +86,7 @@ export type { PaginationProps } from "./components/pagination/Pagination";
 export { Steps } from "./components/steps/Steps";
 export type { StepsProps, StepItem, StepStatus } from "./components/steps/Steps";
 export { Textarea } from "./components/textarea/Textarea";
-export type { TextareaProps } from "./components/textarea/Textarea";
+export type { TextareaProps, TextareaSize } from "./components/textarea/Textarea";
 export { FormField } from "./components/form-field/FormField";
 export type { FormFieldProps, FormFieldControlProps } from "./components/form-field/FormField";
 export { FileUpload } from "./components/file-upload/FileUpload";

@@ -1,11 +1,21 @@
-import { cloneElement, isValidElement, useId, type ReactElement, type ReactNode } from "react";
+import { cloneElement, isValidElement, useId, useState, type ReactElement, type ReactNode } from "react";
 import { useHobiLocale } from "../provider/HobiProvider";
 import "../form-controls.css";
+
+function matchesUserInvalid(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  if (!target.matches("input, select, textarea")) return false;
+  try {
+    return target.matches(":user-invalid");
+  } catch {
+    return false;
+  }
+}
 
 export interface FormFieldControlProps {
   id: string;
   "aria-describedby"?: string;
-  "aria-invalid"?: true;
+  "aria-invalid"?: boolean;
   required?: boolean;
 }
 
@@ -39,6 +49,7 @@ export function FormField({
 }: FormFieldProps) {
   const { messages } = useHobiLocale();
   const generatedId = useId();
+  const [nativeUserInvalid, setNativeUserInvalid] = useState(false);
   const controlId = htmlFor ?? `${generatedId}-control`;
   const hintId = `${generatedId}-hint`;
   const errorId = `${generatedId}-error`;
@@ -52,10 +63,17 @@ export function FormField({
       .filter(Boolean)
       .join(" ") || undefined;
 
+  const isInvalid = Boolean(error) || (!validMessage && nativeUserInvalid);
+  const derivedAriaInvalid: boolean | undefined = isInvalid
+    ? true
+    : validMessage || required
+      ? false
+      : undefined;
+
   const controlProps: FormFieldControlProps = {
     id: controlId,
     "aria-describedby": describedBy,
-    ...(error ? { "aria-invalid": true as const } : {}),
+    ...(derivedAriaInvalid !== undefined ? { "aria-invalid": derivedAriaInvalid } : {}),
     ...(required ? { required: true } : {}),
   };
 
@@ -69,11 +87,14 @@ export function FormField({
         ? childElement.props["aria-describedby"]
         : undefined;
     const mergedDescribedBy = [existingDescribedBy, describedBy].filter(Boolean).join(" ") || undefined;
+    const childRequired = Boolean(childElement.props.required ?? required);
 
     renderedControl = cloneElement(childElement, {
       id: childElement.props.id ?? controlId,
       "aria-describedby": mergedDescribedBy,
-      "aria-invalid": childElement.props["aria-invalid"] ?? (error ? true : undefined),
+      "aria-invalid":
+        childElement.props["aria-invalid"] ??
+        (isInvalid ? true : validMessage || childRequired ? false : undefined),
       required: childElement.props.required ?? (required || undefined),
     });
   } else {
@@ -81,7 +102,29 @@ export function FormField({
   }
 
   return (
-    <div className={`hobiui-field ${className}`.trim()}>
+    <div
+      className={`hobiui-field ${className}`.trim()}
+      onBlurCapture={(event) => {
+        if (event.target instanceof HTMLElement && event.target.matches("input, select, textarea")) {
+          setNativeUserInvalid(matchesUserInvalid(event.target));
+        }
+      }}
+      onChangeCapture={(event) => {
+        if (event.target instanceof HTMLElement && event.target.matches("input, select, textarea")) {
+          setNativeUserInvalid(matchesUserInvalid(event.target));
+        }
+      }}
+      onInputCapture={(event) => {
+        if (nativeUserInvalid && event.target instanceof HTMLElement && event.target.matches("input, select, textarea")) {
+          setNativeUserInvalid(matchesUserInvalid(event.target));
+        }
+      }}
+      onInvalidCapture={(event) => {
+        if (event.target instanceof HTMLElement && event.target.matches("input, select, textarea")) {
+          setNativeUserInvalid(true);
+        }
+      }}
+    >
       <div className="hobiui-field__header">
         <label className="hobiui-field__label" htmlFor={controlId}>
           <span>{label}</span>
@@ -112,7 +155,9 @@ export function FormField({
             </p>
           ) : validMessage ? (
             <p id={validId} className="hobiui-field__valid">
-              <span aria-hidden="true">[OK]</span>
+              <span className="hobiui-field__valid-tag" aria-hidden="true">
+                [OK]
+              </span>
               <span>{validMessage}</span>
             </p>
           ) : null}

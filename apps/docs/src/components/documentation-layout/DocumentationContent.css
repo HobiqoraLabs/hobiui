@@ -30,8 +30,7 @@
   scroll-margin-top: 24px;
 }
 
-.hobiui-docs-page p,
-.hobiui-docs-page li {
+.hobiui-docs-page :is(p, li):not([class*="hobiui-"]) {
   color: var(--hobiui-color-text-muted);
   font-size: .9375rem;
   line-height: var(--hobiui-line-height-body, 1.55);
