@@ -36,32 +36,105 @@ import {
 } from "@hobiui/react";
 import ComponentPlayground from "./ComponentPlayground";
 
-export function AlertPlayground() {
-  const [variant, setVariant] = useState<AlertVariant>("info");
+function AlertPreviewInner({
+  variant,
+  showTitle,
+  dismissible,
+  dismissed,
+  onDismiss,
+  onReset,
+}: {
+  variant: AlertVariant;
+  showTitle: boolean;
+  dismissible: boolean;
+  dismissed: boolean;
+  onDismiss: () => void;
+  onReset: () => void;
+}) {
   const { locale } = useHobiLocale();
   const isHi = locale.startsWith("hi");
-  const code = `import { Alert } from "@hobiui/react";\n\n<Alert variant="${variant}" title="${isHi ? "सेवा सूचना" : "Service notice"}">\n  ${isHi ? "आवेदन जमा करने की अंतिम तिथि 30 नवंबर है।" : "Applications remain open until 30 November."}\n</Alert>`;
+
+  if (dismissed) {
+    return (
+      <Button variant="hairline" size="sm" onClick={onReset}>
+        {isHi ? "सूचना फिर दिखाएं" : "Show alert again"}
+      </Button>
+    );
+  }
+
+  return (
+    <Alert
+      variant={variant}
+      title={showTitle ? (isHi ? "सेवा सूचना" : "Service notice") : undefined}
+      dismissible={dismissible}
+      onDismiss={onDismiss}
+    >
+      {isHi ? "आवेदन जमा करने की अंतिम तिथि 30 नवंबर है।" : "Applications remain open until 30 November."}
+    </Alert>
+  );
+}
+
+export function AlertPlayground() {
+  const [variant, setVariant] = useState<AlertVariant>("info");
+  const [showTitle, setShowTitle] = useState(true);
+  const [dismissible, setDismissible] = useState(true);
+  const [dismissed, setDismissed] = useState(false);
+  const { locale } = useHobiLocale();
+  const isHi = locale.startsWith("hi");
+
+  const code = ({ lang }: { lang: "en" | "hi" }) => {
+    const hi = lang === "hi";
+    return `import { Alert } from "@hobiui/react";
+
+<Alert
+  variant="${variant}"${showTitle ? `\n  title="${hi ? "सेवा सूचना" : "Service notice"}"` : ""}${dismissible ? "\n  dismissible\n  onDismiss={() => setOpen(false)}" : ""}
+>
+  ${hi ? "आवेदन जमा करने की अंतिम तिथि 30 नवंबर है।" : "Applications remain open until 30 November."}
+</Alert>`;
+  };
 
   return (
     <ComponentPlayground
       title={isHi ? "Alert उदाहरण" : "Alert"}
-      description={isHi ? "स्थिति के अनुसार प्रकार बदलें।" : "Switch semantic notice variants."}
+      description={isHi ? "स्थिति के अनुसार प्रकार, शीर्षक और बंद करने योग्य विकल्प बदलें।" : "Switch semantic notice variants, optional title, and dismissible state."}
       code={code}
       controls={(
-        <label className="component-playground__field">
-          <span>{isHi ? "प्रकार" : "Variant"}</span>
-          <select value={variant} onChange={(e) => setVariant(e.currentTarget.value as AlertVariant)}>
-            <option value="info">info</option>
-            <option value="success">success</option>
-            <option value="warning">warning</option>
-            <option value="error">error</option>
-          </select>
-        </label>
+        <>
+          <label className="component-playground__field">
+            <span>{isHi ? "प्रकार" : "Variant"}</span>
+            <select value={variant} onChange={(e) => setVariant(e.currentTarget.value as AlertVariant)}>
+              <option value="info">info</option>
+              <option value="success">success</option>
+              <option value="warning">warning</option>
+              <option value="error">error</option>
+            </select>
+          </label>
+          <label className="component-playground__toggle">
+            <input type="checkbox" checked={showTitle} onChange={(e) => setShowTitle(e.currentTarget.checked)} />
+            <span>{isHi ? "शीर्षक दिखाएं" : "Show title"}</span>
+          </label>
+          <label className="component-playground__toggle">
+            <input
+              type="checkbox"
+              checked={dismissible}
+              onChange={(e) => {
+                setDismissible(e.currentTarget.checked);
+                setDismissed(false);
+              }}
+            />
+            <span>{isHi ? "बंद करने योग्य" : "Dismissible"}</span>
+          </label>
+        </>
       )}
     >
-      <Alert variant={variant} title={isHi ? "सेवा सूचना" : "Service notice"}>
-        {isHi ? "आवेदन जमा करने की अंतिम तिथि 30 नवंबर है।" : "Applications remain open until 30 November."}
-      </Alert>
+      <AlertPreviewInner
+        variant={variant}
+        showTitle={showTitle}
+        dismissible={dismissible}
+        dismissed={dismissed}
+        onDismiss={() => setDismissed(true)}
+        onReset={() => setDismissed(false)}
+      />
     </ComponentPlayground>
   );
 }
@@ -503,22 +576,77 @@ export function SummaryListPlayground() {
   );
 }
 
+function ToastPreviewInner({
+  durationMs,
+  toasts,
+  onTrigger,
+  onDismiss,
+  onClearAll,
+}: {
+  durationMs: number;
+  toasts: ToastItem[];
+  onTrigger: (isHi: boolean) => void;
+  onDismiss: (id: string) => void;
+  onClearAll: () => void;
+}) {
+  const { locale } = useHobiLocale();
+  const isHi = locale.startsWith("hi");
+
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", justifyContent: "center", alignItems: "center" }}>
+      <Button variant="solid" size="sm" onClick={() => onTrigger(isHi)}>
+        {isHi ? "टोस्ट ट्रिगर करें" : "Trigger toast"}
+      </Button>
+      {toasts.length > 0 && (
+        <Button variant="hairline" size="sm" onClick={onClearAll}>
+          {isHi ? `सभी हटाएं (${toasts.length})` : `Clear all (${toasts.length})`}
+        </Button>
+      )}
+      <ToastRegion toasts={toasts} onDismiss={onDismiss} />
+      {durationMs === 0 && (
+        <span className="component-playground__control-note">
+          {isHi ? "स्थायी सूचना: ESC या X से बंद करें।" : "Persistent: dismiss with ESC or close button."}
+        </span>
+      )}
+    </div>
+  );
+}
+
 export function ToastPlayground() {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const [variant, setVariant] = useState<ToastVariant>("success");
+  const [durationMs, setDurationMs] = useState<number>(4000);
   const { locale } = useHobiLocale();
   const isHi = locale.startsWith("hi");
-  const code = `import { ToastRegion } from "@hobiui/react";\n\n<ToastRegion\n  toasts={[{ id: "1", title: "Saved", description: "Draft saved.", variant: "${variant}", duration: 4000 }]}\n  onDismiss={dismiss}\n/>`;
 
-  const pushToast = () => {
+  const code = ({ lang }: { lang: "en" | "hi" }) => {
+    const hi = lang === "hi";
+    const title = hi ? `सूचना (${variant})` : `Notice (${variant})`;
+    const desc = hi ? "आपके परिवर्तन सहेजे गए हैं।" : "Your changes have been recorded.";
+    return `import { ToastRegion } from "@hobiui/react";
+
+<ToastRegion
+  toasts={[
+    {
+      id: "1",
+      title: "${title}",
+      description: "${desc}",
+      variant: "${variant}",${durationMs > 0 ? `\n      duration: ${durationMs},` : ""}
+    },
+  ]}
+  onDismiss={dismiss}
+/>`;
+  };
+
+  const pushToast = (hi: boolean) => {
     setToasts((prev) => [
       ...prev,
       {
-        id: String(Date.now()),
-        title: isHi ? "संदेश" : `Notice (${variant})`,
-        description: isHi ? "आपका ड्राफ्ट सुरक्षित कर लिया गया है।" : "Your changes have been recorded.",
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        title: hi ? `सूचना (${variant})` : `Notice (${variant})`,
+        description: hi ? "आपके परिवर्तन सहेजे गए हैं।" : "Your changes have been recorded.",
         variant,
-        duration: 4000,
+        duration: durationMs > 0 ? durationMs : undefined,
       },
     ]);
   };
@@ -526,7 +654,7 @@ export function ToastPlayground() {
   return (
     <ComponentPlayground
       title="Toast"
-      description={isHi ? "प्रकार चुनें और लाइव टोस्ट सूचना दिखाएं।" : "Choose a variant and trigger a live notification."}
+      description={isHi ? "प्रकार व अवधि चुनें और लाइव टोस्ट सूचना ट्रिगर करें।" : "Choose a variant and duration, then trigger a live notification."}
       code={code}
       controls={(
         <>
@@ -539,18 +667,24 @@ export function ToastPlayground() {
               <option value="error">error</option>
             </select>
           </label>
-          <Button size="sm" onClick={pushToast}>
-            {isHi ? "सूचना दिखाएं" : "Show toast"}
-          </Button>
+          <label className="component-playground__field">
+            <span>{isHi ? "अवधि" : "Duration"}</span>
+            <select value={String(durationMs)} onChange={(e) => setDurationMs(Number(e.currentTarget.value))}>
+              <option value="4000">4000 ms</option>
+              <option value="8000">8000 ms</option>
+              <option value="0">{isHi ? "स्थायी (Persistent)" : "Persistent"}</option>
+            </select>
+          </label>
         </>
       )}
     >
-      <div style={{ display: "grid", gap: "8px", justifyItems: "center" }}>
-        <Button variant="hairline" size="sm" onClick={pushToast}>
-          {isHi ? "टोस्ट ट्रिगर करें" : "Trigger toast"}
-        </Button>
-        <ToastRegion toasts={toasts} onDismiss={(id) => setToasts((prev) => prev.filter((item) => item.id !== id))} />
-      </div>
+      <ToastPreviewInner
+        durationMs={durationMs}
+        toasts={toasts}
+        onTrigger={pushToast}
+        onDismiss={(id) => setToasts((prev) => prev.filter((item) => item.id !== id))}
+        onClearAll={() => setToasts([])}
+      />
     </ComponentPlayground>
   );
 }
@@ -664,26 +798,102 @@ export function ShellPreviewPlayground() {
   );
 }
 
-export function FileUploadPlayground() {
+function FileUploadPreviewInner({
+  multiple,
+  enforceMaxSize,
+  invalid,
+  disabled,
+}: {
+  multiple: boolean;
+  enforceMaxSize: boolean;
+  invalid: boolean;
+  disabled: boolean;
+}) {
   const { locale } = useHobiLocale();
   const isHi = locale.startsWith("hi");
-  const code = `import { FileUpload, FormField } from "@hobiui/react";\n\n<FormField label="Supporting document" hint="PDF or JPG up to 2 MB">\n  <FileUpload accept=".pdf,.jpg,.png" />\n</FormField>`;
+
+  return (
+    <div style={{ width: "100%" }}>
+      <FormField
+        label={isHi ? "प्रमाणपत्र अपलोड करें" : "Supporting document"}
+        hint={
+          enforceMaxSize
+            ? (isHi ? "2 MB तक की PDF, JPG या PNG फ़ाइल चुनें" : "PDF, JPG, or PNG up to 2 MB")
+            : (isHi ? "PDF, JPG या PNG फ़ाइल चुनें" : "Select a PDF, JPG, or PNG file")
+        }
+        error={invalid ? (isHi ? "कृपया मान्य प्रमाणपत्र अपलोड करें।" : "Please upload a valid supporting document.") : undefined}
+        reserveStatusSpace={false}
+      >
+        <FileUpload
+          accept=".pdf,.jpg,.png"
+          multiple={multiple}
+          maxSizeBytes={enforceMaxSize ? 2 * 1024 * 1024 : undefined}
+          invalid={invalid}
+          disabled={disabled}
+        />
+      </FormField>
+    </div>
+  );
+}
+
+export function FileUploadPlayground() {
+  const [multiple, setMultiple] = useState(false);
+  const [enforceMaxSize, setEnforceMaxSize] = useState(true);
+  const [invalid, setInvalid] = useState(false);
+  const [disabled, setDisabled] = useState(false);
+  const { locale } = useHobiLocale();
+  const isHi = locale.startsWith("hi");
+
+  const code = ({ lang }: { lang: "en" | "hi" }) => {
+    const hi = lang === "hi";
+    const label = hi ? "प्रमाणपत्र अपलोड करें" : "Supporting document";
+    const hint = enforceMaxSize
+      ? (hi ? "2 MB तक की PDF, JPG या PNG फ़ाइल चुनें" : "PDF, JPG, or PNG up to 2 MB")
+      : (hi ? "PDF, JPG या PNG फ़ाइल चुनें" : "Select a PDF, JPG, or PNG file");
+    return `import { FileUpload, FormField } from "@hobiui/react";
+
+<FormField
+  label="${label}"
+  hint="${hint}"${invalid ? `\n  error="${hi ? "कृपया मान्य प्रमाणपत्र अपलोड करें।" : "Please upload a valid supporting document."}"` : ""}
+>
+  <FileUpload
+    accept=".pdf,.jpg,.png"${multiple ? "\n    multiple" : ""}${enforceMaxSize ? "\n    maxSizeBytes={2 * 1024 * 1024}" : ""}${invalid ? "\n    invalid" : ""}${disabled ? "\n    disabled" : ""}
+  />
+</FormField>`;
+  };
 
   return (
     <ComponentPlayground
       title="FileUpload"
-      description={isHi ? "दस्तावेज़ चुनने और हटाने का नियंत्रण।" : "Accessible file selector with file list and removal."}
+      description={isHi ? "फ़ाइल प्रकार/आकार सत्यापन, एकाधिक अपलोड और हटाने का नियंत्रण।" : "Accessible file selector with type and max-size validation, file list, and removal."}
       code={code}
-      controls={<span className="component-playground__control-note">{isHi ? "कोई भी फ़ाइल चुनें।" : "Select a sample file."}</span>}
+      controls={(
+        <>
+          <label className="component-playground__toggle">
+            <input type="checkbox" checked={multiple} onChange={(e) => setMultiple(e.currentTarget.checked)} />
+            <span>{isHi ? "एकाधिक फ़ाइलें (Multiple)" : "Multiple files"}</span>
+          </label>
+          <label className="component-playground__toggle">
+            <input type="checkbox" checked={enforceMaxSize} onChange={(e) => setEnforceMaxSize(e.currentTarget.checked)} />
+            <span>{isHi ? "अधिकतम 2 MB सीमा" : "Max 2 MB"}</span>
+          </label>
+          <label className="component-playground__toggle">
+            <input type="checkbox" checked={invalid} onChange={(e) => setInvalid(e.currentTarget.checked)} />
+            <span>{isHi ? "अमान्य (Invalid)" : "Invalid"}</span>
+          </label>
+          <label className="component-playground__toggle">
+            <input type="checkbox" checked={disabled} onChange={(e) => setDisabled(e.currentTarget.checked)} />
+            <span>{isHi ? "अक्षम (Disabled)" : "Disabled"}</span>
+          </label>
+        </>
+      )}
     >
-      <div style={{ width: "100%" }}>
-        <FormField
-          label={isHi ? "प्रमाणपत्र अपलोड करें" : "Supporting document"}
-          hint={isHi ? "PDF या JPG फ़ाइल चुनें" : "Select a PDF or JPG file"}
-        >
-          <FileUpload accept=".pdf,.jpg,.png" />
-        </FormField>
-      </div>
+      <FileUploadPreviewInner
+        multiple={multiple}
+        enforceMaxSize={enforceMaxSize}
+        invalid={invalid}
+        disabled={disabled}
+      />
     </ComponentPlayground>
   );
 }

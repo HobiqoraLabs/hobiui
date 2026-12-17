@@ -7,3 +7,12 @@ import { FileUploadPlayground } from "../../components/component-playground/Port
 <h2 id="playground">Playground</h2>
 
 <FileUploadPlayground />
+
+<h2 id="props">Props</h2>
+
+`accept` filters and validates dropped or selected extensions/MIME types, while `maxSizeBytes` rejects oversized files with an inline `role="alert"` message and calls `onRejectedFiles`. `multiple`, `invalid`, `disabled`, `buttonLabel`, `emptyLabel`, and `onFilesChange` are supported alongside standard `<input type="file">` attributes.
+
+<h2 id="guidance">Guidance</h2>
+
+- State accepted formats and size limits clearly in `FormField` `hint` text before the user opens the picker.
+- Preserve keyboard access for removing uploaded files via each row's `Remove` button (`aria-label` includes the filename).

@@ -7,3 +7,12 @@ import { ToastPlayground } from "../../../components/component-playground/Portal
 <h2 id="playground">प्लेग्राउंड</h2>
 
 <ToastPlayground />
+
+<h2 id="props">प्रॉप्स</h2>
+
+`ToastRegion` में `toasts` (`{ id, title?, description, variant?, duration? }[]`), `onDismiss`, और `aria-label` स्वीकार किए जाते हैं। स्थायी सूचनाओं के लिए `duration` न दें—उपयोगकर्ता उन्हें बंद बटन, `Escape`, या स्वाइप से बंद कर सकते हैं।
+
+<h2 id="guidance">दिशानिर्देश</h2>
+
+- गैर-अवरोधक त्वरित पुष्टि के लिए टोस्ट का उपयोग करें; फ़ॉर्म त्रुटियों या महत्वपूर्ण चेतावनियों के लिए [Alert](?page=alert&lang=hi) चुनें।
+- सूचना पाठ छोटा रखें ताकि मोबाइल और `200%` टेक्स्ट ज़ूम पर भी साफ पढ़ा जा सके।

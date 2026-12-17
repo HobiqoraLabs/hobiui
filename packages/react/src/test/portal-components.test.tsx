@@ -99,6 +99,31 @@ describe("Extended portal form components", () => {
     await user.click(screen.getByRole("button", { name: "हटाएं id-proof.pdf" }));
     expect(onFilesChange).toHaveBeenLastCalledWith([]);
   });
+
+  it("rejects disallowed file types and oversized files in FileUpload", async () => {
+    const user = userEvent.setup({ applyAccept: false });
+    const onRejectedFiles = vi.fn();
+    const badTypeFile = new File(["hello"], "notes.txt", { type: "text/plain" });
+    const bigPdf = new File(["0123456789012345"], "large.pdf", { type: "application/pdf" });
+
+    render(
+      <FileUpload
+        accept=".pdf,.jpg"
+        maxSizeBytes={10}
+        onRejectedFiles={onRejectedFiles}
+      />,
+    );
+
+    const fileInput = document.querySelector('input[type="file"]') as HTMLInputElement;
+    await user.upload(fileInput, badTypeFile);
+    expect(screen.getByRole("alert")).toHaveTextContent("Unsupported file format.");
+    expect(fileInput).toHaveAttribute("aria-invalid", "true");
+    expect(onRejectedFiles).toHaveBeenLastCalledWith([{ file: badTypeFile, reason: "type" }]);
+
+    await user.upload(fileInput, bigPdf);
+    expect(screen.getByRole("alert")).toHaveTextContent("File exceeds maximum allowed size.");
+    expect(onRejectedFiles).toHaveBeenLastCalledWith([{ file: bigPdf, reason: "size" }]);
+  });
 });
 
 describe("Content, navigation, and feedback components", () => {

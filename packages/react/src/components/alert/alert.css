@@ -3,7 +3,7 @@
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: start;
   gap: var(--hobiui-space-3);
-  padding: var(--hobiui-space-3) var(--hobiui-space-4);
+  padding: calc(var(--hobiui-density-pad-y, 6px) * 2) var(--hobiui-density-pad-x, var(--hobiui-space-4));
   border: 1px solid var(--hobiui-color-border-hairline);
   border-inline-start: 3px solid var(--hobiui-color-info);
   border-radius: var(--hobiui-radius-control);
@@ -46,7 +46,7 @@
   min-width: 0;
 }
 
-.hobiui-alert__title {
+.hobiui-alert .hobiui-alert__title {
   margin: 0;
   color: var(--hobiui-color-text-strong);
   font-size: calc(var(--hobiui-font-size-md) * var(--hobiui-indic-optical-scale, 1));

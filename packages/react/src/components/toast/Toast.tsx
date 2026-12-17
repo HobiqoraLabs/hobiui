@@ -131,9 +131,31 @@ export function ToastRegion({
   className = "",
 }: ToastRegionProps) {
   const { messages } = useHobiLocale();
+  const regionRef = useRef<HTMLDivElement | null>(null);
+  const lastExternalFocusRef = useRef<HTMLElement | null>(null);
   const [exitingToasts, setExitingToasts] = useState<ToastItem[]>([]);
   const prevToastsRef = useRef<ToastItem[]>(toasts);
   const exitTimersRef = useRef<Map<string, number>>(new Map());
+
+  const handleDismiss = (id: string) => {
+    const active = typeof document !== "undefined" ? document.activeElement : null;
+    const regionEl = regionRef.current;
+    const wasFocusedInside = Boolean(active && regionEl?.contains(active));
+    const remainingCount = toasts.filter((item) => item.id !== id).length;
+
+    onDismiss(id);
+
+    if (wasFocusedInside && typeof window !== "undefined") {
+      window.setTimeout(() => {
+        if (remainingCount > 0) {
+          const nextClose = regionRef.current?.querySelector<HTMLButtonElement>(".hobiui-toast:not([data-exiting='true']) .hobiui-toast__close");
+          nextClose?.focus();
+        } else if (lastExternalFocusRef.current?.isConnected) {
+          lastExternalFocusRef.current.focus();
+        }
+      }, 0);
+    }
+  };
 
   useEffect(() => {
     const previous = prevToastsRef.current;
@@ -179,9 +201,16 @@ export function ToastRegion({
 
   return (
     <div
+      ref={regionRef}
       role="region"
       aria-label={ariaLabel ?? messages.toast.regionLabel}
       className={`hobiui-toast-region ${className}`.trim()}
+      onFocusCapture={(event) => {
+        const related = event.relatedTarget;
+        if (related instanceof HTMLElement && !regionRef.current?.contains(related)) {
+          lastExternalFocusRef.current = related;
+        }
+      }}
     >
       {visibleExiting.map((toast) => (
         <ToastCard
@@ -189,7 +218,7 @@ export function ToastRegion({
           toast={toast}
           dismissLabel={messages.toast.dismissLabel}
           exiting
-          onDismiss={onDismiss}
+          onDismiss={handleDismiss}
         />
       ))}
       {toasts.map((toast) => (
@@ -197,7 +226,7 @@ export function ToastRegion({
           key={toast.id}
           toast={toast}
           dismissLabel={messages.toast.dismissLabel}
-          onDismiss={onDismiss}
+          onDismiss={handleDismiss}
         />
       ))}
     </div>

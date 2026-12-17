@@ -7,3 +7,12 @@ import { ToastPlayground } from "../../components/component-playground/PortalPla
 <h2 id="playground">Playground</h2>
 
 <ToastPlayground />
+
+<h2 id="props">Props</h2>
+
+`ToastRegion` accepts `toasts` (`{ id, title?, description, variant?, duration? }[]`), `onDismiss`, and `aria-label`. Omit `duration` for persistent notifications that stay open until dismissed via the close button, `Escape`, or horizontal swipe.
+
+<h2 id="guidance">Guidance</h2>
+
+- Use toasts for brief non-blocking confirmations; use [Alert](?page=alert) for critical errors or notices that must remain visible in document flow.
+- Keep toast copy short so notifications remain readable at `200%` text zoom and narrow viewports.

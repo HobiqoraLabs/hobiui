@@ -428,7 +428,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--hobiui-space-3);
-  padding: var(--hobiui-space-4);
+  padding: calc(var(--hobiui-density-pad-y, 6px) * 2) var(--hobiui-density-pad-x, var(--hobiui-space-4));
   border: 1.5px dashed var(--hobiui-color-border-strong);
   border-radius: var(--hobiui-radius-control);
   background: var(--hobiui-color-surface-recessed);
@@ -444,23 +444,42 @@
   border-color: var(--hobiui-color-error);
 }
 
+.hobiui-file-upload[data-disabled="true"] .hobiui-file-upload__dropzone {
+  cursor: not-allowed;
+  opacity: 0.52;
+}
+
 .hobiui-file-upload__input {
   position: absolute;
   width: 1px;
   height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
 }
 
 .hobiui-file-upload__meta {
-  color: var(--hobiui-color-text-muted);
+  color: var(--hobiui-color-text-secondary);
   font-family: var(--hobiui-font-mono);
   font-size: var(--hobiui-font-size-xs);
   font-variant-numeric: tabular-nums;
 }
 
-.hobiui-file-upload__list {
+.hobiui-file-upload .hobiui-file-upload__error {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0;
+  color: var(--hobiui-color-error);
+  font-size: calc(var(--hobiui-font-size-xs) * var(--hobiui-indic-optical-scale, 1));
+  font-weight: 550;
+  line-height: var(--hobiui-line-height-ui, 1.4);
+}
+
+.hobiui-file-upload .hobiui-file-upload__list {
   display: grid;
   gap: 0;
   margin: 0;
@@ -494,7 +513,7 @@
 }
 
 .hobiui-file-upload__file-size {
-  color: var(--hobiui-color-text-muted);
+  color: var(--hobiui-color-text-secondary);
   font-family: var(--hobiui-font-mono);
   font-size: var(--hobiui-font-size-xs);
   font-variant-numeric: tabular-nums;

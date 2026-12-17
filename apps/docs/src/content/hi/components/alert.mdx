@@ -7,3 +7,12 @@ import { AlertPlayground } from "../../../components/component-playground/Portal
 <h2 id="playground">प्लेग्राउंड</h2>
 
 <AlertPlayground />
+
+<h2 id="props">प्रॉप्स</h2>
+
+`variant` में `"info" | "success" | "warning" | "error"` स्वीकार किए जाते हैं (`warning`/`error` के लिए `role="alert"` और `info`/`success` के लिए `role="status"`). वैकल्पिक `title`, `icon`, `dismissible`, `dismissLabel`, और `onDismiss` प्रॉप्स भी समर्थित हैं।
+
+<h2 id="guidance">दिशानिर्देश</h2>
+
+- पेज के भीतर स्थायी सूचनाओं के लिए `Alert` और किसी कार्य के बाद अस्थायी सूचनाओं के लिए [Toast](?page=toast&lang=hi) का उपयोग करें।
+- संदेश संक्षिप्त रखें और स्पष्ट बताएं कि अगला कदम क्या है।

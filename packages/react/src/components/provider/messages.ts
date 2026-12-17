@@ -50,6 +50,8 @@ export interface HobiMessages {
     chooseFiles: string;
     removeFile: string;
     noFileSelected: string;
+    invalidFileType: string;
+    fileTooLarge: string;
   };
   formField: {
     optionalLabel: string;
@@ -139,6 +141,8 @@ export const DEFAULT_MESSAGES_EN: HobiMessages = {
     chooseFiles: "Choose file",
     removeFile: "Remove",
     noFileSelected: "No file selected",
+    invalidFileType: "Unsupported file format.",
+    fileTooLarge: "File exceeds maximum allowed size.",
   },
   formField: {
     optionalLabel: "(optional)",
@@ -222,6 +226,8 @@ export const DEFAULT_MESSAGES_HI: HobiMessages = {
     chooseFiles: "फ़ाइल चुनें",
     removeFile: "हटाएं",
     noFileSelected: "कोई फ़ाइल नहीं चुनी गई",
+    invalidFileType: "फ़ाइल का प्रकार समर्थित नहीं है।",
+    fileTooLarge: "फ़ाइल का आकार अनुमत सीमा से अधिक है।",
   },
   formField: {
     optionalLabel: "(वैकल्पिक)",

@@ -90,7 +90,7 @@ export type { TextareaProps, TextareaSize } from "./components/textarea/Textarea
 export { FormField } from "./components/form-field/FormField";
 export type { FormFieldProps, FormFieldControlProps } from "./components/form-field/FormField";
 export { FileUpload } from "./components/file-upload/FileUpload";
-export type { FileUploadProps } from "./components/file-upload/FileUpload";
+export type { FileUploadProps, FileUploadRejection } from "./components/file-upload/FileUpload";
 export { Accordion } from "./components/accordion/Accordion";
 export type { AccordionProps, AccordionItem } from "./components/accordion/Accordion";
 export { SummaryList } from "./components/summary-list/SummaryList";

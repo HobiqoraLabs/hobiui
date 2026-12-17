@@ -7,3 +7,12 @@ import { AlertPlayground } from "../../components/component-playground/PortalPla
 <h2 id="playground">Playground</h2>
 
 <AlertPlayground />
+
+<h2 id="props">Props</h2>
+
+`variant` accepts `"info" | "success" | "warning" | "error"` (setting `role="alert"` for `warning`/`error` and `role="status"` for `info`/`success`). Optional `title`, `icon`, `dismissible`, `dismissLabel`, and `onDismiss` props are supported.
+
+<h2 id="guidance">Guidance</h2>
+
+- Use `Alert` for inline persistent page notices; use [Toast](?page=toast) for transient feedback after an action.
+- Keep alert titles concise and actionable so users know what changed or what step is needed next.
