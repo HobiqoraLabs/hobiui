@@ -26,20 +26,33 @@
   font-weight: 500;
   line-height: var(--hobiui-line-height-ui, 1.35);
   opacity: 0;
+  clip-path: inset(50%);
   pointer-events: none;
-  visibility: hidden;
   transition:
     opacity var(--hobiui-motion-fast) 60ms,
-    transform var(--hobiui-motion-fast) 60ms,
-    visibility var(--hobiui-motion-fast) 60ms;
+    transform var(--hobiui-motion-fast) 60ms;
 }
 
-.hobiui-tooltip:not([data-dismissed="true"]):hover .hobiui-tooltip__content,
+.hobiui-tooltip[data-placement="bottom"] .hobiui-tooltip__content {
+  inset-block-end: auto;
+  inset-block-start: calc(100% + 8px);
+  transform: translate(-50%, -3px);
+}
+
 .hobiui-tooltip:not([data-dismissed="true"]):focus-within .hobiui-tooltip__content {
   transform: translate(-50%, 0);
   opacity: 1;
-  visibility: visible;
+  clip-path: none;
   pointer-events: auto;
+}
+
+@media (hover: hover) {
+  .hobiui-tooltip:not([data-dismissed="true"]):hover .hobiui-tooltip__content {
+    transform: translate(-50%, 0);
+    opacity: 1;
+    clip-path: none;
+    pointer-events: auto;
+  }
 }
 
 .hobiui-tooltip__kbd {

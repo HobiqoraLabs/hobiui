@@ -18,9 +18,7 @@
   overflow: visible;
   transition:
     transform var(--hobiui-motion-fast),
-    background-color var(--hobiui-motion-fast),
     border-color var(--hobiui-motion-fast),
-    color var(--hobiui-motion-fast),
     box-shadow var(--hobiui-motion-fast);
 }
 

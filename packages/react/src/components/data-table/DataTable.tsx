@@ -114,11 +114,15 @@ export function DataTable<Row>({
   }, [collator, columns, filteredRows, sort]);
 
   const toggleSort = (columnId: string) => {
-    setSort((current) =>
-      current?.columnId === columnId
-        ? { columnId, direction: current.direction === "ascending" ? "descending" : "ascending" }
-        : { columnId, direction: "ascending" },
-    );
+    setSort((current) => {
+      if (current?.columnId !== columnId) {
+        return { columnId, direction: "ascending" };
+      }
+      if (current.direction === "ascending") {
+        return { columnId, direction: "descending" };
+      }
+      return null;
+    });
   };
 
   const handleSearchInput = (nextValue: string) => {
@@ -135,9 +139,15 @@ export function DataTable<Row>({
   };
 
   const colSpan = Math.max(columns.length, 1);
+  const sortStatusText = sort
+    ? `${String(columns.find((col) => col.id === sort.columnId)?.header ?? sort.columnId)}: ${sort.direction} (${sortedRows.length})`
+    : "";
 
   return (
     <div className={`hobiui-data-table-shell ${className}`.trim()}>
+      <span role="status" className="hobiui-data-table__visually-hidden">
+        {sortStatusText}
+      </span>
       {(searchable || toolbar) && (
         <div className="hobiui-data-table__toolbar">
           {searchable && (
@@ -185,6 +195,7 @@ export function DataTable<Row>({
                       <button
                         className="hobiui-data-table__sort"
                         type="button"
+                        aria-description="Sortable"
                         onClick={() => toggleSort(column.id)}
                       >
                         <span>{column.header}</span>

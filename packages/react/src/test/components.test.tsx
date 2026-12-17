@@ -9,7 +9,7 @@ import { Checkbox } from "../components/checkbox/Checkbox";
 import { DataTable } from "../components/data-table/DataTable";
 import { Dialog } from "../components/dialog/Dialog";
 import { Input } from "../components/input/Input";
-import { ProgressBar } from "../components/loading/Loading";
+import { ProgressBar, Spinner } from "../components/loading/Loading";
 import { Radio } from "../components/radio/Radio";
 import { Select } from "../components/select/Select";
 import { Switch } from "../components/switch/Switch";
@@ -343,12 +343,22 @@ describe("DataTable", () => {
 
     const table = screen.getByRole("table", { name: "Packages" });
     const sortButton = within(table).getByRole("button", { name: /Name/ });
+    expect(sortButton).toHaveAttribute("aria-description", "Sortable");
     await user.click(sortButton);
     expect(within(table).getByRole("columnheader", { name: /Name/ })).toHaveAttribute("aria-sort", "ascending");
     expect(within(table).getAllByRole("rowheader").map((cell) => cell.textContent)).toEqual(["Icons", "Tokens"]);
+    const status = screen.getByRole("status");
+    expect(table.contains(status)).toBe(false);
+    expect(status).toHaveTextContent(/Name.*ascending/i);
 
     await user.click(sortButton);
     expect(within(table).getByRole("columnheader", { name: /Name/ })).toHaveAttribute("aria-sort", "descending");
+    expect(status).toHaveTextContent(/Name.*descending/i);
+
+    await user.click(sortButton);
+    expect(within(table).getByRole("columnheader", { name: /Name/ })).not.toHaveAttribute("aria-sort");
+    expect(within(table).getAllByRole("rowheader").map((cell) => cell.textContent)).toEqual(["Tokens", "Icons"]);
+    expect(status).toHaveTextContent("");
   });
 
   it("shows the configured empty state", () => {
@@ -435,15 +445,16 @@ describe("Dialog and Tooltip", () => {
     expect(onOpenChange).toHaveBeenCalledWith(false);
   });
 
-  it("associates tooltip help, shortcut chip, and Escape dismissal with its trigger", async () => {
+  it("associates tooltip help, placement, shortcut chip, and Escape dismissal with its trigger", async () => {
     const user = userEvent.setup();
     render(
-      <Tooltip content="Search by name" shortcut="⌘K">
+      <Tooltip content="Search by name" shortcut="⌘K" placement="bottom">
         <button type="button">Search</button>
       </Tooltip>,
     );
 
     const trigger = screen.getByRole("button", { name: "Search" });
+    expect(trigger.closest(".hobiui-tooltip")).toHaveAttribute("data-placement", "bottom");
     const tooltipId = trigger.getAttribute("aria-describedby");
     expect(tooltipId).toBeTruthy();
     const tooltip = document.getElementById(tooltipId!)!;
@@ -454,5 +465,13 @@ describe("Dialog and Tooltip", () => {
     trigger.focus();
     await user.keyboard("{Escape}");
     expect(trigger.closest(".hobiui-tooltip")).toHaveAttribute("data-dismissed", "true");
+  });
+
+  it("exposes an accessible status label on Spinner", () => {
+    const { rerender } = render(<Spinner />);
+    expect(screen.getByRole("status", { name: "Loading..." })).toBeInTheDocument();
+
+    rerender(<Spinner label="Saving draft" />);
+    expect(screen.getByRole("status", { name: "Saving draft" })).toBeInTheDocument();
   });
 });

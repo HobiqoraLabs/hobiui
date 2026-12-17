@@ -613,18 +613,62 @@ export function PaginationPlayground() {
   );
 }
 
-export function StepsPlayground() {
-  const [currentStep, setCurrentStep] = useState(1);
-  const [orientation, setOrientation] = useState<"horizontal" | "vertical">("horizontal");
+function StepsPreviewInner({
+  currentStep,
+  orientation,
+  allowStepBack,
+  onStepSelect,
+}: {
+  currentStep: number;
+  orientation: "horizontal" | "vertical";
+  allowStepBack: boolean;
+  onStepSelect: (step: number) => void;
+}) {
   const { locale } = useHobiLocale();
   const isHi = locale.startsWith("hi");
 
-  const code = `import { Steps } from "@hobiui/react";\n\n<Steps\n  currentStep={${currentStep}}\n  orientation="${orientation}"\n  onStepSelect={setCurrentStep}\n  steps={[\n    { title: "Details", description: "Name & mobile" },\n    { title: "Documents", description: "Upload proof" },\n    { title: "Submit", description: "Final review" },\n  ]}\n/>`;
+  return (
+    <div style={{ width: "100%" }}>
+      <Steps
+        currentStep={currentStep}
+        orientation={orientation}
+        onStepSelect={allowStepBack ? onStepSelect : undefined}
+        steps={[
+          { title: isHi ? "विवरण" : "Details", description: isHi ? "नाम व मोबाइल" : "Name & mobile" },
+          { title: isHi ? "दस्तावेज़" : "Documents", description: isHi ? "प्रमाण अपलोड" : "Upload proof" },
+          { title: isHi ? "पुष्टि" : "Submit", description: isHi ? "अंतिम समीक्षा" : "Final review" },
+        ]}
+      />
+    </div>
+  );
+}
+
+export function StepsPlayground() {
+  const [currentStep, setCurrentStep] = useState(1);
+  const [orientation, setOrientation] = useState<"horizontal" | "vertical">("horizontal");
+  const [allowStepBack, setAllowStepBack] = useState(true);
+  const { locale } = useHobiLocale();
+  const isHi = locale.startsWith("hi");
+
+  const code = ({ lang }: { lang: "en" | "hi" }) => {
+    const hi = lang === "hi";
+    return `import { Steps } from "@hobiui/react";
+
+<Steps
+  currentStep={${currentStep}}
+  orientation="${orientation}"${allowStepBack ? "\n  onStepSelect={setCurrentStep}" : ""}
+  steps={[
+    { title: "${hi ? "विवरण" : "Details"}", description: "${hi ? "नाम व मोबाइल" : "Name & mobile"}" },
+    { title: "${hi ? "दस्तावेज़" : "Documents"}", description: "${hi ? "प्रमाण अपलोड" : "Upload proof"}" },
+    { title: "${hi ? "पुष्टि" : "Submit"}", description: "${hi ? "अंतिम समीक्षा" : "Final review"}" },
+  ]}
+/>`;
+  };
 
   return (
     <ComponentPlayground
       title="Steps"
-      description={isHi ? "दिशा बदलें या पूर्ण किए गए चरण पर क्लिक करें।" : "Switch orientation or click a completed step."}
+      description={isHi ? "दिशा बदलें या पूर्ण किए गए चरण पर क्लिक करें।" : "Switch orientation, active step, or click back onto a completed step."}
       code={code}
       controls={(
         <>
@@ -643,21 +687,19 @@ export function StepsPlayground() {
               <option value="2">Step 3</option>
             </select>
           </label>
+          <label className="component-playground__toggle">
+            <input type="checkbox" checked={allowStepBack} onChange={(e) => setAllowStepBack(e.currentTarget.checked)} />
+            <span>{isHi ? "चरण वापसी सक्षम" : "Clickable completed steps"}</span>
+          </label>
         </>
       )}
     >
-      <div style={{ width: "100%" }}>
-        <Steps
-          currentStep={currentStep}
-          orientation={orientation}
-          onStepSelect={setCurrentStep}
-          steps={[
-            { title: isHi ? "विवरण" : "Details", description: isHi ? "नाम व मोबाइल" : "Name & mobile" },
-            { title: isHi ? "दस्तावेज़" : "Documents", description: isHi ? "प्रमाण अपलोड" : "Upload proof" },
-            { title: isHi ? "पुष्टि" : "Submit", description: isHi ? "अंतिम समीक्षा" : "Final review" },
-          ]}
-        />
-      </div>
+      <StepsPreviewInner
+        currentStep={currentStep}
+        orientation={orientation}
+        allowStepBack={allowStepBack}
+        onStepSelect={setCurrentStep}
+      />
     </ComponentPlayground>
   );
 }
@@ -889,22 +931,74 @@ export function ToastPlayground() {
   );
 }
 
+function LoadingPreviewInner({
+  size,
+  progressValue,
+  tone,
+  skeletonVariant,
+  lines,
+}: {
+  size: SpinnerSize;
+  progressValue: number | undefined;
+  tone: "brand" | "signal" | "success";
+  skeletonVariant: "text" | "block" | "circle";
+  lines: number;
+}) {
+  const { locale } = useHobiLocale();
+  const isHi = locale.startsWith("hi");
+
+  return (
+    <div style={{ display: "grid", gap: "16px", width: "100%" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+        <Spinner size={size} />
+        <span style={{ fontSize: "0.875rem" }}>{isHi ? "डेटा लोड हो रहा है..." : "Loading records..."}</span>
+      </div>
+      <ProgressBar
+        value={progressValue}
+        tone={tone}
+        label={isHi ? "दस्तावेज़ सत्यापन" : "Document verification"}
+        showValue
+      />
+      <Skeleton variant={skeletonVariant} lines={skeletonVariant === "text" ? lines : 1} />
+    </div>
+  );
+}
+
 export function LoadingPlayground() {
   const [size, setSize] = useState<SpinnerSize>("md");
+  const [progressOption, setProgressOption] = useState("68");
+  const [tone, setTone] = useState<"brand" | "signal" | "success">("brand");
+  const [skeletonVariant, setSkeletonVariant] = useState<"text" | "block" | "circle">("text");
   const [lines, setLines] = useState("2");
   const { locale } = useHobiLocale();
   const isHi = locale.startsWith("hi");
-  const code = `import { ProgressBar, Skeleton, Spinner } from "@hobiui/react";\n\n<Spinner size="${size}" />\n<ProgressBar value={68} label="${isHi ? "दस्तावेज़ सत्यापन" : "Document verification"}" showValue />\n<Skeleton lines={${lines}} />`;
+
+  const progressValue = progressOption === "indeterminate" ? undefined : Number(progressOption);
+
+  const code = ({ lang }: { lang: "en" | "hi" }) => {
+    const hi = lang === "hi";
+    const progressLabel = hi ? "दस्तावेज़ सत्यापन" : "Document verification";
+    const progressLine = `<ProgressBar${progressValue !== undefined ? ` value={${progressValue}}` : ""}${tone !== "brand" ? ` tone="${tone}"` : ""} label="${progressLabel}" showValue />`;
+    const skeletonLine =
+      skeletonVariant === "text"
+        ? `<Skeleton lines={${lines}} />`
+        : `<Skeleton variant="${skeletonVariant}" />`;
+    return `import { ProgressBar, Skeleton, Spinner } from "@hobiui/react";
+
+<Spinner size="${size}" />
+${progressLine}
+${skeletonLine}`;
+  };
 
   return (
     <ComponentPlayground
       title={isHi ? "Spinner, ProgressBar व Skeleton" : "Spinner, ProgressBar & Skeleton"}
-      description={isHi ? "स्पिनर आकार, प्रगति बार और स्केलेटन पंक्तियाँ बदलें।" : "Adjust spinner size, progress bar, and skeleton line count."}
+      description={isHi ? "स्पिनर आकार, प्रगति बार और स्केलेटन रूप बदलें।" : "Adjust spinner size, progress value/tone, and skeleton variant."}
       code={code}
       controls={(
         <>
           <label className="component-playground__field">
-            <span>{isHi ? "आकार" : "Spinner size"}</span>
+            <span>{isHi ? "स्पिनर आकार" : "Spinner size"}</span>
             <select value={size} onChange={(e) => setSize(e.currentTarget.value as SpinnerSize)}>
               <option value="sm">sm</option>
               <option value="md">md</option>
@@ -912,28 +1006,50 @@ export function LoadingPlayground() {
             </select>
           </label>
           <label className="component-playground__field">
-            <span>{isHi ? "पंक्तियाँ" : "Skeleton lines"}</span>
-            <select value={lines} onChange={(e) => setLines(e.currentTarget.value)}>
-              <option value="1">1</option>
-              <option value="2">2</option>
-              <option value="3">3</option>
+            <span>{isHi ? "प्रगति मान" : "Progress value"}</span>
+            <select value={progressOption} onChange={(e) => setProgressOption(e.currentTarget.value)}>
+              <option value="indeterminate">{isHi ? "अनिश्चित" : "Indeterminate"}</option>
+              <option value="35">35%</option>
+              <option value="68">68%</option>
+              <option value="100">100%</option>
             </select>
           </label>
+          <label className="component-playground__field">
+            <span>{isHi ? "प्रगति टोन" : "Progress tone"}</span>
+            <select value={tone} onChange={(e) => setTone(e.currentTarget.value as "brand" | "signal" | "success")}>
+              <option value="brand">brand</option>
+              <option value="signal">signal</option>
+              <option value="success">success</option>
+            </select>
+          </label>
+          <label className="component-playground__field">
+            <span>{isHi ? "स्केलेटन रूप" : "Skeleton variant"}</span>
+            <select value={skeletonVariant} onChange={(e) => setSkeletonVariant(e.currentTarget.value as "text" | "block" | "circle")}>
+              <option value="text">text</option>
+              <option value="block">block</option>
+              <option value="circle">circle</option>
+            </select>
+          </label>
+          {skeletonVariant === "text" && (
+            <label className="component-playground__field">
+              <span>{isHi ? "पंक्तियाँ" : "Skeleton lines"}</span>
+              <select value={lines} onChange={(e) => setLines(e.currentTarget.value)}>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+              </select>
+            </label>
+          )}
         </>
       )}
     >
-      <div style={{ display: "grid", gap: "16px", width: "100%" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-          <Spinner size={size} />
-          <span style={{ fontSize: "0.875rem" }}>{isHi ? "डेटा लोड हो रहा है..." : "Loading records..."}</span>
-        </div>
-        <ProgressBar
-          value={68}
-          label={isHi ? "दस्तावेज़ सत्यापन" : "Document verification"}
-          showValue
-        />
-        <Skeleton lines={Number(lines)} />
-      </div>
+      <LoadingPreviewInner
+        size={size}
+        progressValue={progressValue}
+        tone={tone}
+        skeletonVariant={skeletonVariant}
+        lines={Number(lines)}
+      />
     </ComponentPlayground>
   );
 }

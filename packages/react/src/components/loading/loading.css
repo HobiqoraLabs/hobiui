@@ -27,7 +27,7 @@
 /* Architectural Progress Bar */
 .hobiui-progress {
   display: grid;
-  gap: var(--hobiui-space-1);
+  gap: var(--hobiui-density-gap, var(--hobiui-space-1));
   width: 100%;
   --_progress-fill: var(--hobiui-color-brand);
 }
@@ -63,40 +63,82 @@
 
 .hobiui-progress__bar {
   appearance: none;
+  container-type: inline-size;
   display: block;
   width: 100%;
-  height: 8px;
+  height: calc(var(--hobiui-density-pad-y, 6px) + 2px);
   border: 1px solid var(--hobiui-color-border-control);
   border-radius: var(--hobiui-radius-xs);
   background: var(--hobiui-color-surface-recessed);
-  overflow: hidden;
+  overflow: clip;
+  --_progress-indeterminate-size: 32%;
+  --_progress-indeterminate-duration: 1.5s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hobiui-progress__bar {
+    --_progress-indeterminate-duration: 10s;
+  }
+}
+
+.hobiui-progress__bar:indeterminate {
+  --_progress-bar-animation: hobiui-progress-indeterminate var(--_progress-indeterminate-duration) infinite linear;
+}
+
+.hobiui-progress__bar:dir(rtl) {
+  --_progress-indeterminate-animation: hobiui-progress-indeterminate var(--_progress-indeterminate-duration) infinite linear reverse;
 }
 
 .hobiui-progress__bar::-webkit-progress-bar {
-  background: var(--hobiui-color-surface-recessed);
+  background: transparent;
 }
 
 .hobiui-progress__bar::-webkit-progress-value {
   background: var(--_progress-fill);
-  transition: width var(--hobiui-motion-fast);
+  transition: inline-size var(--hobiui-motion-fast), width var(--hobiui-motion-fast);
+  animation: var(--_progress-bar-animation, revert-rule);
 }
 
 .hobiui-progress__bar::-moz-progress-bar {
   background: var(--_progress-fill);
+  transition: inline-size var(--hobiui-motion-fast), width var(--hobiui-motion-fast);
+  animation: var(--_progress-bar-animation, revert-rule);
+}
+
+@keyframes hobiui-progress-indeterminate {
+  from,
+  to {
+    inline-size: var(--_progress-indeterminate-size);
+    margin-right: auto;
+  }
+  from {
+    translate: -100%;
+  }
+  to {
+    translate: 100cqi;
+  }
 }
 
 .hobiui-skeleton {
+  --_skeleton-tone: color-mix(in oklab, var(--hobiui-color-surface-recessed) 82%, var(--hobiui-color-text-primary));
+  --_skeleton-highlight: color-mix(in oklab, var(--hobiui-color-surface-recessed) 66%, var(--hobiui-color-text-primary));
   display: block;
   border: 1px solid var(--hobiui-color-border-hairline);
   border-radius: var(--hobiui-radius-sm);
-  background: linear-gradient(
-    90deg,
-    var(--hobiui-color-surface-recessed) 0%,
-    var(--hobiui-color-border-hairline) 50%,
-    var(--hobiui-color-surface-recessed) 100%
-  );
-  background-size: 200% 100%;
-  animation: hobiui-shimmer 1.4s ease-in-out infinite;
+  background-color: var(--_skeleton-tone);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hobiui-skeleton {
+    background-image: linear-gradient(
+      110deg,
+      transparent 0%,
+      var(--_skeleton-highlight) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: hobiui-shimmer 1.6s linear infinite;
+  }
 }
 
 .hobiui-skeleton--circle {
@@ -105,7 +147,7 @@
 
 .hobiui-skeleton-stack {
   display: grid;
-  gap: var(--hobiui-space-2);
+  gap: var(--hobiui-density-gap, var(--hobiui-space-2));
 }
 
 @keyframes hobiui-spin {
@@ -123,16 +165,13 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hobiui-skeleton {
-    animation: none;
-    background: var(--hobiui-color-surface-recessed);
-  }
-}
-
 @media (forced-colors: active) {
   .hobiui-spinner {
     color: CanvasText;
+  }
+  .hobiui-skeleton {
+    forced-color-adjust: none;
+    background: GrayText;
   }
   .hobiui-progress__bar {
     forced-color-adjust: none;

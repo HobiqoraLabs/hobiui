@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { useHobiLocale } from "../provider/HobiProvider";
 import "./tabs.css";
 
@@ -19,7 +19,7 @@ export interface TabsProps {
   className?: string;
 }
 
-/** Accessible architectural tabs with sharp hardware indicator, arrow navigation, and scrollable overflow. */
+/** Accessible architectural tabs with sliding indicator, roving arrow navigation, and scrollable overflow. */
 export function Tabs({
   items,
   value,
@@ -33,6 +33,24 @@ export function Tabs({
   const resolvedAriaLabel = ariaLabel ?? messages.tabs.ariaLabel;
   const baseId = useId();
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const [isCompactViewport, setIsCompactViewport] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
+    const mq = window.matchMedia("(max-width: 40em)");
+    const syncViewport = () => setIsCompactViewport(mq.matches);
+    syncViewport();
+    mq.addEventListener("change", syncViewport);
+    window.addEventListener("resize", syncViewport);
+    return () => {
+      mq.removeEventListener("change", syncViewport);
+      window.removeEventListener("resize", syncViewport);
+    };
+  }, []);
+
+  const effectiveOrientation =
+    orientation === "vertical" && isCompactViewport ? "horizontal" : orientation;
+
   const enabledItems = items.filter((item) => !item.disabled);
   const firstEnabled = enabledItems[0]?.value ?? "";
   const [internalValue, setInternalValue] = useState(defaultValue ?? firstEnabled);
@@ -53,15 +71,20 @@ export function Tabs({
 
   const onTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, item: TabItem) => {
     const currentIndex = enabledItems.findIndex((candidate) => candidate.value === item.value);
+    const isRtl =
+      typeof getComputedStyle === "function" &&
+      getComputedStyle(event.currentTarget).direction === "rtl";
+    const forwardKey = isRtl ? "ArrowLeft" : "ArrowRight";
+    const backwardKey = isRtl ? "ArrowRight" : "ArrowLeft";
     let nextIndex = currentIndex;
 
-    if (orientation === "horizontal" && event.key === "ArrowRight") {
+    if (effectiveOrientation === "horizontal" && event.key === forwardKey) {
       nextIndex = (currentIndex + 1) % enabledItems.length;
-    } else if (orientation === "horizontal" && event.key === "ArrowLeft") {
+    } else if (effectiveOrientation === "horizontal" && event.key === backwardKey) {
       nextIndex = (currentIndex - 1 + enabledItems.length) % enabledItems.length;
-    } else if (orientation === "vertical" && event.key === "ArrowDown") {
+    } else if (effectiveOrientation === "vertical" && event.key === "ArrowDown") {
       nextIndex = (currentIndex + 1) % enabledItems.length;
-    } else if (orientation === "vertical" && event.key === "ArrowUp") {
+    } else if (effectiveOrientation === "vertical" && event.key === "ArrowUp") {
       nextIndex = (currentIndex - 1 + enabledItems.length) % enabledItems.length;
     } else if (event.key === "Home") {
       nextIndex = 0;
@@ -86,7 +109,7 @@ export function Tabs({
         className="hobiui-tabs__list"
         role="tablist"
         aria-label={resolvedAriaLabel}
-        aria-orientation={orientation}
+        aria-orientation={effectiveOrientation}
       >
         {items.map((item, index) => {
           const isSelected = item.value === selectedItem.value;

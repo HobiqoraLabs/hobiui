@@ -19,10 +19,11 @@ const SPINNER_PX: Record<SpinnerSize, number> = {
 /** Accessible hardware loading spinner with localized status text and reduced-motion support. */
 export function Spinner({ size = "md", label, className = "" }: SpinnerProps) {
   const { messages } = useHobiLocale();
+  const resolvedLabel = label ?? messages.loading.label;
   const px = SPINNER_PX[size];
 
   return (
-    <span role="status" className={`hobiui-spinner ${className}`.trim()}>
+    <span role="status" aria-label={resolvedLabel} className={`hobiui-spinner ${className}`.trim()}>
       <svg
         viewBox="0 0 24 24"
         width={px}
@@ -39,7 +40,7 @@ export function Spinner({ size = "md", label, className = "" }: SpinnerProps) {
           strokeLinecap="square"
         />
       </svg>
-      <span className="hobiui-spinner__visually-hidden">{label ?? messages.loading.label}</span>
+      <span className="hobiui-spinner__visually-hidden">{resolvedLabel}</span>
     </span>
   );
 }

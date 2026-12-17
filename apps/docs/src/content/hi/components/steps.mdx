@@ -7,3 +7,12 @@ import { StepsPlayground } from "../../../components/component-playground/Portal
 <h2 id="playground">प्लेग्राउंड</h2>
 
 <StepsPlayground />
+
+<h2 id="props">प्रॉप्स</h2>
+
+`steps` में `{ id?, title, description?, status? }[]` स्वीकार किए जाते हैं। स्वतः चरण स्थिति (`"complete" | "current" | "upcoming"`) के लिए `currentStep`, दिशा के लिए `orientation` (`"horizontal" | "vertical"`), और पूर्ण चरणों पर वापस जाने के लिए `onStepSelect` पास करें।
+
+<h2 id="guidance">दिशानिर्देश</h2>
+
+- बहु-चरणीय फ़ॉर्म में उपयोगकर्ताओं को पूर्ण किए गए चरणों पर वापस जाकर सुधार करने की सुविधा दें।
+- चरण शीर्षक छोटे रखें ताकि संकीर्ण स्क्रीन पर लेआउट संतुलित रहे।

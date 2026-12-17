@@ -964,7 +964,13 @@ export function SwitchPlayground() {
   );
 }
 
-function TabsPreviewInner({ orientation }: { orientation: "horizontal" | "vertical" }) {
+function TabsPreviewInner({
+  orientation,
+  includeDisabled,
+}: {
+  orientation: "horizontal" | "vertical";
+  includeDisabled: boolean;
+}) {
   const { locale } = useHobiLocale();
   const isHi = locale.startsWith("hi");
 
@@ -976,7 +982,7 @@ function TabsPreviewInner({ orientation }: { orientation: "horizontal" | "vertic
         {
           value: "profile",
           label: isHi ? "प्रोफ़ाइल" : "Profile",
-          content: <p>{isHi ? "अपना नाम और संपर्क विवरण अपडेट करें।" : "Manage your profile details."}</p>,
+          content: <p>{isHi ? "अपना नाम और संपर्क विवरण अपडेट करें।" : "Manage your profile."}</p>,
         },
         {
           value: "security",
@@ -986,7 +992,8 @@ function TabsPreviewInner({ orientation }: { orientation: "horizontal" | "vertic
         {
           value: "billing",
           label: isHi ? "बिलिंग व शुल्क" : "Billing",
-          content: <p>{isHi ? "योजना और रसीद इतिहास देखें।" : "Manage your plan and invoices."}</p>,
+          disabled: includeDisabled,
+          content: <p>{isHi ? "योजना और रसीद इतिहास देखें।" : "Manage your plan."}</p>,
         },
       ]}
     />
@@ -995,28 +1002,54 @@ function TabsPreviewInner({ orientation }: { orientation: "horizontal" | "vertic
 
 export function TabsPlayground() {
   const [orientation, setOrientation] = useState<"horizontal" | "vertical">("horizontal");
-  const code = `import { Tabs } from "@hobiui/react";\n\n<Tabs\n  aria-label="Workspace settings"\n  orientation="${orientation}"\n  items={[\n    { value: "profile", label: "Profile", content: "Manage your profile." },\n    { value: "security", label: "Security", content: "Review sign-in settings." },\n    { value: "billing", label: "Billing", content: "Manage your plan." },\n  ]}\n/>`;
+  const [includeDisabled, setIncludeDisabled] = useState(false);
+
+  const code = ({ lang }: { lang: PreviewLang }) => {
+    const hi = lang === "hi";
+    return `import { Tabs } from "@hobiui/react";
+
+<Tabs
+  aria-label="${hi ? "कार्यक्षेत्र सेटिंग्स" : "Workspace settings"}"
+  orientation="${orientation}"
+  items={[
+    { value: "profile", label: "${hi ? "प्रोफ़ाइल" : "Profile"}", content: "${hi ? "अपना नाम और संपर्क विवरण अपडेट करें।" : "Manage your profile."}" },
+    { value: "security", label: "${hi ? "सुरक्षा" : "Security"}", content: "${hi ? "साइन-इन सत्र और प्रमाणीकरण जांचें।" : "Review sign-in settings."}" },
+    { value: "billing", label: "${hi ? "बिलिंग व शुल्क" : "Billing"}"${includeDisabled ? ", disabled: true" : ""}, content: "${hi ? "योजना और रसीद इतिहास देखें।" : "Manage your plan."}" },
+  ]}
+/>`;
+  };
 
   return (
     <ComponentPlayground
       title="Tabs"
-      description="2px International Vermilion active border indicator and roving arrow-key navigation."
+      description="Sliding 2px International Vermilion active indicator, roving arrow-key navigation, and adaptive mobile orientation."
       code={code}
       controls={(
-        <SelectControl
-          label="Orientation"
-          value={orientation}
-          options={["horizontal", "vertical"]}
-          onChange={(v) => setOrientation(v as "horizontal" | "vertical")}
-        />
+        <>
+          <SelectControl
+            label="Orientation"
+            value={orientation}
+            options={["horizontal", "vertical"]}
+            onChange={(v) => setOrientation(v as "horizontal" | "vertical")}
+          />
+          <ToggleControl label="Disable 3rd tab" checked={includeDisabled} onChange={setIncludeDisabled} />
+        </>
       )}
     >
-      <TabsPreviewInner orientation={orientation} />
+      <TabsPreviewInner orientation={orientation} includeDisabled={includeDisabled} />
     </ComponentPlayground>
   );
 }
 
-function TooltipPreviewInner({ content, showShortcut }: { content: string; showShortcut: boolean }) {
+function TooltipPreviewInner({
+  content,
+  showShortcut,
+  placement,
+}: {
+  content: string;
+  showShortcut: boolean;
+  placement: "top" | "bottom";
+}) {
   const { locale } = useHobiLocale();
   const isHi = locale.startsWith("hi");
 
@@ -1024,6 +1057,7 @@ function TooltipPreviewInner({ content, showShortcut }: { content: string; showS
     <Tooltip
       content={isHi ? (content === "Opens workspace settings" ? "कार्यक्षेत्र सेटिंग्स खोलता है" : content) : content}
       shortcut={showShortcut ? "⌘," : undefined}
+      placement={placement}
     >
       <Button variant="hairline">{isHi ? "सेटिंग्स" : "Settings"}</Button>
     </Tooltip>
@@ -1033,21 +1067,39 @@ function TooltipPreviewInner({ content, showShortcut }: { content: string; showS
 export function TooltipPlayground() {
   const [content, setContent] = useState("Opens workspace settings");
   const [showShortcut, setShowShortcut] = useState(true);
-  const code = `import { Button, Tooltip } from "@hobiui/react";\n\n<Tooltip content="${content.replaceAll('"', '\\"')}"${showShortcut ? ' shortcut="⌘,"' : ""}>\n  <Button variant="hairline">Settings</Button>\n</Tooltip>`;
+  const [placement, setPlacement] = useState<"top" | "bottom">("top");
+
+  const code = ({ lang }: { lang: PreviewLang }) => {
+    const hi = lang === "hi";
+    const resolvedContent = hi && content === "Opens workspace settings" ? "कार्यक्षेत्र सेटिंग्स खोलता है" : content;
+    return `import { Button, Tooltip } from "@hobiui/react";
+
+<Tooltip
+  content="${resolvedContent.replaceAll('"', '\\"')}"${showShortcut ? '\n  shortcut="⌘,"' : ""}${placement !== "top" ? `\n  placement="${placement}"` : ""}
+>
+  <Button variant="hairline">${hi ? "सेटिंग्स" : "Settings"}</Button>
+</Tooltip>`;
+  };
 
   return (
     <ComponentPlayground
       title="Tooltip"
-      description="Inverted keycap tooltip with optional shortcut hint and Escape dismissal."
+      description="Inverted keycap tooltip with optional shortcut hint, placement, and Escape dismissal."
       code={code}
       controls={(
         <>
           <TextControl label="Tooltip text" value={content} onChange={setContent} />
+          <SelectControl
+            label="Placement"
+            value={placement}
+            options={["top", "bottom"]}
+            onChange={(v) => setPlacement(v as "top" | "bottom")}
+          />
           <ToggleControl label="Shortcut hint (⌘,)" checked={showShortcut} onChange={setShowShortcut} />
         </>
       )}
     >
-      <TooltipPreviewInner content={content} showShortcut={showShortcut} />
+      <TooltipPreviewInner content={content} showShortcut={showShortcut} placement={placement} />
     </ComponentPlayground>
   );
 }
@@ -1069,9 +1121,20 @@ const demoProjects: DemoProject[] = [
   { nameEn: "Portal rollout", nameHi: "पोर्टल परिनियोजन", ownerEn: "Riya", ownerHi: "रिया", budget: 310000, statusEn: "Active", statusHi: "सक्रिय" },
 ];
 
-function DataTablePreviewInner({ rowCount, searchable }: { rowCount: number; searchable: boolean }) {
+function DataTablePreviewInner({
+  rowCount,
+  searchable,
+  loading,
+  interactiveRows,
+}: {
+  rowCount: number;
+  searchable: boolean;
+  loading: boolean;
+  interactiveRows: boolean;
+}) {
   const { locale } = useHobiLocale();
   const isHi = locale.startsWith("hi");
+  const [selectedRow, setSelectedRow] = useState<string | null>(null);
 
   const columns: DataTableColumn<DemoProject>[] = [
     {
@@ -1103,35 +1166,67 @@ function DataTablePreviewInner({ rowCount, searchable }: { rowCount: number; sea
   ];
 
   return (
-    <DataTable
-      caption={isHi ? "सक्रिय परियोजनाएँ" : "Projects"}
-      data={demoProjects.slice(0, rowCount)}
-      getRowId={(project) => project.nameEn}
-      columns={columns}
-      searchable={searchable}
-    />
+    <div style={{ display: "grid", gap: "8px", width: "100%" }}>
+      <DataTable
+        caption={isHi ? "सक्रिय परियोजनाएँ" : "Projects"}
+        data={demoProjects.slice(0, rowCount)}
+        getRowId={(project) => project.nameEn}
+        columns={columns}
+        searchable={searchable}
+        loading={loading}
+        onRowClick={
+          interactiveRows
+            ? (project) => setSelectedRow(isHi ? project.nameHi : project.nameEn)
+            : undefined
+        }
+      />
+      {interactiveRows && selectedRow && (
+        <span className="component-playground__control-note" role="status">
+          {isHi ? `चयनित पंक्ति: ${selectedRow}` : `Selected row: ${selectedRow}`}
+        </span>
+      )}
+    </div>
   );
 }
 
 export function DataTablePlayground() {
   const [rowCount, setRowCount] = useState("4");
   const [searchable, setSearchable] = useState(true);
+  const [loading, setLoading] = useState(false);
+  const [interactiveRows, setInteractiveRows] = useState(false);
 
-  const code = `import { DataTable, type DataTableColumn } from "@hobiui/react";\n\n<DataTable\n  caption="Projects"\n  data={projects.slice(0, ${rowCount})}\n  getRowId={(row) => row.name}${searchable ? "\n  searchable" : ""}\n  columns={columns}\n/>`;
+  const code = ({ lang }: { lang: PreviewLang }) => {
+    const hi = lang === "hi";
+    return `import { DataTable } from "@hobiui/react";
+
+<DataTable
+  caption="${hi ? "सक्रिय परियोजनाएँ" : "Projects"}"
+  data={projects.slice(0, ${rowCount})}
+  getRowId={(row) => row.name}${searchable ? "\n  searchable" : ""}${loading ? "\n  loading" : ""}${interactiveRows ? "\n  onRowClick={(row) => select(row)}" : ""}
+  columns={columns}
+/>`;
+  };
 
   return (
     <ComponentPlayground
       title="Data table"
-      description="1px hairline grid with sortable columns, numeric tabular-nums alignment, and live filtering."
+      description="1px hairline grid with sortable columns, numeric tabular-nums alignment, loading state, and live filtering."
       code={code}
       controls={(
         <>
           <SelectControl label="Rows" value={rowCount} options={["2", "4"]} onChange={setRowCount} />
           <ToggleControl label="Searchable toolbar" checked={searchable} onChange={setSearchable} />
+          <ToggleControl label="Loading state" checked={loading} onChange={setLoading} />
+          <ToggleControl label="Interactive rows" checked={interactiveRows} onChange={setInteractiveRows} />
         </>
       )}
     >
-      <DataTablePreviewInner rowCount={Number(rowCount)} searchable={searchable} />
+      <DataTablePreviewInner
+        rowCount={Number(rowCount)}
+        searchable={searchable}
+        loading={loading}
+        interactiveRows={interactiveRows}
+      />
     </ComponentPlayground>
   );
 }

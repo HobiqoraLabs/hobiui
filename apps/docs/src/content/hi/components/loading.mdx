@@ -7,3 +7,14 @@ import { LoadingPlayground } from "../../../components/component-playground/Port
 <h2 id="playground">प्लेग्राउंड</h2>
 
 <LoadingPlayground />
+
+<h2 id="props">प्रॉप्स</h2>
+
+- **`Spinner`**: `size` (`"sm" | "md" | "lg"`) और वैकल्पिक `label` (डिफ़ॉल्ट रूप से `HobiProvider` भाषा में) स्वीकार करता है।
+- **`ProgressBar`**: नेटिव `<progress>` पर आधारित है और `value` (अनिश्चित स्थिति के लिए खाली छोड़ें), `max`, `tone` (`"brand" | "signal" | "success"`), `label`, व `showValue` समर्थित हैं।
+- **`Skeleton`**: `aria-hidden="true"` के साथ `variant` (`"text" | "block" | "circle"`), `lines`, `width`, और `height` स्वीकार करता है।
+
+<h2 id="guidance">दिशानिर्देश</h2>
+
+- जहाँ लेआउट का आकार पहले से ज्ञात हो वहाँ लेआउट शिफ्ट रोकने के लिए `Skeleton` का उपयोग करें।
+- `ProgressBar` और `Spinner` पर हमेशा स्पष्ट `label` दें ताकि स्क्रीन रीडर स्थिति की सही घोषणा कर सकें।

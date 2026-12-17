@@ -77,7 +77,7 @@
   outline-offset: 2px;
 }
 
-.hobiui-data-table {
+.hobiui-data-table-wrap .hobiui-data-table {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
@@ -88,7 +88,7 @@
   line-height: var(--hobiui-line-height-body, 1.5);
 }
 
-.hobiui-data-table caption {
+.hobiui-data-table-wrap .hobiui-data-table caption {
   padding: var(--hobiui-cell-pad-y, 10px) var(--hobiui-cell-pad-x, 14px);
   border-bottom: 1px solid var(--hobiui-color-border-hairline);
   color: var(--hobiui-color-text-secondary);
@@ -97,8 +97,8 @@
   font-weight: 600;
 }
 
-.hobiui-data-table th,
-.hobiui-data-table td {
+.hobiui-data-table-wrap .hobiui-data-table th,
+.hobiui-data-table-wrap .hobiui-data-table td {
   min-width: 96px;
   padding: var(--hobiui-cell-pad-y, 10px) var(--hobiui-cell-pad-x, 14px);
   border-bottom: 1px solid var(--hobiui-color-border-hairline);
@@ -144,7 +144,7 @@
   background: var(--hobiui-color-surface-recessed);
 }
 
-.hobiui-data-table__cell--numeric {
+.hobiui-data-table .hobiui-data-table__cell--numeric {
   text-align: end;
   font-family: var(--hobiui-font-mono);
   font-variant-numeric: tabular-nums;
